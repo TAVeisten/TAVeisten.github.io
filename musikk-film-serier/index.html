@@ -358,7 +358,7 @@ function info(s){
     return {k:"now", tags};
   }
   const n = nextInfo(s, x, Math.min(...s.sn));
-  if(!s.tv && n.k === "unconf") return {k:"none", tags:[["Ikke i TVmaze – sjekkes manuelt",""]]};
+  if(!s.tv && n.k === "unconf" && !s.m) return {k:"none", tags:[["Ikke i TVmaze – sjekkes manuelt",""]]};
   return {k:n.k, d:n.d, tags:[n.tag]};
 }
 
@@ -585,7 +585,7 @@ function doEndre(i){
         return save(`${s.t}: fjernet`, d => { const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false; d.serier.splice(j,1); }); }
       const v = id => o.querySelector(id), t = v("#fT").value.trim(), st = v("#fS").value.trim().toUpperCase();
       if(!t || !/^S\d/.test(st)){ toast("Tittel og sesong (f.eks. S2) må fylles ut.", true); return false; }
-      const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").value === "nei" && !v("#fP").value, pd:v("#fP").value || null, nå:v("#fN").checked, dag:v("#fD").value || null,
+      const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").value === "nei" && !v("#fP").value, pd:v("#fP").value || null, m:true, nå:v("#fN").checked, dag:v("#fD").value || null,
         slutt:v("#fA").checked, mini:v("#fM").checked, tj:v("#fJ").value.trim(), tv:+v("#fV").value || null};
       const old = neu ? null : data.serier.find(y => y.t === s.t && y.s === s.s), dup = whereIs(data, t, old);
       if(dup){ toast(`${t} står allerede i ${dup}. En serie kan bare stå ett sted.`, true); return false; }
