@@ -336,26 +336,29 @@ async function checkTVmaze(all){
 
 /* Status for en serie ut fra TVmaze. TVmaze kjenner bare premieren utenfor Norge, og «avsluttet» der er ikke til å stole på,
    så siden viser bare om neste sesong er bekreftet og eventuell premiere utenfor Norge. */
-function nextInfo(x, n){
-  const se = x.ss.find(z => z.n === n);
-  if(!se) return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
-  if(se.p) return {k:"date", d:se.p, tag:[`S${n} bekreftet · int. premiere ${dLong(se.p)}`,"hl"]};
-  return {k:"conf", tag:[`S${n} bekreftet`,"hl"]};
+/* Det du selv har lagt inn (bekreftet / premiere i Norge) går foran TVmaze */
+function nextInfo(s, x, n){
+  const today = osloDate(new Date());
+  if(s.pd) return {k:"date", d:s.pd, tag:[s.pd <= today ? `S${n} ute i Norge fra ${dLong(s.pd)}` : `S${n} kommer i Norge ${dLong(s.pd)}`,"hl"]};
+  const se = x && x.ss.find(z => z.n === n);
+  if(se && se.p) return {k:"date", d:se.p, tag:[`S${n} bekreftet · int. premiere ${dLong(se.p)}`,"hl"]};
+  if(se || !s.q) return {k:"conf", tag:[`S${n} bekreftet`,"hl"]};
+  return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
 }
 function info(s){
-  if(!s.tv) return {k:"none", tags:[["Ikke i TVmaze – sjekkes manuelt",""]]};
-  const x = tvm[s.tv];
-  if(!x) return {k:"wait", tags:[]};
+  const x = s.tv ? tvm[s.tv] : null;
+  if(s.tv && !x) return {k:"wait", tags:[]};
   if(s.nå){
     const cur = Math.max(...s.sn), tags = [];
-    if(x.nx && x.nx.s === cur){
+    if(x && x.nx && x.nx.s === cur){
       const d = x.nx.a; tags.push([`Neste: E${x.nx.e} ${dShort(d)}`,""]);
       if(s.dag && d.length > 10 && dayName(d) !== s.dag) tags.push([`Originalt ${dayName(d).toLowerCase()}`,""]);
     }
-    if(!s.slutt && !s.mini) tags.push(nextInfo(x, cur + 1).tag);
+    if(!s.slutt && !s.mini) tags.push(nextInfo(s, x, cur + 1).tag);
     return {k:"now", tags};
   }
-  const n = nextInfo(x, Math.min(...s.sn));
+  const n = nextInfo(s, x, Math.min(...s.sn));
+  if(!s.tv && n.k === "unconf") return {k:"none", tags:[["Ikke i TVmaze – sjekkes manuelt",""]]};
   return {k:n.k, d:n.d, tags:[n.tag]};
 }
 
@@ -406,10 +409,10 @@ function vSerier(){
     <div class="hl"><b>${cConf}</b><span>Ny sesong bekreftet</span></div><div><b>${cUn}</b><span>Ikke bekreftet</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk serie eller tjeneste" aria-label="Søk">
     <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
-    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, int. premiere",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("none","Ikke i TVmaze",F.st)}</select></div>`;
+    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("none","Ikke i TVmaze",F.st)}</select></div>`;
   h += `<div class="acts" style="margin-bottom:4px"><button class="btn" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button>${edit ? `<button class="btn pri" data-a="ny">Legg til serie</button>` : ""}</div>`;
   h += sect("now", "Ser nå", now.length, now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`, 2);
-  const groups = [["date","Bekreftet, med internasjonal premieredato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["none","Ikke i TVmaze"],["wait","Sjekkes …"]];
+  const groups = [["date","Bekreftet, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["none","Ikke i TVmaze"],["wait","Sjekkes …"]];
   const by = {}; wait.forEach(w => { const k = info(w[0]).k; (by[k] = by[k] || []).push(w); });
   let body = "";
   groups.forEach(([k,label]) => { const g = by[k]; if(!g) return;
@@ -537,7 +540,7 @@ function doSett(i){
       return save(`${s.t}: ${s.s} sett, til ${where}`, d => {
         const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false;
         const z = d.serier[j];
-        if(hv === "vent"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:!nextKnown, slutt:false, mini:false}); return; }
+        if(hv === "vent"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:!nextKnown, pd:null, slutt:false, mini:false}); return; }
         d.serier.splice(j,1);
         if(hv === "sett"){ d.ferdig.push({t:z.t, s: upTo > 1 ? `S1-${upTo}` : "S1"}); return; }
         d.toppserier.forEach(t => { if(t.n >= entry.n) t.n++; });
@@ -568,9 +571,11 @@ function doEndre(i){
     <label>Episoder<input class="ctl" id="fE" type="number" min="1" inputmode="numeric" value="${s.ep || ""}"></label>
     <label>Tjenester<input class="ctl" id="fJ" value="${esc(s.tj)}" placeholder="Netflix"></label>
     <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+    <label>Ny sesong<select class="ctl" id="fQ"><option value="nei"${s.q ? " selected" : ""}>Ikke bekreftet</option><option value="ja"${s.q ? "" : " selected"}>Bekreftet</option></select></label>
+    <label>Premiere i Norge<input class="ctl" id="fP" type="date" value="${esc(s.pd || "")}"></label>
     <label>TVmaze-ID<input class="ctl" id="fV" type="number" inputmode="numeric" value="${s.tv || ""}"></label>
     <label class="ck"><input type="checkbox" id="fN"${s.nå ? " checked" : ""}> Ser nå</label>
-    <label class="ck"><input type="checkbox" id="fQ"${s.q ? " checked" : ""}> Ny sesong ikke bekreftet (?)</label>
+
     <label class="ck"><input type="checkbox" id="fA"${s.slutt ? " checked" : ""}> Siste sesong (avsluttet)</label>
     <label class="ck"><input type="checkbox" id="fM"${s.mini ? " checked" : ""}> Miniserie</label></div>
     <div class="acts" style="margin-top:8px"><button class="btn" type="button" id="fFind">Finn i TVmaze</button></div><div class="cand" id="fCand"></div>
@@ -580,7 +585,7 @@ function doEndre(i){
         return save(`${s.t}: fjernet`, d => { const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false; d.serier.splice(j,1); }); }
       const v = id => o.querySelector(id), t = v("#fT").value.trim(), st = v("#fS").value.trim().toUpperCase();
       if(!t || !/^S\d/.test(st)){ toast("Tittel og sesong (f.eks. S2) må fylles ut.", true); return false; }
-      const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").checked, nå:v("#fN").checked, dag:v("#fD").value || null,
+      const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").value === "nei" && !v("#fP").value, pd:v("#fP").value || null, nå:v("#fN").checked, dag:v("#fD").value || null,
         slutt:v("#fA").checked, mini:v("#fM").checked, tj:v("#fJ").value.trim(), tv:+v("#fV").value || null};
       const old = neu ? null : data.serier.find(y => y.t === s.t && y.s === s.s), dup = whereIs(data, t, old);
       if(dup){ toast(`${t} står allerede i ${dup}. En serie kan bare stå ett sted.`, true); return false; }
