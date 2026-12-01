@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musikk, film & serier</title>
+<meta name="apple-mobile-web-app-title" content="Musikk, film & serier">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --bg:#F4F4F8; --card:#FFFFFF; --ink:#1B1D2A; --muted:#5B6072; --faint:#8C91A1; --line:#DDDFE8;
+  --band:#2E2A52; --band-ink:#FFFFFF; --band-sub:#C9C5E6;
+  --hl:#E3EEFB; --hl-ink:#1F4E8C; --hl-line:#C5DAF4;
+  --warn:#FFF3C9; --warn-ink:#6B5300; --err:#FCE4E4; --err-ink:#A31F1F;
+  --bar:#7B74C9; --bar-bg:#ECEBF6;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0F1016; --card:#171925; --ink:#E9EAF2; --muted:#A0A4B6; --faint:#6E7386; --line:#2A2D3C;
+  --band:#2B2750; --band-ink:#F4F3FB; --band-sub:#B9B4E0;
+  --hl:#1C2B44; --hl-ink:#A9C8F5; --hl-line:#2D4166;
+  --warn:#3A3216; --warn-ink:#EBD58A; --err:#3D1C1C; --err-ink:#FF9C9C;
+  --bar:#958FE0; --bar-bg:#24263A; color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.35;margin:0;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+html:not(.top) body{padding-top:0}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 40px}
+html.top .wrap{padding-top:22px}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+/* Toppen */
+.band{background:var(--band);color:var(--band-ink);border-radius:14px;padding:16px;margin-bottom:12px}
+.band h1{font-size:1.65rem;line-height:1.15;margin:0;letter-spacing:-.01em;font-weight:800}
+.band p{margin:4px 0 0;color:var(--band-sub);font-size:.85rem}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px}
+.refresh{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--band-ink)}
+.refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
+.refresh[disabled]{opacity:.6;cursor:default}
+.status{color:var(--band-sub);font-size:.82rem}
+.status b{color:var(--band-ink);font-weight:600}
+
+/* Faner */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.92rem;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--band);border-color:var(--band);color:var(--band-ink);font-weight:600}
+.tab:focus-visible,.ctl:focus-visible,.btn:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px}
+
+/* Kontroller */
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
+.ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
+.ctl.on{background:var(--hl);border-color:var(--hl-line);color:var(--hl-ink)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.88rem;font-weight:600}
+.btn.pri{background:var(--band);border-color:var(--band);color:var(--band-ink)}
+.btn.danger{color:var(--err-ink)}
+.btn[disabled]{opacity:.55;cursor:default}
+
+/* Oppsummering */
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sum b{display:block;font-size:1.45rem;line-height:1.1;font-weight:800}
+.sum span{color:var(--muted);font-size:.8rem}
+.sum .hl{background:var(--hl);border-color:var(--hl-line)}
+.sum .hl b,.sum .hl span{color:var(--hl-ink)}
+
+h2{font-size:1.15rem;margin:18px 0 8px;font-weight:800}
+h2 small{color:var(--muted);font-weight:500;font-size:.85rem}
+h3.grp{font-size:.82rem;text-transform:none;color:var(--muted);margin:14px 0 6px;font-weight:700}
+
+/* Seriekort */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:4px}
+.sc.new{border-color:var(--hl-line);box-shadow:inset 3px 0 0 var(--hl-ink)}
+.sc .top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.sc .tt{font-weight:700;font-size:1rem;line-height:1.25}
+.sc .tt a{text-decoration:none}
+.sc .sub{color:var(--muted);font-size:.85rem}
+.day{flex:none;background:var(--band);color:var(--band-ink);border-radius:6px;padding:2px 7px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{border-radius:6px;padding:2px 7px;font-size:.78rem;background:var(--bar-bg);color:var(--muted);white-space:nowrap}
+.tag.hl{background:var(--hl);color:var(--hl-ink);font-weight:600}
+.tag.warn{background:var(--warn);color:var(--warn-ink);font-weight:600}
+.tag.err{background:var(--err);color:var(--err-ink)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.empty{color:var(--muted);font-size:.9rem;padding:6px 0}
+
+/* Lister og tabeller */
+.list{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;padding:8px 10px;border-top:1px solid var(--line);align-items:baseline}
+.row:first-child{border-top:0}
+.row .n{color:var(--faint);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.row .tt{font-weight:600}
+.row .sub{color:var(--muted);font-size:.84rem}
+.row .r{color:var(--muted);font-size:.84rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details.seq{margin-top:2px}
+details.seq summary{cursor:pointer;color:var(--hl-ink);font-size:.84rem;list-style:none}
+details.seq summary::-webkit-details-marker{display:none}
+details.seq summary::after{content:" ▾"}
+details.seq[open] summary::after{content:" ▴"}
+details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84rem}
+.fs{columns:3 230px;column-gap:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.fs .letter{break-after:avoid;font-weight:800;color:var(--band);margin:8px 0 2px;font-size:.95rem}
+@media (prefers-color-scheme: dark){.fs .letter{color:var(--bar)}}
+.fs .it{break-inside:avoid;padding:2px 0;font-size:.92rem}
+.fs .it span{color:var(--muted);font-size:.8rem;margin-left:4px;white-space:nowrap}
+
+/* Grafer */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:6px 0 14px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chart h4{margin:0 0 8px;font-size:.88rem}
+.br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:.82rem;margin:3px 0;cursor:pointer;border-radius:5px}
+.br:hover .bt{color:var(--hl-ink)}
+.br .bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .bb{background:var(--bar-bg);border-radius:4px;height:12px;overflow:hidden}
+.br .bb i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.br .bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.br.on .bt{color:var(--hl-ink);font-weight:700}.br.on .bb i{background:var(--hl-ink)}
+
+/* Redigering */
+.editbar{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem}
+.keybox,.dlg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.keybox p{margin:0 0 8px;font-size:.88rem}
+.kr{display:flex;gap:8px;flex-wrap:wrap}.kr .ctl{flex:1 1 220px}
+.err{color:var(--err-ink);font-size:.85rem}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--muted)}
+.form label.ck{flex-direction:row;align-items:center;gap:6px;font-size:.9rem;color:var(--ink)}
+.form label.ck input{width:20px;height:20px}
+.cand{margin-top:6px;font-size:.85rem}.cand button{display:block;width:100%;text-align:left;margin:4px 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);background:var(--band);color:var(--band-ink);padding:9px 14px;border-radius:10px;font-size:.9rem;z-index:50;max-width:92vw}
+.toast.err{background:var(--err);color:var(--err-ink)}
+.overlay{position:fixed;inset:0;background:rgba(10,10,20,.45);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay .dlg{max-width:460px;width:100%;margin:0;max-height:90vh;overflow:auto}
+.overlay h3{margin:0 0 6px;font-size:1.05rem}
+.note{color:var(--muted);font-size:.8rem;margin-top:10px}
+
+@media (max-width:600px){
+  .band h1{font-size:1.4rem}
+  .row{grid-template-columns:2em minmax(0,1fr)}
+  .row .r{grid-column:2;text-align:left;white-space:normal}
+  .br{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 2em}
+}
+</style>
+<script>try{if(window.self===window.top)document.documentElement.classList.add("top")}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="band">
+    <h1>Musikk, film & serier</h1>
+    <p>Seriene jeg følger, alt jeg har sett og favorittene mine</p>
+    <div class="meta">
+      <button class="refresh" id="refresh" type="button">Oppdater nå</button>
+      <span class="status" id="status" role="status">Henter listene …</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Lister">
+    <button class="tab" role="tab" data-v="serier">Serier</button>
+    <button class="tab" role="tab" data-v="ferdig">Ferdig sett</button>
+    <button class="tab" role="tab" data-v="toppserier">Topp serier</button>
+    <button class="tab" role="tab" data-v="filmer">Filmer</button>
+    <button class="tab" role="tab" data-v="album">Album</button>
+    <button class="tab" role="tab" data-v="ballader">Power ballads</button>
+  </nav>
+
+  <main id="view"></main>
+
+  <div class="keybox" id="keybox" hidden>
+    <p>For å endre listene trengs en GitHub-nøkkel med tilgangen <b>Contents: Read and write</b> på repoet <b>TAVeisten.github.io</b>.
+      Enklest er å <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">redigere nøkkelen du bruker i konsertkalenderen og kinoprogrammet</a>
+      og legge til tilgangen <b>Contents</b>. Da virker den samme nøkkelen her.</p>
+    <p>Eller lim inn en egen nøkkel:</p>
+    <div class="kr"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub-nøkkel"><button class="btn pri" type="button" id="keySave">Lagre</button></div>
+    <p class="err" id="keyErr"></p>
+  </div>
+
+  <div class="editbar">
+    <button class="btn" type="button" id="editTgl">Endre seriene</button>
+    <span id="editInfo">Bare for meg: krever GitHub-nøkkel.</span>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
+const $ = id => document.getElementById(id);
+const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
+                set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const DAGER = ["Mandag","Tirsdag","Onsdag","Torsdag","Fredag","Lørdag","Søndag"];
+const TJ = [["Apple TV",/apple/i],["Disney+",/disney/i],["HBO Max",/hbo/i],["Netflix",/netflix/i],["NRK",/nrk/i],["Prime Video",/prime/i],["SkyShowtime",/skyshowtime/i],["TV 2",/tv ?2/i],["Viaplay",/viaplay/i]];
+
+let data = null, sha = null, view = "serier", edit = false, loadedAt = new Date();
+let tvm = store.get("mfs-tvm") || {};          // TVmaze-svar per serie-ID
+let tvmCheckedAt = store.get("mfs-tvm-at") || 0;
+let checking = false, checkMsg = "";
+const F = { q:"", tj:"", st:"", fq:"", tq:"", tl:"", tg:"", mq:"", ml:"", md:"", bl:"", bd:"" };
+
+/* ---------- tid ---------- */
+const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
+function stamp(d){
+  const same = osloDate(d) === osloDate(new Date());
+  return (same ? "<b>i dag</b>" : "<b>" + d.toLocaleDateString("nb-NO",{day:"numeric",month:"short",timeZone:"Europe/Oslo"}) + "</b>") + " kl. <b>" + hms(d) + "</b>";
+}
+function showStatus(){
+  if(!data) return;
+  let s = "Oppdatert " + stamp(new Date(data.updated)) + "<br>Siden lastet kl. <b>" + hms(loadedAt) + "</b>";
+  if(checking) s += "<br>" + esc(checkMsg);
+  else if(tvmCheckedAt) s += "<br>Seriestatus sjekket " + stamp(new Date(tvmCheckedAt));
+  $("status").innerHTML = s;
+}
+const dShort = iso => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"});
+const dLong = iso => new Date(iso + "T12:00:00").toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Oslo"});
+const dayName = iso => { const w = new Date(iso).toLocaleDateString("nb-NO",{weekday:"long",timeZone:"Europe/Oslo"}); return w.charAt(0).toUpperCase() + w.slice(1); };
+
+/* ---------- GitHub ---------- */
+function token(){ return store.get("mfs-ghtoken") || store.get("kino-ghtoken") || store.get("kk-ghtoken") || ""; }
+function gh(path, opt){ return fetch("https://api.github.com/repos/" + REPO + path, Object.assign({cache:"no-store"}, opt, {headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer " + token()}, (opt&&opt.headers)||{})})); }
+const b64 = s => { const b = new TextEncoder().encode(s); let x = ""; for(let i=0;i<b.length;i+=0x8000) x += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(x); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")), c => c.charCodeAt(0)));
+
+async function load(){
+  try{
+    if(token()){
+      const r = await gh(`/contents/${FILE}?ref=main`);
+      if(r.ok){ const j = await r.json(); sha = j.sha; data = JSON.parse(unb64(j.content)); }
+    }
+    if(!data){ const r = await fetch("data.json?v=" + Date.now(), {cache:"no-store"}); data = await r.json(); }
+  }catch(e){ $("status").textContent = "Fikk ikke hentet listene. Dra ned for å prøve igjen."; return; }
+  showStatus(); render(); checkTVmaze(false);
+}
+
+async function save(msg, change){
+  const before = JSON.stringify(data);
+  for(let attempt = 0; attempt < 2; attempt++){
+    const r0 = await gh(`/contents/${FILE}?ref=main`);
+    if(r0.status === 401 || r0.status === 403 || r0.status === 404){ askKey("Nøkkelen har ikke tilgang til repoet."); return false; }
+    if(!r0.ok){ toast("Fikk ikke kontakt med GitHub. Ingenting er lagret.", true); return false; }
+    const j0 = await r0.json(); sha = j0.sha; data = JSON.parse(unb64(j0.content));
+    if(change(data) === false){ render(); return false; }
+    data.updated = new Date().toISOString().replace(/\.\d+Z$/,"Z");
+    const body = JSON.stringify(data, null, 0);
+    const r = await gh(`/contents/${FILE}`, {method:"PUT", body:JSON.stringify({message:msg, content:b64(body), sha, branch:"main"})});
+    if(r.ok){ sha = (await r.json()).content.sha; render(); showStatus(); toast(msg + " – lagret"); return true; }
+    if(r.status === 401 || r.status === 403){ data = JSON.parse(before); askKey("Nøkkelen har ikke lov til å endre filer. Den trenger tilgangen Contents: Read and write."); render(); return false; }
+    if(r.status !== 409 && r.status !== 422){ data = JSON.parse(before); render(); toast("Lagring feilet (" + r.status + "). Ingenting er endret.", true); return false; }
+  }
+  data = JSON.parse(before); render(); toast("Lagring feilet. Prøv igjen.", true); return false;
+}
+function askKey(msg){ $("keybox").hidden = false; $("keyErr").textContent = msg || ""; $("keybox").scrollIntoView({behavior:"smooth",block:"center"}); }
+let toastT = null;
+function toast(msg, bad){ let t = document.querySelector(".toast"); if(!t){ t = document.createElement("div"); document.body.appendChild(t); }
+  t.className = "toast" + (bad ? " err" : ""); t.textContent = msg; t.setAttribute("role","status");
+  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), bad ? 6000 : 3000); }
+
+/* ---------- TVmaze ---------- */
+const TVM = "https://api.tvmaze.com";
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function tvGet(id){
+  for(let i = 0; i < 3; i++){
+    const r = await fetch(`${TVM}/shows/${id}?embed[]=seasons&embed[]=nextepisode&embed[]=previousepisode`);
+    if(r.status === 429){ await sleep(2500); continue; }
+    if(!r.ok) return null;
+    const s = await r.json(), e = s._embedded || {};
+    const ep = x => x ? {s:x.season, e:x.number, a:x.airstamp || x.airdate} : null;
+    return {t:Date.now(), u:s.updated, st:s.status, name:s.name, url:s.url,
+      ss:(e.seasons||[]).filter(x => x.number).map(x => ({n:x.number, p:x.premiereDate, e:x.endDate, c:x.episodeOrder})),
+      nx:ep(e.nextepisode), pv:ep(e.previousepisode)};
+  }
+  return null;
+}
+async function checkTVmaze(all){
+  if(checking || !data) return;
+  const ids = [...new Set(data.serier.map(s => s.tv).filter(Boolean))];
+  let todo;
+  if(all || !tvmCheckedAt || Date.now() - tvmCheckedAt > 6*864e5) todo = ids;
+  else {
+    let upd = {};
+    try{ const r = await fetch(`${TVM}/updates/shows?since=${Date.now() - tvmCheckedAt < 864e5 ? "day" : "week"}`); if(r.ok) upd = await r.json(); }catch(e){}
+    const soon = new Set(data.serier.filter(s => s.nå && s.dag).map(s => s.tv));
+    todo = ids.filter(id => !tvm[id] || (upd[id] && upd[id] > (tvm[id].u || 0)) || soon.has(id));
+  }
+  if(!todo.length){ tvmCheckedAt = Date.now(); store.set("mfs-tvm-at", tvmCheckedAt); showStatus(); return; }
+  checking = true; let done = 0, fails = 0;
+  const startAt = Date.now();
+  for(const id of todo){
+    checkMsg = `Sjekker seriestatus hos TVmaze … ${done}/${todo.length}`; showStatus();
+    try{ const x = await tvGet(id); if(x) tvm[id] = x; else fails++; }catch(e){ fails++; }
+    done++;
+    if(done % 10 === 0 || done === todo.length){ store.set("mfs-tvm", tvm); if(view === "serier") render(); }
+    await sleep(520);
+  }
+  checking = false; tvmCheckedAt = startAt; store.set("mfs-tvm", tvm); store.set("mfs-tvm-at", tvmCheckedAt);
+  showStatus(); if(view === "serier") render();
+  if(fails) toast(`Fikk ikke sjekket ${fails} serie${fails > 1 ? "r" : ""} hos TVmaze.`, true);
+}
+
+/* Status for en serie ut fra TVmaze */
+function info(s){
+  const x = s.tv ? tvm[s.tv] : null, today = osloDate(new Date());
+  if(!s.tv) return {k:"none", tags:[["Ikke i TVmaze – sjekkes manuelt",""]]};
+  if(!x) return {k:"wait", tags:[]};
+  const tags = [], maxS = Math.max(0, ...x.ss.map(z => z.n));
+  if(s.nå){
+    const cur = Math.max(...s.sn);
+    if(x.nx && x.nx.s === cur){
+      const d = x.nx.a; tags.push([`Neste: E${x.nx.e} ${dShort(d)}`,""]);
+      if(s.dag && d.length > 10 && dayName(d) !== s.dag) tags.push([`Originalt ${dayName(d).toLowerCase()}`,""]);
+    } else if(s.dag && x.pv && x.pv.s === cur) tags.push(["Alle episodene er ute","hl"]);
+    if(!s.slutt && !s.mini){
+      const nxt = x.ss.find(z => z.n === cur + 1);
+      if(nxt) tags.push([nxt.p ? (nxt.p <= today ? `S${cur+1} er ute` : `S${cur+1} kommer ${dLong(nxt.p)}`) : `S${cur+1} bekreftet`, "hl"]);
+      else if(x.st === "Ended") tags.push(["Avsluttet – ingen flere sesonger","warn"]);
+      else tags.push([`S${cur+1} ikke bekreftet`,""]);
+    }
+    return {k:"now", tags};
+  }
+  const want = Math.min(...s.sn), se = x.ss.find(z => z.n === want);
+  if(se && se.p && se.p <= today) return {k:"out", d:se.p, tags:[[`S${want} er ute fra ${dLong(se.p)}`,"hl"]]};
+  if(se && se.p) return {k:"soon", d:se.p, tags:[[`S${want} kommer ${dLong(se.p)}`,"hl"]]};
+  if(se) return {k:"conf", tags:[[`S${want} bekreftet, ingen dato`,"hl"]]};
+  if(x.st === "Ended") return {k:"ended", tags:[[maxS && want > maxS ? `Avsluttet etter S${maxS} – S${want} kommer ikke` : "Avsluttet","warn"]]};
+  return {k:"unconf", tags:[[`S${want} ikke bekreftet`,""]]};
+}
+
+/* ---------- visning ---------- */
+const tjOk = s => !F.tj || (F.tj === "Andre" ? !TJ.some(t => t[1].test(s.tj)) : TJ.find(t => t[0] === F.tj)[1].test(s.tj));
+const qOk = (txt, q) => !q || txt.toLowerCase().includes(q.toLowerCase());
+function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
+function bars(title, counts, key, cur, max){
+  const list = Object.entries(counts).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],"nb")).slice(0, max || 8);
+  const top = Math.max(1, ...list.map(x => x[1]));
+  return `<div class="chart"><h4>${esc(title)}</h4>` + list.map(([k,v]) =>
+    `<div class="br${cur === k ? " on" : ""}" data-f="${key}" data-v="${esc(k)}" role="button" tabindex="0" title="Filtrer på ${esc(k)}"><span class="bt">${esc(k)}</span><span class="bb"><i style="width:${(v/top*100).toFixed(1)}%"></i></span><span class="bv">${v}</span></div>`).join("") + `</div>`;
+}
+const decade = y => y ? Math.floor(y/10)*10 + "-tallet" : "Ukjent";
+const count = (arr, fn) => arr.reduce((m,x) => { [].concat(fn(x)).forEach(k => { if(k) m[k] = (m[k]||0) + 1; }); return m; }, {});
+const lands = l => String(l||"").split(/\s+-\s+/).map(x => x.trim()).filter(Boolean);
+
+function card(s, i){
+  const n = info(s), x = s.tv && tvm[s.tv];
+  const se = s.s + (s.ep ? ` · ${s.ep} ep.` : "");
+  const kind = s.mini ? "Miniserie" : s.slutt ? (s.nå ? "Avsluttet" : "Siste sesong") : "";
+  const tags = [];
+  if(kind) tags.push(`<span class="tag">${kind}</span>`);
+  if(s.q && (n.k === "none" || n.k === "wait") && !s.slutt && !s.mini) tags.push(`<span class="tag">Ny sesong ikke bekreftet</span>`);
+  n.tags.forEach(([t,c]) => tags.push(`<span class="tag ${c}">${esc(t)}</span>`));
+  const title = x && x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t);
+  let acts = "";
+  if(edit) acts = `<div class="acts">${s.nå ? `<button class="btn pri" data-a="sett" data-i="${i}">Sett</button>` : `<button class="btn" data-a="start" data-i="${i}">Ser nå</button>`}<button class="btn" data-a="endre" data-i="${i}">Endre</button></div>`;
+  return `<div class="sc${n.k === "out" ? " new" : ""}"><div class="top"><div class="tt">${title}</div>${s.dag ? `<span class="day">${s.dag}</span>` : ""}</div>
+    <div class="sub">${esc(se)} · ${esc(s.tj)}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}${acts}</div>`;
+}
+
+function vSerier(){
+  const all = data.serier.map((s,i) => [s,i]);
+  const ok = ([s]) => qOk(s.t + " " + s.tj, F.q) && tjOk(s) && (!F.st || info(s).k === F.st || (F.st === "q" && s.q));
+  const now = all.filter(([s]) => s.nå).filter(ok), wait = all.filter(([s]) => !s.nå).filter(ok);
+  const dagN = s => s.dag ? DAGER.indexOf(s.dag) : s.slutt ? 8 : 9;
+  now.sort((a,b) => dagN(a[0]) - dagN(b[0]) || a[0].t.localeCompare(b[0].t,"nb"));
+  const infos = data.serier.filter(s => !s.nå).map(info);
+  const cOut = infos.filter(n => n.k === "out").length, cSoon = infos.filter(n => n.k === "soon").length, cConf = infos.filter(n => n.k === "conf").length;
+  let h = `<div class="sum"><div><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div><b>${data.serier.length - data.serier.filter(s => s.nå).length}</b><span>Venter på</span></div>
+    <div class="hl"><b>${cOut}</b><span>Ny sesong er ute</span></div><div><b>${cSoon + cConf}</b><span>Ny sesong bekreftet</span></div></div>`;
+  h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk etter serie eller tjeneste" aria-label="Søk">
+    <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
+    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("out","Ny sesong er ute",F.st)}${opt("soon","Kommer, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("ended","Avsluttet",F.st)}${opt("none","Ikke i TVmaze",F.st)}</select></div>`;
+  if(edit) h += `<div class="acts" style="margin-bottom:8px"><button class="btn pri" data-a="ny">Legg til serie</button></div>`;
+  h += `<h2>Ser nå <small>(${now.length})</small></h2>` + (now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`);
+  const groups = [["out","Ny sesong er ute"],["soon","Kommer, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["ended","Avsluttet"],["none","Ikke i TVmaze"],["wait","Sjekkes …"]];
+  h += `<h2>Venter på <small>(${wait.length})</small></h2>`;
+  const by = {}; wait.forEach(w => { const k = info(w[0]).k; (by[k] = by[k] || []).push(w); });
+  let any = false;
+  groups.forEach(([k,label]) => { const g = by[k]; if(!g) return; any = true;
+    g.sort((a,b) => (k === "soon" ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
+    h += `<h3 class="grp">${label} (${g.length})</h3><div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`; });
+  if(!any) h += `<div class="empty">Ingen serier her.</div>`;
+  const tjc = {}; data.serier.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
+  h += `<h2>Fordeling</h2><div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`;
+  return h;
+}
+
+function vFerdig(){
+  const list = data.ferdig.filter(f => qOk(f.t, F.fq)).sort((a,b) => a.t.localeCompare(b.t,"nb"));
+  const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
+  const seasons = data.ferdig.reduce((t,f) => t + nS(f), 0);
+  let h = `<div class="sum"><div><b>${data.ferdig.length}</b><span>Serier ferdig sett</span></div><div><b>${seasons}</b><span>Sesonger</span></div><div><b>${data.toppserier.length}</b><span>I tillegg i Topp serier</span></div></div>`;
+  h += `<div class="controls"><input class="ctl${F.fq ? " on" : ""}" type="search" data-k="fq" value="${esc(F.fq)}" placeholder="Søk i ferdig sett" aria-label="Søk"></div>`;
+  if(!list.length) return h + `<div class="empty">Ingen treff.</div>`;
+  let last = "", body = "";
+  list.forEach(f => { const L = /^[0-9]/.test(f.t) ? "0–9" : f.t.charAt(0).toUpperCase();
+    if(L !== last){ body += `<div class="letter">${esc(L)}</div>`; last = L; }
+    body += `<div class="it">${esc(f.t)}${f.s ? `<span>${esc(f.s)}</span>` : ""}</div>`; });
+  const sc = count(data.ferdig, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
+  return h + `<div class="fs">${body}</div><h2>Fordeling</h2><div class="charts">${bars("Antall sesonger", sc, "", "", 6)}</div>`;
+}
+
+function vTopp(){
+  const T = data.toppserier;
+  const list = T.filter(s => qOk(s.t + " " + s.g, F.tq) && (!F.tl || lands(s.l).includes(F.tl)) && (!F.tg || decade(parseInt(s.tid)) === F.tg));
+  let h = `<div class="sum"><div><b>${T.length}</b><span>Serier</span></div><div><b>${T.reduce((t,s)=>t+s.s,0)}</b><span>Sesonger</span></div><div><b>${T.reduce((t,s)=>t+s.ep,0).toLocaleString("nb-NO")}</b><span>Episoder</span></div></div>`;
+  h += `<div class="controls"><input class="ctl${F.tq ? " on" : ""}" type="search" data-k="tq" value="${esc(F.tq)}" placeholder="Søk etter serie eller sjanger" aria-label="Søk">
+    <select class="ctl${F.tl ? " on" : ""}" data-k="tl" aria-label="Land">${opt("","Alle land",F.tl)}${Object.keys(count(T, s => lands(s.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.tl)).join("")}</select>
+    ${resetBtn(["tq","tl","tg"])}</div>`;
+  h += `<div class="charts">${bars("Land", count(T, s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T, s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`;
+  h += list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${s.n}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div></div><span class="r">${s.s} ses. · ${s.ep} ep.<br>${esc(s.tid)}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`;
+  return h;
+}
+
+function vFilmer(){
+  const M = data.filmer, yr = f => parseInt(f.d);
+  const list = M.filter(f => qOk(f.t + " " + f.g + " " + f.f.map(x=>x.t).join(" "), F.mq) && (!F.ml || lands(f.l).includes(F.ml)) && (!F.md || decade(yr(f)) === F.md));
+  let h = `<div class="sum"><div><b>${M.length}</b><span>Filmer på lista</span></div><div><b>${M.reduce((t,f)=>t+f.f.length,0)}</b><span>Oppfølgere i tillegg</span></div></div>`;
+  h += `<div class="controls"><input class="ctl${F.mq ? " on" : ""}" type="search" data-k="mq" value="${esc(F.mq)}" placeholder="Søk etter film eller sjanger" aria-label="Søk">
+    <select class="ctl${F.ml ? " on" : ""}" data-k="ml" aria-label="Land">${opt("","Alle land",F.ml)}${Object.keys(count(M, f => lands(f.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.ml)).join("")}</select>
+    ${resetBtn(["mq","ml","md"])}</div>`;
+  h += `<div class="charts">${bars("Land", count(M, f => lands(f.l)), "ml", F.ml, 8)}${bars("Tiår", count(M, f => decade(yr(f))), "md", F.md, 8)}</div>`;
+  h += list.length ? `<div class="list">${list.map(f => `<div class="row"><span class="n">${f.n}</span><div><div class="tt">${esc(f.t)}</div><div class="sub">${esc(f.g)} · ${esc(f.l)}</div>${f.f.length ? `<details class="seq"><summary>${f.f.length} oppfølger${f.f.length > 1 ? "e" : ""}</summary><ul>${f.f.map(x => `<li>${esc(x.t)} (${esc(String(x.d).slice(0,4))})</li>`).join("")}</ul></details>` : ""}</div><span class="r">${esc(String(f.d).slice(0,4))}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`;
+  return h;
+}
+
+function vMusikk(kind){
+  const A = data[kind], bal = kind === "ballader";
+  const list = A.filter(x => (!F.bl || x.l === F.bl) && (!F.bd || decade(x.y) === F.bd));
+  let h = `<div class="sum"><div><b>${A.length}</b><span>${bal ? "Låter" : "Album"}</span></div><div><b>${Object.keys(count(A, x => x.a)).length}</b><span>Artister</span></div></div>`;
+  h += `<div class="charts">${bars("Land", count(A, x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A, x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(A, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`;
+  if(F.bl || F.bd) h += `<div class="acts" style="margin-bottom:8px">${resetBtn(["bl","bd"])}</div>`;
+  h += `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span></div>`).join("")}</div>`;
+  return h;
+}
+function resetBtn(keys){ return keys.some(k => F[k]) ? `<button class="btn" data-a="nullstill" data-keys="${keys.join(",")}">Nullstill filtre</button>` : ""; }
+
+function render(){
+  if(!data) return;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === view)));
+  const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
+  v.innerHTML = view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view);
+  $("editTgl").parentElement.hidden = view !== "serier";
+  if(focusK){ const el = v.querySelector(`[data-k="${focusK}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
+}
+
+/* ---------- redigering ---------- */
+function seasonsOf(txt){ const out = []; for(const m of String(txt).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)){ const a = +m[1], b = m[2] ? +m[2] : a; for(let i=a;i<=b;i++) out.push(i); } return out; }
+function maxSeason(txt){ const s = seasonsOf(txt); return s.length ? Math.max(...s) : 0; }
+function addFerdig(d, title, upTo){
+  const k = title.toLowerCase();
+  if(d.toppserier.some(t => t.t.toLowerCase() === k)) return;
+  const f = d.ferdig.find(x => x.t.toLowerCase() === k), s = upTo > 1 ? `S1-${upTo}` : "S1";
+  if(f){ if(maxSeason(f.s) < upTo) f.s = s; } else d.ferdig.push({t:title, s});
+}
+function dialog(html, onOk){
+  const o = document.createElement("div"); o.className = "overlay"; o.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(o);
+  const close = () => o.remove();
+  o.addEventListener("click", async e => {
+    if(e.target === o || e.target.closest("[data-x]")) return close();
+    const ok = e.target.closest("[data-ok]"); if(!ok) return;
+    ok.disabled = true; const r = await onOk(o, ok.dataset.ok); if(r !== false) close(); else ok.disabled = false;
+  });
+  const f = o.querySelector("input,select,button"); if(f) f.focus();
+  return o;
+}
+function doSett(i){
+  const s = data.serier[i], cur = Math.max(...s.sn), x = s.tv && tvm[s.tv];
+  const nextKnown = x && x.ss.some(z => z.n === cur + 1);
+  const done = s.mini || s.slutt || (x && x.st === "Ended" && !nextKnown);
+  const txt = done ? `<b>${esc(s.t)}</b> flyttes til Ferdig sett${data.toppserier.some(t => t.t.toLowerCase() === s.t.toLowerCase()) ? " (den står allerede i Topp serier, så den bare fjernes herfra)" : ""}.`
+    : `<b>${esc(s.t)}</b> går tilbake til Venter på, nå med S${cur+1}${nextKnown ? "" : " (ikke bekreftet)"}. Ferdig sett oppdateres til S1${cur > 1 ? "-" + cur : ""}.`;
+  dialog(`<h3>Ferdig med ${esc(s.s)}?</h3><p>${txt}</p><div class="acts"><button class="btn pri" data-ok="1">Ja, lagre</button><button class="btn" data-x>Avbryt</button></div>`,
+    () => save(`${s.t}: ${s.s} sett`, d => {
+      const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false;
+      const z = d.serier[j]; addFerdig(d, z.t, cur);
+      if(done) d.serier.splice(j,1);
+      else Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:!nextKnown});
+    }));
+}
+function doStart(i){
+  const s = data.serier[i];
+  dialog(`<h3>Ser nå: ${esc(s.t)}</h3><div class="form"><label>Nye episoder på<select class="ctl" id="dDag"><option value="">Alle episodene er ute</option>${DAGER.map(d => `<option>${d}</option>`).join("")}</select></label>
+    <label>Antall episoder i ${esc(s.s)}<input class="ctl" id="dEp" type="number" min="1" inputmode="numeric" value="${s.ep || ""}"></label></div>
+    <div class="acts" style="margin-top:10px"><button class="btn pri" data-ok="1">Lagre</button><button class="btn" data-x>Avbryt</button></div>`,
+    o => { const dag = o.querySelector("#dDag").value || null, ep = +o.querySelector("#dEp").value || null;
+      return save(`${s.t}: ser nå`, d => { const z = d.serier.find(z => z.t === s.t && z.s === s.s); if(!z) return false; Object.assign(z, {nå:true, dag, ep}); }); });
+}
+function doEndre(i){
+  const neu = i == null, s = neu ? {t:"",s:"S1",sn:[1],ep:null,q:true,nå:false,dag:null,slutt:false,mini:false,tj:"",tv:null} : data.serier[i];
+  const o = dialog(`<h3>${neu ? "Legg til serie" : "Endre " + esc(s.t)}</h3>
+    <div class="form"><label>Tittel<input class="ctl" id="fT" value="${esc(s.t)}"></label>
+    <label>Sesong<input class="ctl" id="fS" value="${esc(s.s)}" placeholder="S2"></label>
+    <label>Episoder<input class="ctl" id="fE" type="number" min="1" inputmode="numeric" value="${s.ep || ""}"></label>
+    <label>Tjenester<input class="ctl" id="fJ" value="${esc(s.tj)}" placeholder="Netflix"></label>
+    <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+    <label>TVmaze-ID<input class="ctl" id="fV" type="number" inputmode="numeric" value="${s.tv || ""}"></label>
+    <label class="ck"><input type="checkbox" id="fN"${s.nå ? " checked" : ""}> Ser nå</label>
+    <label class="ck"><input type="checkbox" id="fQ"${s.q ? " checked" : ""}> Ny sesong ikke bekreftet (?)</label>
+    <label class="ck"><input type="checkbox" id="fA"${s.slutt ? " checked" : ""}> Siste sesong (avsluttet)</label>
+    <label class="ck"><input type="checkbox" id="fM"${s.mini ? " checked" : ""}> Miniserie</label></div>
+    <div class="acts" style="margin-top:8px"><button class="btn" type="button" id="fFind">Finn i TVmaze</button></div><div class="cand" id="fCand"></div>
+    <div class="acts" style="margin-top:10px"><button class="btn pri" data-ok="lagre">Lagre</button>${neu ? "" : `<button class="btn danger" data-ok="fjern">Fjern</button>`}<button class="btn" data-x>Avbryt</button></div>`,
+    async (o, what) => {
+      if(what === "fjern"){ if(!o.dataset.sure){ o.dataset.sure = 1; o.querySelector('[data-ok="fjern"]').textContent = "Trykk igjen for å fjerne"; return false; }
+        return save(`${s.t}: fjernet`, d => { const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false; d.serier.splice(j,1); }); }
+      const v = id => o.querySelector(id), t = v("#fT").value.trim(), st = v("#fS").value.trim().toUpperCase();
+      if(!t || !/^S\d/.test(st)){ toast("Tittel og sesong (f.eks. S2) må fylles ut.", true); return false; }
+      const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").checked, nå:v("#fN").checked, dag:v("#fD").value || null,
+        slutt:v("#fA").checked, mini:v("#fM").checked, tj:v("#fJ").value.trim(), tv:+v("#fV").value || null};
+      return save(`${t}: ${neu ? "lagt til" : "endret"}`, d => {
+        if(neu){ d.serier.push(z); return; }
+        const j = d.serier.findIndex(y => y.t === s.t && y.s === s.s); if(j < 0) return false; d.serier[j] = z; });
+    });
+  o.querySelector("#fFind").addEventListener("click", async () => {
+    const q = o.querySelector("#fT").value.trim(), box = o.querySelector("#fCand"); if(!q) return;
+    box.textContent = "Søker …";
+    try{ const r = await fetch(`${TVM}/search/shows?q=${encodeURIComponent(q)}`); const j = await r.json();
+      box.innerHTML = j.length ? j.slice(0,5).map(x => { const sh = x.show; return `<button class="btn" type="button" data-id="${sh.id}">${esc(sh.name)} (${esc((sh.premiered||"").slice(0,4) || "?")}, ${esc((sh.network||sh.webChannel||{}).name || "?")})</button>`; }).join("") : "Fant ingen treff.";
+    }catch(e){ box.textContent = "Fikk ikke kontakt med TVmaze."; }
+  });
+  o.querySelector("#fCand").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if(b){ o.querySelector("#fV").value = b.dataset.id; o.querySelector("#fCand").textContent = "Valgt: " + b.textContent; } });
+}
+
+/* ---------- hendelser ---------- */
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
+const view$ = $("view");
+view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
+view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; render(); } });
+view$.addEventListener("click", e => {
+  const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render(); return; }
+  const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
+    if(a.dataset.a === "nullstill"){ a.dataset.keys.split(",").forEach(k => F[k] = ""); render(); }
+    else if(a.dataset.a === "sett") doSett(i); else if(a.dataset.a === "start") doStart(i); else if(a.dataset.a === "endre") doEndre(i); else if(a.dataset.a === "ny") doEndre(null);
+    return; }
+  /* En åpen nedtrekksboks lukkes når du trykker inni den */
+  const d = e.target.closest("details[open]"); if(d && !e.target.closest("summary,a")){ d.open = false; }
+});
+view$.addEventListener("keydown", e => { const br = e.target.closest(".br[data-f]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
+$("refresh").addEventListener("click", async () => { const b = $("refresh"); b.disabled = true; loadedAt = new Date(); data = null; await load(); await checkTVmaze(true); b.disabled = false; });
+$("editTgl").addEventListener("click", () => {
+  if(!token()){ askKey(""); return; }
+  edit = !edit; $("editTgl").textContent = edit ? "Ferdig med å endre" : "Endre seriene";
+  $("editInfo").textContent = edit ? "Endringene lagres på GitHub med en gang." : "Bare for meg: krever GitHub-nøkkel.";
+  if(edit && !sha){ data = null; load(); } else render();
+});
+$("keySave").addEventListener("click", () => {
+  const tk = $("keyIn").value.trim();
+  if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)){ $("keyErr").textContent = "Det ser ikke ut som en GitHub-nøkkel. Den begynner med github_pat_."; return; }
+  store.set("mfs-ghtoken", tk); $("keyIn").value = ""; $("keybox").hidden = true; edit = true; $("editTgl").textContent = "Ferdig med å endre"; data = null; load();
+});
+
+const h0 = location.hash.slice(1); if(["serier","ferdig","toppserier","filmer","album","ballader"].includes(h0)) view = h0;
+load();
+setInterval(showStatus, 30e3);
+})();
+</script>
+<!--ptr: dra ned fra toppen for å laste siden på nytt (virker også når siden er åpnet fra hjemskjermen eller i Claude-appen) -->
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none"><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:0;--t:0" transform="rotate(0 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:1;--t:11" transform="rotate(30 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:2;--t:10" transform="rotate(60 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:3;--t:9" transform="rotate(90 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:4;--t:8" transform="rotate(120 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:5;--t:7" transform="rotate(150 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:6;--t:6" transform="rotate(180 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:7;--t:5" transform="rotate(210 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:8;--t:4" transform="rotate(240 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:9;--t:3" transform="rotate(270 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:10;--t:2" transform="rotate(300 12 12)"/><line x1="12" y1="2.6" x2="12" y2="7.2" style="--i:11;--t:1" transform="rotate(330 12 12)"/></svg></div>
+<style>
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:9999;width:30px;height:30px;margin-left:-15px;color:#8e8e93;opacity:0;transform:translateY(-60px);pointer-events:none;--p:0}
+#ptr svg{display:block}
+#ptr line{stroke:currentColor;stroke-width:2.3;stroke-linecap:round;opacity:clamp(0,calc(var(--p) * 12 - var(--i)),1)}
+#ptr.go line{opacity:calc(1 - var(--t) * .075)}
+#ptr.go svg{animation:ptrspin .9s steps(12) infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+@media (prefers-color-scheme:dark){#ptr{color:#aeaeb2}}
+</style>
+<script>
+(function(){
+  var app = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  var framed = false; try { framed = window.self !== window.top; } catch(e) { framed = true; }
+  if(!(app || framed) || !("ontouchstart" in window)) return;
+  var el = document.getElementById("ptr"), y0 = null, x0 = 0, d = 0, T = 90, busy = false;
+  var atTop = function(){ return (document.scrollingElement || document.documentElement).scrollTop <= 0 && window.scrollY <= 0; };
+  var hide = function(){ el.style.setProperty("--p", 0); el.style.transition = "transform .2s, opacity .2s"; el.style.opacity = 0; el.style.transform = "translateY(-60px)"; el.className = ""; };
+  addEventListener("touchstart", function(e){
+    if(busy || e.touches.length !== 1 || !atTop()) { y0 = null; return; }
+    var t = e.target; if(t && t.closest && t.closest("input,textarea,select,.overlay,.tabs")) { y0 = null; return; }
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; el.style.transition = "none";
+  }, {passive:true});
+  addEventListener("touchmove", function(e){
+    if(y0 === null) return;
+    d = e.touches[0].clientY - y0;
+    var dx = Math.abs(e.touches[0].clientX - x0);
+    if(d <= 0 || dx > d || !atTop()) { el.style.opacity = 0; el.style.transform = "translateY(-60px)"; return; }
+    el.style.opacity = Math.min(1, d / T);
+    el.style.transform = "translateY(" + (Math.min(d, T * 1.4) * 0.6 - 40) + "px)";
+    el.className = d >= T ? "ready" : "";
+    el.style.setProperty("--p", Math.min(1, d / T));
+  }, {passive:true});
+  addEventListener("touchend", function(){
+    if(y0 === null) return;
+    y0 = null;
+    if(d >= T) { busy = true; el.className = "go"; el.style.transition = "transform .2s"; el.style.transform = "translateY(30px)"; setTimeout(function(){ location.reload(); }, 150); }
+    else hide();
+    d = 0;
+  }, {passive:true});
+  addEventListener("touchcancel", function(){ y0 = null; d = 0; hide(); }, {passive:true});
+})();
+</script>
+<!--/ptr-->
+</body>
+</html>
