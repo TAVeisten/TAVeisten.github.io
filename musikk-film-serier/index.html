@@ -19,12 +19,16 @@
   --bar:#7B74C9; --bar-bg:#ECEBF6;
   --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
+:root[data-g="film"]{--bg:#F1F6F7;--band:#11414A;--band-sub:#BFDCE0;--bar:#3F8E99;--bar-bg:#E3EEF0}
+:root[data-g="musikk"]{--bg:#F2F6F3;--band:#1E4630;--band-sub:#C3DECB;--bar:#4C9A6A;--bar-bg:#E4EFE7}
 @media (prefers-color-scheme: dark){:root{
   --bg:#0F1016; --card:#171925; --ink:#E9EAF2; --muted:#A0A4B6; --faint:#6E7386; --line:#2A2D3C;
   --band:#2B2750; --band-ink:#F4F3FB; --band-sub:#B9B4E0;
   --hl:#1C2B44; --hl-ink:#A9C8F5; --hl-line:#2D4166;
   --warn:#3A3216; --warn-ink:#EBD58A; --err:#3D1C1C; --err-ink:#FF9C9C;
-  --bar:#958FE0; --bar-bg:#24263A; color-scheme:dark}}
+  --bar:#958FE0; --bar-bg:#24263A; color-scheme:dark}
+  :root[data-g="film"]{--bg:#0D1314;--band:#123E46;--band-sub:#A6CDD2;--bar:#5FB3BE;--bar-bg:#1C2B2E}
+  :root[data-g="musikk"]{--bg:#0E1310;--band:#1F4532;--band-sub:#A9D2B5;--bar:#6CC08C;--bar-bg:#1D2B22}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.35;margin:0;
@@ -45,6 +49,8 @@ button,select,input{font:inherit;color:inherit}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
 .refresh[disabled]{opacity:.6;cursor:default}
 .status{color:var(--band-sub);font-size:.82rem}
+.tot{margin:8px 0 0;color:var(--band-sub);font-size:.85rem;line-height:1.45}
+.tot b{color:var(--band-ink);font-weight:700}
 .status b{color:var(--band-ink);font-weight:600}
 
 /* Faner */
@@ -169,6 +175,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
   <header class="band">
     <h1>Musikk, film & serier</h1>
     <p>Seriene jeg følger, alt jeg har sett og favorittene mine</p>
+    <p class="tot" id="tot"></p>
     <div class="meta">
       <button class="refresh" id="refresh" type="button">Oppdater nå</button>
       <span class="status" id="status" role="status">Henter listene …</span>
@@ -460,6 +467,10 @@ function resetBtn(keys){ return keys.some(k => F[k]) ? `<button class="btn" data
 function render(){
   if(!data) return;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === view)));
+  document.documentElement.dataset.g = view === "filmer" ? "film" : (view === "album" || view === "ballader") ? "musikk" : "serier";
+  const nå = data.serier.filter(z => z.nå).length, tall = n => n.toLocaleString("nb-NO");
+  $("tot").innerHTML = `<b>${tall(data.serier.length + data.ferdig.length + data.toppserier.length)} serier</b> · ${nå} ser nå · ${data.serier.length - nå} venter på · ${data.ferdig.length} sett · ${data.toppserier.length} topp`
+    + `<br><b>${data.filmer.length} filmer</b> · <b>${data.album.length} album</b> · <b>${data.ballader.length} power ballads</b>`;
   const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
   v.innerHTML = view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view);
   $("editTgl").parentElement.hidden = view !== "serier";
