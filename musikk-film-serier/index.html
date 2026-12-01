@@ -197,8 +197,8 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Lister">
-    <button class="tab" role="tab" data-v="serier">Serier nå</button>
     <button class="tab" role="tab" data-v="oversikt">Serier oversikt</button>
+    <button class="tab" role="tab" data-v="serier">Serier nå</button>
     <button class="tab" role="tab" data-v="ferdig">Serier sett</button>
     <button class="tab" role="tab" data-v="toppserier">Topp serier sett</button>
     <button class="tab film" role="tab" data-v="filmer">Topp filmer sett</button>
@@ -228,7 +228,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202005744";
+const BUILD = "20261202005836";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
