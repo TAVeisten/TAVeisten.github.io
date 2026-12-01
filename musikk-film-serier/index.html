@@ -19,16 +19,12 @@
   --bar:#7B74C9; --bar-bg:#ECEBF6;
   --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
-:root[data-g="film"]{--bg:#F1F6F7;--band:#11414A;--band-sub:#BFDCE0;--bar:#3F8E99;--bar-bg:#E3EEF0}
-:root[data-g="musikk"]{--bg:#F2F6F3;--band:#1E4630;--band-sub:#C3DECB;--bar:#4C9A6A;--bar-bg:#E4EFE7}
 @media (prefers-color-scheme: dark){:root{
   --bg:#0F1016; --card:#171925; --ink:#E9EAF2; --muted:#A0A4B6; --faint:#6E7386; --line:#2A2D3C;
   --band:#2B2750; --band-ink:#F4F3FB; --band-sub:#B9B4E0;
   --hl:#1C2B44; --hl-ink:#A9C8F5; --hl-line:#2D4166;
   --warn:#3A3216; --warn-ink:#EBD58A; --err:#3D1C1C; --err-ink:#FF9C9C;
-  --bar:#958FE0; --bar-bg:#24263A; color-scheme:dark}
-  :root[data-g="film"]{--bg:#0D1314;--band:#123E46;--band-sub:#A6CDD2;--bar:#5FB3BE;--bar-bg:#1C2B2E}
-  :root[data-g="musikk"]{--bg:#0E1310;--band:#1F4532;--band-sub:#A9D2B5;--bar:#6CC08C;--bar-bg:#1D2B22}}
+  --bar:#958FE0; --bar-bg:#24263A; color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.35;margin:0;
@@ -57,7 +53,12 @@ button,select,input{font:inherit;color:inherit}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:6px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.92rem;white-space:nowrap}
-.tab[aria-selected="true"]{background:var(--band);border-color:var(--band);color:var(--band-ink);font-weight:600}
+.tab{--tb:#ECEBF6;--tl:#D6D3EE;--tc:#2E2A52}
+.tab.film{--tb:#E1EFF1;--tl:#C3DFE3;--tc:#11414A}
+.tab.musikk{--tb:#E2F0E6;--tl:#C6E2CE;--tc:#1E4630}
+@media (prefers-color-scheme: dark){.tab{--tb:#23213A;--tl:#38345C;--tc:#B9B4E0}.tab.film{--tb:#16292D;--tl:#24464C;--tc:#A6CDD2}.tab.musikk{--tb:#17281E;--tl:#264733;--tc:#A9D2B5}}
+.tab{background:var(--tb);border-color:var(--tl);color:var(--tc)}
+.tab[aria-selected="true"]{background:var(--tc);border-color:var(--tc);color:var(--bg);font-weight:600}
 .tab:focus-visible,.ctl:focus-visible,.btn:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px}
 
 /* Kontroller */
@@ -186,9 +187,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
     <button class="tab" role="tab" data-v="serier">Serier nå</button>
     <button class="tab" role="tab" data-v="ferdig">Serier sett</button>
     <button class="tab" role="tab" data-v="toppserier">Topp serier sett</button>
-    <button class="tab" role="tab" data-v="filmer">Topp filmer sett</button>
-    <button class="tab" role="tab" data-v="album">Topp 10 album</button>
-    <button class="tab" role="tab" data-v="ballader">Topp 50 power ballads</button>
+    <button class="tab film" role="tab" data-v="filmer">Topp filmer sett</button>
+    <button class="tab musikk" role="tab" data-v="album">Topp 10 album</button>
+    <button class="tab musikk" role="tab" data-v="ballader">Topp 50 power ballads</button>
   </nav>
 
   <main id="view"></main>
@@ -467,7 +468,6 @@ function resetBtn(keys){ return keys.some(k => F[k]) ? `<button class="btn" data
 function render(){
   if(!data) return;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === view)));
-  document.documentElement.dataset.g = view === "filmer" ? "film" : (view === "album" || view === "ballader") ? "musikk" : "serier";
   const nå = data.serier.filter(z => z.nå).length, tall = n => n.toLocaleString("nb-NO");
   $("tot").innerHTML = `<b>${tall(data.serier.length + data.ferdig.length + data.toppserier.length)} serier</b> · ${nå} ser nå · ${data.serier.length - nå} venter på · ${data.ferdig.length} sett · ${data.toppserier.length} topp`
     + `<br><b>${data.filmer.length} filmer</b> · <b>${data.album.length} album</b> · <b>${data.ballader.length} power ballads</b>`;
