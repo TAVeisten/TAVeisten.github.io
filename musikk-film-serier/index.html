@@ -280,7 +280,7 @@ async function save(msg, change){
     data.updated = new Date().toISOString().replace(/\.\d+Z$/,"Z");
     const body = JSON.stringify(data, null, 0);
     const r = await gh(`/contents/${FILE}`, {method:"PUT", body:JSON.stringify({message:msg, content:b64(body), sha, branch:"main"})});
-    if(r.ok){ sha = (await r.json()).content.sha; render(); showStatus(); toast(msg + " – lagret"); return true; }
+    if(r.ok){ sha = (await r.json()).content.sha; render(); showStatus(); toast(msg + " – lagret"); checkTVmaze(false); return true; }
     if(r.status === 401 || r.status === 403){ data = JSON.parse(before); askKey("Nøkkelen har ikke lov til å endre filer. Den trenger tilgangen Contents: Read and write."); render(); return false; }
     if(r.status !== 409 && r.status !== 422){ data = JSON.parse(before); render(); toast("Lagring feilet (" + r.status + "). Ingenting er endret.", true); return false; }
   }
@@ -347,7 +347,7 @@ function nextInfo(s, x, n){
 }
 function info(s){
   const x = s.tv ? tvm[s.tv] : null;
-  if(s.tv && !x) return {k:"wait", tags:[]};
+  if(s.tv && !x && s.q && !s.pd) return {k:"wait", tags:[]};
   if(s.nå){
     const cur = Math.max(...s.sn), tags = [];
     if(x && x.nx && x.nx.s === cur){
