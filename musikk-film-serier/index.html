@@ -71,9 +71,14 @@ button,select,input{font:inherit;color:inherit}
 .sum .hl{background:var(--hl);border-color:var(--hl-line)}
 .sum .hl b,.sum .hl span{color:var(--hl-ink)}
 
-h2{font-size:1.15rem;margin:18px 0 8px;font-weight:800}
-h2 small{color:var(--muted);font-weight:500;font-size:.85rem}
-h3.grp{font-size:.82rem;text-transform:none;color:var(--muted);margin:14px 0 6px;font-weight:700}
+h2{font-weight:800;font-size:clamp(1.2rem,4.2vw,1.6rem);line-height:1.1;letter-spacing:-.01em;margin:26px 0 10px}
+h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
+.sh{cursor:pointer;display:flex;align-items:baseline;gap:6px;user-select:none;-webkit-user-select:none}
+.sh::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.8em;transition:transform .15s}
+.sec:not(.open)>.sh::after{transform:rotate(-90deg)}
+.sec:not(.open)>.sb{display:none}
+h3.sh.sub{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px;color:var(--ink)}
+.sh:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px;border-radius:4px}
 
 /* Seriekort */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
@@ -142,6 +147,13 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .overlay h3{margin:0 0 6px;font-size:1.05rem}
 .note{color:var(--muted);font-size:.8rem;margin-top:10px}
 
+/* Store skjermer: innholdet på et innrammet ark, som Konsertkalender og Kinoprogram */
+@media (min-width:760px){
+  body{background:#DCE1E7}
+  .wrap{width:calc(100% - 48px);max-width:1000px;margin:28px auto 40px;padding:24px 28px 32px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,28,38,.10)}
+  html.top .wrap{padding-top:24px}
+}
+@media (min-width:760px) and (prefers-color-scheme:dark){body{background:#080B10}}
 @media (max-width:600px){
   .band h1{font-size:1.4rem}
   .row{grid-template-columns:2em minmax(0,1fr)}
@@ -163,12 +175,12 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Lister">
-    <button class="tab" role="tab" data-v="serier">Serier</button>
-    <button class="tab" role="tab" data-v="ferdig">Ferdig sett</button>
-    <button class="tab" role="tab" data-v="toppserier">Topp serier</button>
-    <button class="tab" role="tab" data-v="filmer">Filmer</button>
-    <button class="tab" role="tab" data-v="album">Album</button>
-    <button class="tab" role="tab" data-v="ballader">Power ballads</button>
+    <button class="tab" role="tab" data-v="serier">Serier nå</button>
+    <button class="tab" role="tab" data-v="ferdig">Serier sett</button>
+    <button class="tab" role="tab" data-v="toppserier">Topp serier sett</button>
+    <button class="tab" role="tab" data-v="filmer">Topp filmer sett</button>
+    <button class="tab" role="tab" data-v="album">Topp 10 album</button>
+    <button class="tab" role="tab" data-v="ballader">Topp 50 power ballads</button>
   </nav>
 
   <main id="view"></main>
@@ -305,32 +317,29 @@ async function checkTVmaze(all){
   if(fails) toast(`Fikk ikke sjekket ${fails} serie${fails > 1 ? "r" : ""} hos TVmaze.`, true);
 }
 
-/* Status for en serie ut fra TVmaze */
+/* Status for en serie ut fra TVmaze. TVmaze kjenner bare premieren utenfor Norge, og «avsluttet» der er ikke til å stole på,
+   så siden viser bare om neste sesong er bekreftet og eventuell premiere utenfor Norge. */
+function nextInfo(x, n){
+  const se = x.ss.find(z => z.n === n);
+  if(!se) return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
+  if(se.p) return {k:"date", d:se.p, tag:[`S${n} bekreftet · premiere utenfor Norge ${dLong(se.p)}`,"hl"]};
+  return {k:"conf", tag:[`S${n} bekreftet`,"hl"]};
+}
 function info(s){
-  const x = s.tv ? tvm[s.tv] : null, today = osloDate(new Date());
   if(!s.tv) return {k:"none", tags:[["Ikke i TVmaze – sjekkes manuelt",""]]};
+  const x = tvm[s.tv];
   if(!x) return {k:"wait", tags:[]};
-  const tags = [], maxS = Math.max(0, ...x.ss.map(z => z.n));
   if(s.nå){
-    const cur = Math.max(...s.sn);
+    const cur = Math.max(...s.sn), tags = [];
     if(x.nx && x.nx.s === cur){
       const d = x.nx.a; tags.push([`Neste: E${x.nx.e} ${dShort(d)}`,""]);
       if(s.dag && d.length > 10 && dayName(d) !== s.dag) tags.push([`Originalt ${dayName(d).toLowerCase()}`,""]);
-    } else if(s.dag && x.pv && x.pv.s === cur) tags.push(["Alle episodene er ute","hl"]);
-    if(!s.slutt && !s.mini){
-      const nxt = x.ss.find(z => z.n === cur + 1);
-      if(nxt) tags.push([nxt.p ? (nxt.p <= today ? `S${cur+1} er ute` : `S${cur+1} kommer ${dLong(nxt.p)}`) : `S${cur+1} bekreftet`, "hl"]);
-      else if(x.st === "Ended") tags.push(["Avsluttet – ingen flere sesonger","warn"]);
-      else tags.push([`S${cur+1} ikke bekreftet`,""]);
     }
+    if(!s.slutt && !s.mini) tags.push(nextInfo(x, cur + 1).tag);
     return {k:"now", tags};
   }
-  const want = Math.min(...s.sn), se = x.ss.find(z => z.n === want);
-  if(se && se.p && se.p <= today) return {k:"out", d:se.p, tags:[[`S${want} er ute fra ${dLong(se.p)}`,"hl"]]};
-  if(se && se.p) return {k:"soon", d:se.p, tags:[[`S${want} kommer ${dLong(se.p)}`,"hl"]]};
-  if(se) return {k:"conf", tags:[[`S${want} bekreftet, ingen dato`,"hl"]]};
-  if(x.st === "Ended") return {k:"ended", tags:[[maxS && want > maxS ? `Avsluttet etter S${maxS} – S${want} kommer ikke` : "Avsluttet","warn"]]};
-  return {k:"unconf", tags:[[`S${want} ikke bekreftet`,""]]};
+  const n = nextInfo(x, Math.min(...s.sn));
+  return {k:n.k, d:n.d, tags:[n.tag]};
 }
 
 /* ---------- visning ---------- */
@@ -358,35 +367,40 @@ function card(s, i){
   const title = x && x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t);
   let acts = "";
   if(edit) acts = `<div class="acts">${s.nå ? `<button class="btn pri" data-a="sett" data-i="${i}">Sett</button>` : `<button class="btn" data-a="start" data-i="${i}">Ser nå</button>`}<button class="btn" data-a="endre" data-i="${i}">Endre</button></div>`;
-  return `<div class="sc${n.k === "out" ? " new" : ""}"><div class="top"><div class="tt">${title}</div>${s.dag ? `<span class="day">${s.dag}</span>` : ""}</div>
+  return `<div class="sc"><div class="top"><div class="tt">${title}</div>${s.dag ? `<span class="day">${s.dag}</span>` : ""}</div>
     <div class="sub">${esc(se)} · ${esc(s.tj)}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}${acts}</div>`;
 }
 
+/* Seksjoner som kan lukkes; siden husker hva som er lukket */
+let shut = new Set(store.get("mfs-shut") || []);
+function sect(id, title, n, body, lvl){
+  const open = !shut.has(id), H = lvl === 3 ? "h3" : "h2";
+  return `<section class="sec${open ? " open" : ""}" data-sec="${id}"><${H} class="sh${lvl === 3 ? " sub" : ""}" role="button" tabindex="0" aria-expanded="${open}">${title} <small>(${n})</small></${H}><div class="sb">${body}</div></section>`;
+}
 function vSerier(){
   const all = data.serier.map((s,i) => [s,i]);
-  const ok = ([s]) => qOk(s.t + " " + s.tj, F.q) && tjOk(s) && (!F.st || info(s).k === F.st || (F.st === "q" && s.q));
+  const ok = ([s]) => qOk(s.t + " " + s.tj, F.q) && tjOk(s) && (!F.st || info(s).k === F.st);
   const now = all.filter(([s]) => s.nå).filter(ok), wait = all.filter(([s]) => !s.nå).filter(ok);
   const dagN = s => s.dag ? DAGER.indexOf(s.dag) : s.slutt ? 8 : 9;
   now.sort((a,b) => dagN(a[0]) - dagN(b[0]) || a[0].t.localeCompare(b[0].t,"nb"));
   const infos = data.serier.filter(s => !s.nå).map(info);
-  const cOut = infos.filter(n => n.k === "out").length, cSoon = infos.filter(n => n.k === "soon").length, cConf = infos.filter(n => n.k === "conf").length;
-  let h = `<div class="sum"><div><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div><b>${data.serier.length - data.serier.filter(s => s.nå).length}</b><span>Venter på</span></div>
-    <div class="hl"><b>${cOut}</b><span>Ny sesong er ute</span></div><div><b>${cSoon + cConf}</b><span>Ny sesong bekreftet</span></div></div>`;
+  const cConf = infos.filter(n => n.k === "date" || n.k === "conf").length, cUn = infos.filter(n => n.k === "unconf").length;
+  let h = `<div class="sum"><div><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div><b>${infos.length}</b><span>Venter på</span></div>
+    <div class="hl"><b>${cConf}</b><span>Ny sesong bekreftet</span></div><div><b>${cUn}</b><span>Ikke bekreftet</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk etter serie eller tjeneste" aria-label="Søk">
     <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
-    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("out","Ny sesong er ute",F.st)}${opt("soon","Kommer, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("ended","Avsluttet",F.st)}${opt("none","Ikke i TVmaze",F.st)}</select></div>`;
-  if(edit) h += `<div class="acts" style="margin-bottom:8px"><button class="btn pri" data-a="ny">Legg til serie</button></div>`;
-  h += `<h2>Ser nå <small>(${now.length})</small></h2>` + (now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`);
-  const groups = [["out","Ny sesong er ute"],["soon","Kommer, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["ended","Avsluttet"],["none","Ikke i TVmaze"],["wait","Sjekkes …"]];
-  h += `<h2>Venter på <small>(${wait.length})</small></h2>`;
+    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med premieredato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("none","Ikke i TVmaze",F.st)}</select></div>`;
+  h += `<div class="acts" style="margin-bottom:4px"><button class="btn" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button>${edit ? `<button class="btn pri" data-a="ny">Legg til serie</button>` : ""}</div>`;
+  h += sect("now", "Ser nå", now.length, now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`, 2);
+  const groups = [["date","Bekreftet, med premieredato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["none","Ikke i TVmaze"],["wait","Sjekkes …"]];
   const by = {}; wait.forEach(w => { const k = info(w[0]).k; (by[k] = by[k] || []).push(w); });
-  let any = false;
-  groups.forEach(([k,label]) => { const g = by[k]; if(!g) return; any = true;
-    g.sort((a,b) => (k === "soon" ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
-    h += `<h3 class="grp">${label} (${g.length})</h3><div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`; });
-  if(!any) h += `<div class="empty">Ingen serier her.</div>`;
+  let body = "";
+  groups.forEach(([k,label]) => { const g = by[k]; if(!g) return;
+    g.sort((a,b) => (k === "date" ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
+    body += sect("w-" + k, label, g.length, `<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
+  h += sect("wait", "Venter på", wait.length, body || `<div class="empty">Ingen serier her.</div>`, 2);
   const tjc = {}; data.serier.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
-  h += `<h2>Fordeling</h2><div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`;
+  h += sect("fordeling", "Fordeling", Object.keys(tjc).length, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
   return h;
 }
 
@@ -394,8 +408,8 @@ function vFerdig(){
   const list = data.ferdig.filter(f => qOk(f.t, F.fq)).sort((a,b) => a.t.localeCompare(b.t,"nb"));
   const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
   const seasons = data.ferdig.reduce((t,f) => t + nS(f), 0);
-  let h = `<div class="sum"><div><b>${data.ferdig.length}</b><span>Serier ferdig sett</span></div><div><b>${seasons}</b><span>Sesonger</span></div><div><b>${data.toppserier.length}</b><span>Topp serier i tillegg</span></div></div>`;
-  h += `<div class="controls"><input class="ctl${F.fq ? " on" : ""}" type="search" data-k="fq" value="${esc(F.fq)}" placeholder="Søk i ferdig sett" aria-label="Søk"></div>`;
+  let h = `<div class="sum"><div><b>${data.ferdig.length}</b><span>Serier sett</span></div><div><b>${seasons}</b><span>Sesonger</span></div><div><b>${data.toppserier.length}</b><span>I Topp serier sett</span></div></div>`;
+  h += `<div class="controls"><input class="ctl${F.fq ? " on" : ""}" type="search" data-k="fq" value="${esc(F.fq)}" placeholder="Søk i serier sett" aria-label="Søk"></div>`;
   if(!list.length) return h + `<div class="empty">Ingen treff.</div>`;
   let last = "", body = "";
   list.forEach(f => { const L = /^[0-9]/.test(f.t) ? "0–9" : f.t.charAt(0).toUpperCase();
@@ -410,7 +424,7 @@ function vTopp(){
   const list = T.filter(s => qOk(s.t + " " + s.g, F.tq) && (!F.tl || lands(s.l).includes(F.tl)) && (!F.tg || decade(parseInt(s.tid)) === F.tg));
   let h = `<div class="sum"><div><b>${T.length}</b><span>Serier</span></div><div><b>${T.reduce((t,s)=>t+s.s,0)}</b><span>Sesonger</span></div><div><b>${T.reduce((t,s)=>t+s.ep,0).toLocaleString("nb-NO")}</b><span>Episoder</span></div></div>`;
   const away = data.serier.filter(s => s.topp);
-  if(away.length) h += `<p class="note" style="margin:0 0 10px">Står i Serier til alle sesongene er sett, og kommer da tilbake hit: ${away.map(s => `${esc(s.t)} (plass ${s.topp.n})`).join(", ")}.</p>`;
+  if(away.length) h += `<p class="note" style="margin:0 0 10px">Står i Serier nå til alle sesongene er sett, og kommer da tilbake hit: ${away.map(s => `${esc(s.t)} (plass ${s.topp.n})`).join(", ")}.</p>`;
   h += `<div class="controls"><input class="ctl${F.tq ? " on" : ""}" type="search" data-k="tq" value="${esc(F.tq)}" placeholder="Søk etter serie eller sjanger" aria-label="Søk">
     <select class="ctl${F.tl ? " on" : ""}" data-k="tl" aria-label="Land">${opt("","Alle land",F.tl)}${Object.keys(count(T, s => lands(s.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.tl)).join("")}</select>
     ${resetBtn(["tq","tl","tg"])}</div>`;
@@ -481,7 +495,7 @@ function dialog(html, onOk){
 function doSett(i){
   const s = data.serier[i], cur = Math.max(...s.sn), x = s.tv && tvm[s.tv];
   const nextKnown = x && x.ss.some(z => z.n === cur + 1);
-  const done = s.mini || s.slutt || (x && x.st === "Ended" && !nextKnown);
+  const done = s.mini || s.slutt;
   const txt = done ? `<b>${esc(s.t)}</b> flyttes til ${s.topp ? `Topp serier (plass ${s.topp.n})` : "Ferdig sett"}.`
     : `<b>${esc(s.t)}</b> går tilbake til Venter på, nå med S${cur+1}${nextKnown ? "" : " (ikke bekreftet)"}.`;
   dialog(`<h3>Ferdig med ${esc(s.s)}?</h3><p>${txt}</p><div class="acts"><button class="btn pri" data-ok="1">Ja, lagre</button><button class="btn" data-x>Avbryt</button></div>`,
@@ -548,14 +562,25 @@ view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.t
 view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; render(); } });
 view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render(); return; }
+  const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
-    if(a.dataset.a === "nullstill"){ a.dataset.keys.split(",").forEach(k => F[k] = ""); render(); }
+    if(a.dataset.a === "alle"){ const ids = [...view$.querySelectorAll(".sec")].map(x => x.dataset.sec); shut = shut.size ? new Set() : new Set(ids); store.set("mfs-shut", [...shut]); render(); }
+    else if(a.dataset.a === "nullstill"){ a.dataset.keys.split(",").forEach(k => F[k] = ""); render(); }
     else if(a.dataset.a === "sett") doSett(i); else if(a.dataset.a === "start") doStart(i); else if(a.dataset.a === "endre") doEndre(i); else if(a.dataset.a === "ny") doEndre(null);
     return; }
-  /* En åpen nedtrekksboks lukkes når du trykker inni den */
-  const d = e.target.closest("details[open]"); if(d && !e.target.closest("summary,a")){ d.open = false; }
+  /* En åpen nedtrekksboks eller seksjon lukkes når du trykker inni den (ikke på lenker, knapper eller felt) */
+  if(e.target.closest("a,button,input,select,label,.br")) return;
+  const d = e.target.closest("details[open]"); if(d && !e.target.closest("summary")){ d.open = false; return; }
+  const sec = e.target.closest(".sec.open"); if(sec) toggleSec(sec);
 });
-view$.addEventListener("keydown", e => { const br = e.target.closest(".br[data-f]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
+function toggleSec(sec){
+  const id = sec.dataset.sec, open = !sec.classList.contains("open");
+  sec.classList.toggle("open", open); sec.firstElementChild.setAttribute("aria-expanded", String(open));
+  if(open) shut.delete(id); else shut.add(id); store.set("mfs-shut", [...shut]);
+  const b = view$.querySelector('[data-a="alle"]'); if(b) b.textContent = shut.size ? "Åpne alle" : "Lukk alle";
+  if(!open && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({block:"start"});
+}
+view$.addEventListener("keydown", e => { const sh = e.target.closest(".sh"); if(sh && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleSec(sh.parentElement); return; } const br = e.target.closest(".br[data-f]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
 $("refresh").addEventListener("click", async () => { const b = $("refresh"); b.disabled = true; loadedAt = new Date(); data = null; await load(); await checkTVmaze(true); b.disabled = false; });
 $("editTgl").addEventListener("click", () => {
   if(!token()){ askKey(""); return; }
