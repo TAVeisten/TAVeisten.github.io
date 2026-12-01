@@ -117,6 +117,8 @@ h3.sh.sub{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px;c
 .list{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .row{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;padding:8px 10px;border-top:1px solid var(--line);align-items:baseline}
 .row:first-child{border-top:0}
+.row.d{grid-template-columns:7.5em minmax(0,1fr)}
+.row.d .n{text-align:left;color:var(--hl-ink);white-space:nowrap}
 .row .n{color:var(--faint);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .row .tt{font-weight:600}
 .row .sub{color:var(--muted);font-size:.84rem}
@@ -192,6 +194,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Lister">
+    <button class="tab" role="tab" data-v="oversikt">Oversikt</button>
     <button class="tab" role="tab" data-v="serier">Serier nå</button>
     <button class="tab" role="tab" data-v="ferdig">Serier sett</button>
     <button class="tab" role="tab" data-v="toppserier">Topp serier sett</button>
@@ -222,7 +225,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202004117";
+const BUILD = "20261202004649";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -234,7 +237,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 const DAGER = ["Mandag","Tirsdag","Onsdag","Torsdag","Fredag","Lørdag","Søndag"];
 const TJ = [["Apple TV",/apple/i],["Disney+",/disney/i],["HBO Max",/hbo/i],["Netflix",/netflix/i],["NRK",/nrk/i],["Prime Video",/prime/i],["SkyShowtime",/skyshowtime/i],["TV 2",/tv ?2/i],["Viaplay",/viaplay/i]];
 
-let data = null, sha = null, view = "serier", edit = false, loadedAt = new Date();
+let data = null, sha = null, view = "oversikt", edit = false, loadedAt = new Date();
 let tvm = store.get("mfs-tvm") || {};          // TVmaze-svar per serie-ID
 let tvmCheckedAt = store.get("mfs-tvm-at") || 0;
 let checking = false, checkMsg = "";
@@ -332,11 +335,11 @@ async function checkTVmaze(all){
     checkMsg = `Sjekker seriestatus hos TVmaze … ${done}/${todo.length}`; showStatus();
     try{ const x = await tvGet(id); if(x) tvm[id] = x; else fails++; }catch(e){ fails++; }
     done++;
-    if(done % 10 === 0 || done === todo.length){ store.set("mfs-tvm", tvm); if(view === "serier") render(); }
+    if(done % 10 === 0 || done === todo.length){ store.set("mfs-tvm", tvm); if(view === "serier" || view === "oversikt") render(); }
     await sleep(520);
   }
   checking = false; tvmCheckedAt = startAt; store.set("mfs-tvm", tvm); store.set("mfs-tvm-at", tvmCheckedAt);
-  showStatus(); if(view === "serier") render();
+  showStatus(); if(view === "serier" || view === "oversikt") render();
   if(fails) toast(`Fikk ikke sjekket ${fails} serie${fails > 1 ? "r" : ""} hos TVmaze.`, true);
 }
 
@@ -430,6 +433,23 @@ function vSerier(){
   return h;
 }
 
+function vOversikt(){
+  const S = data.serier, nå = S.filter(s => s.nå), vent = S.filter(s => !s.nå), inf = vent.map(info);
+  const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
+  const total = S.length + data.ferdig.length + data.toppserier.length;
+  const ses = data.ferdig.reduce((t,f) => t + nS(f), 0) + data.toppserier.reduce((t,s) => t + s.s, 0);
+  let h = `<div class="sum"><div class="hl"><b>${total.toLocaleString("nb-NO")}</b><span>Serier i alt</span></div><div><b>${nå.length}</b><span>Ser nå</span></div><div><b>${vent.length}</b><span>Venter på</span></div>
+    <div><b>${data.ferdig.length}</b><span>Serier sett</span></div><div><b>${data.toppserier.length}</b><span>Topp serier sett</span></div><div><b>${ses.toLocaleString("nb-NO")}</b><span>Sesonger sett</span></div></div>`;
+  const today = osloDate(new Date());
+  const soon = vent.map((s,i) => [s, inf[i]]).filter(([s,n]) => n.k === "date" && n.d >= today).sort((a,b) => a[1].d.localeCompare(b[1].d)).slice(0, 10);
+  h += sect("ov-snart", "Kommer snart", soon.length, soon.length ? `<div class="list">${soon.map(([s,n]) => `<div class="row d"><span class="n">${esc(dShort(n.d))}</span><div><div class="tt">${esc(s.t)} ${esc(s.s)}</div><div class="sub">${s.pd ? "I Norge" : "Internasjonal premiere"} · ${esc(s.tj)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ingen kjente premieredatoer.</div>`, 2);
+  const st = {"Ser nå":nå.length, "Venter, bekreftet":inf.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":inf.filter(n => n.k === "unconf" || n.k === "none" || n.k === "wait").length, "Serier sett":data.ferdig.length, "Topp serier sett":data.toppserier.length};
+  const tj = {}; S.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); const k = t ? t[0] : "Andre"; tj[k] = (tj[k]||0) + 1; });
+  const sc = count(data.ferdig, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
+  h += sect("ov-graf", "Fordeling", 4, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6)}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 10)}${bars("Topp serier sett, per land", count(data.toppserier, s => lands(s.l)), "", "", 8)}${bars("Serier sett, antall sesonger", sc, "", "", 6)}</div>`, 2);
+  return h;
+}
+
 function vFerdig(){
   const list = data.ferdig.filter(f => qOk(f.t, F.fq)).sort((a,b) => a.t.localeCompare(b.t,"nb"));
   const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
@@ -489,7 +509,7 @@ function render(){
   $("tot").innerHTML = `<span><b>${tall(data.serier.length + data.ferdig.length + data.toppserier.length)} serier:</b></span><span>${nå} ser nå</span><span>${data.serier.length - nå} venter på</span><span>${data.ferdig.length} sett</span><span>${data.toppserier.length} topp</span>`
     + `<i class="nl"></i><span class="sm">Topp ${data.filmer.length} filmer</span><span class="sm">Topp ${data.album.length} album</span><span class="sm">Topp ${data.ballader.length} power ballads</span>`;
   const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
-  v.innerHTML = view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view);
+  v.innerHTML = view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view);
   $("editTgl").parentElement.hidden = view !== "serier";
   if(focusK){ const el = v.querySelector(`[data-k="${focusK}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
 }
@@ -651,7 +671,7 @@ $("keySave").addEventListener("click", () => {
   store.set("mfs-ghtoken", tk); $("keyIn").value = ""; $("keybox").hidden = true; edit = true; $("editTgl").textContent = "Ferdig med å endre"; data = null; load();
 });
 
-const h0 = location.hash.slice(1); if(["serier","ferdig","toppserier","filmer","album","ballader"].includes(h0)) view = h0;
+const h0 = location.hash.slice(1); if(["oversikt","serier","ferdig","toppserier","filmer","album","ballader"].includes(h0)) view = h0;
 load();
 setInterval(showStatus, 30e3);
 })();
