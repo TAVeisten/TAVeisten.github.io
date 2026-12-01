@@ -50,7 +50,7 @@ button,select,input{font:inherit;color:inherit}
 .tot{margin:8px 0 0;color:var(--band-sub);font-size:.85rem;line-height:1.45;display:flex;flex-wrap:wrap;column-gap:10px}
 .tot span{white-space:nowrap}
 .tot b{color:var(--band-ink);font-weight:700}
-.tot .br{flex-basis:100%;height:0}
+.tot .nl{flex-basis:100%;height:0}
 .status b{color:var(--band-ink);font-weight:600}
 
 /* Faner */
@@ -185,7 +185,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
     <p>Seriene jeg følger, det jeg har sett og favorittene</p>
     <p class="tot" id="tot"></p>
     <div class="meta">
-      <button class="refresh" id="refresh" type="button">Oppdater</button>
+      <button class="refresh" id="refresh" type="button">Oppdater nå</button>
       <span class="status" id="status" role="status">Henter listene …</span>
     </div>
   </header>
@@ -477,7 +477,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === view)));
   const nå = data.serier.filter(z => z.nå).length, tall = n => n.toLocaleString("nb-NO");
   $("tot").innerHTML = `<span><b>${tall(data.serier.length + data.ferdig.length + data.toppserier.length)} serier:</b></span><span>${nå} ser nå</span><span>${data.serier.length - nå} venter på</span><span>${data.ferdig.length} sett</span><span>${data.toppserier.length} topp</span>`
-    + `<i class="br"></i><span><b>${data.filmer.length} filmer</b></span><span><b>${data.album.length} album</b></span><span><b>${data.ballader.length} power ballads</b></span>`;
+    + `<i class="nl"></i><span><b>${data.filmer.length} filmer</b></span><span><b>${data.album.length} album</b></span><span><b>${data.ballader.length} power ballads</b></span>`;
   const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
   v.innerHTML = view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view);
   $("editTgl").parentElement.hidden = view !== "serier";
