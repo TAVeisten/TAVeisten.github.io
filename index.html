@@ -71,6 +71,16 @@ a.item:hover,a.item:focus-visible{background:var(--hover);outline:none}
 a.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 a.item:last-child{border-bottom:1px solid var(--line)}
 .note{color:var(--muted);font-size:.8rem;margin:30px 4px 0}
+/* Sammenleggbare seksjoner (Privat, Dokumentasjon) med «Åpne alle / Lukk alle» */
+.allrow{display:flex;justify-content:flex-end;margin:24px 0 -18px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:34px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--hover)}
+h2.sh{cursor:pointer;display:flex;align-items:baseline;gap:6px;user-select:none;-webkit-user-select:none}
+h2.sh::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.8em;transition:transform .15s}
+.sec:not(.open)>h2.sh::after{transform:rotate(-90deg)}
+.sec:not(.open)>.list{display:none}
+h2.sh:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){h2.sh::after{transition:none}}
 @media (max-width:520px){body{font-size:14.5px}.wrap{padding-top:2px}h1{font-size:1.65rem}}
 @media (max-width:520px){.wrap{padding-left:12px;padding-right:12px}.hero{padding:12px}.heroes{gap:8px}}
 @media (max-width:340px){.heroes{grid-template-columns:1fr}}
@@ -124,13 +134,18 @@ html:not(.top) body{padding-top:0}
       <span class="icon">💬</span><span class="txt"><span class="name">Ny chat</span></span><span class="arrow">›</span></a>
   </div>
 
-  <h2>Privat</h2>
+  <div class="allrow"><button class="btn" type="button" id="allBtn">Lukk alle</button></div>
+
+  <section class="sec open" data-sec="privat">
+  <h2 class="sh" role="button" tabindex="0" aria-expanded="true">Privat</h2>
   <div class="list">
     <a class="item" href="https://claude.ai/artifact/E39C2RNZPTCTPHx3d4gvKo">
       <span class="icon">🩺</span><span class="txt"><span class="name">Helse</span></span><span class="arrow">›</span></a>
   </div>
+  </section>
 
-  <h2>Dokumentasjon</h2>
+  <section class="sec open" data-sec="dok">
+  <h2 class="sh" role="button" tabindex="0" aria-expanded="true">Dokumentasjon</h2>
   <div class="list quiet">
     <a class="item" href="https://claude.ai/artifact/Jkqp6nrLJs7H2xEFYj5zY6">
       <span class="icon">⚖️</span><span class="txt"><span class="name">Sidene mine – oversikt og best practice</span></span><span class="arrow">›</span></a>
@@ -145,9 +160,31 @@ html:not(.top) body{padding-top:0}
     <a class="item" href="https://claude.ai/artifact/YNhZYxqtA3GdH3ohPMi2oM">
       <span class="icon">📋</span><span class="txt"><span class="name">Teknisk beskrivelse – Sider jeg oppdaterer selv</span></span><span class="arrow">›</span></a>
   </div>
+  </section>
 
   <p class="note">Ber Claude om innlogging? Logg inn på claude.ai én gang i denne nettleseren, så husker den det. Hver nettleser (og Mine sider i Docken eller på hjemskjermen) har sin egen innlogging.</p>
 </div>
+<script>
+// Privat og Dokumentasjon kan legges sammen hver for seg eller alle på én gang; nettleseren husker hva som er lukket
+(function(){
+  var KEY = "ms-lukket", secs = [].slice.call(document.querySelectorAll(".sec")), btn = document.getElementById("allBtn");
+  var shut = []; try { shut = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch(e) {}
+  function set(s, open){ s.classList.toggle("open", open); s.querySelector(".sh").setAttribute("aria-expanded", String(open)); }
+  function sync(){
+    shut = secs.filter(function(s){ return !s.classList.contains("open"); }).map(function(s){ return s.dataset.sec; });
+    try { localStorage.setItem(KEY, JSON.stringify(shut)); } catch(e) {}
+    btn.textContent = shut.length ? "Åpne alle" : "Lukk alle";
+  }
+  secs.forEach(function(s){
+    set(s, shut.indexOf(s.dataset.sec) < 0);
+    var h = s.querySelector(".sh");
+    h.addEventListener("click", function(){ set(s, !s.classList.contains("open")); sync(); });
+    h.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); set(s, !s.classList.contains("open")); sync(); } });
+  });
+  btn.addEventListener("click", function(){ var open = !!shut.length; secs.forEach(function(s){ set(s, open); }); sync(); });
+  sync();
+})();
+</script>
 <script>
 // På Mac: åpne Claude-lenker i Claude-appen (claude://) i stedet for i nettleseren.
 // iPad later som den er en Mac, men har berøringsskjerm – den får vanlige lenker.
