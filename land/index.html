@@ -166,6 +166,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 
 /* Redigering */
 .editbar{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin:0 0 8px;color:var(--muted);font-size:.85rem;text-align:right}
+#alleBtn{margin-right:auto}
 .editbar.on{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
 .lrow .btn.sm{flex:none;padding:4px 10px;min-height:30px;font-size:.82rem}
 .addrow{display:flex;justify-content:flex-end;margin:0 0 8px}
@@ -243,6 +244,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
   </header>
 
   <div class="editbar">
+    <button class="btn" type="button" id="alleBtn">Lukk alle</button>
     <button class="btn" type="button" id="editTgl">Endre lista</button>
     <span id="editInfo">Bare for meg: krever GitHub-nøkkel.</span>
   </div>
@@ -260,7 +262,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203010500";
+const BUILD = "20261203011000";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -342,7 +344,8 @@ function render(){
   const deler = DELER.filter(d => cDel[d]).length;
   $("tot").innerHTML = `<span><b>${L.length}</b> land i <b>${deler}</b> av 6 verdensdeler</span>`;
 
-  let h = `<div class="acts allrow" style="margin-bottom:4px;justify-content:flex-start"><button class="btn" type="button" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button></div>`;
+  $("alleBtn").textContent = shut.size ? "Åpne alle" : "Lukk alle";
+  let h = "";
   /* Kart */
   h += sec("kart", "Kart", null,
     `<div id="mapslot"></div>
@@ -409,7 +412,6 @@ view$.addEventListener("click", e => {
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
     if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; render(); }
-    else if(a.dataset.a === "alle"){ const ids = ["kart","fordeling","liste"]; if(shut.size){ shut.clear(); } else ids.forEach(i => shut.add(i)); store.set("land-lukket", [...shut]); render(); if(shut.size) window.scrollTo(0, 0); }
     else if(a.dataset.a === "ny") dialog(null);
     else if(a.dataset.a === "endre") dialog(a.dataset.k);
     return; }
@@ -426,7 +428,7 @@ function toggleSec(s){
   if(open) shut.delete(id); else shut.add(id);
   store.set("land-lukket", [...shut]);
   if(open && id === "kart" && map){ map.invalidateSize(); if(map.getZoom() <= homeZ + .05) home(); }
-  const ab = view$.querySelector('[data-a="alle"]'); if(ab) ab.textContent = shut.size ? "Åpne alle" : "Lukk alle";
+  $("alleBtn").textContent = shut.size ? "Åpne alle" : "Lukk alle";
   if(!open && s.getBoundingClientRect().top < 0) s.scrollIntoView({block:"start"});
 }
 /* Kart: bakgrunnskart fra OpenStreetMap med Leaflet (mørk modus: fargefilter på kartbildene); landgrensene er Natural Earth 1:50m fra world-atlas.
@@ -570,6 +572,7 @@ function dialog(kart){
   });
   setTimeout(() => q(x ? "dNavn" : "dLand").focus(), 30);
 }
+$("alleBtn").addEventListener("click", () => { const ids = ["kart","fordeling","liste"]; if(shut.size){ shut.clear(); } else ids.forEach(i => shut.add(i)); store.set("land-lukket", [...shut]); render(); if(shut.size) window.scrollTo(0, 0); });
 $("editTgl").addEventListener("click", () => {
   if(!token()){ askKey(""); return; }
   edit = !edit; $("editTgl").textContent = edit ? "Ferdig med å endre" : "Endre lista"; $("editTgl").parentElement.classList.toggle("on", edit);
