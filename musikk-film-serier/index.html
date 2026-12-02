@@ -232,7 +232,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202140315";
+const BUILD = "20261202140701";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -430,7 +430,7 @@ function vSerier(){
   const ok = ([s]) => qOk(s.t + " " + s.tj, F.q) && tjOk(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st));
   const now = all.filter(([s]) => s.nå).filter(ok), wait = all.filter(([s]) => !s.nå).filter(ok);
   const dagN = s => s.dag ? DAGER.indexOf(s.dag) : 7;
-  now.sort((a,b) => dagN(a[0]) - dagN(b[0]) || a[0].t.localeCompare(b[0].t,"nb"));
+  now.sort((a,b) => (F.so === "dato" ? dagN(a[0]) - dagN(b[0]) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
   const infos = data.serier.filter(s => !s.nå).map(info);
   const cConf = infos.filter(n => n.k === "date" || n.k === "conf").length, cUn = infos.filter(n => n.k === "unconf").length;
   let h = `<div class="sum"><div><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div><b>${infos.length}</b><span>Venter på</span></div>
@@ -438,7 +438,7 @@ function vSerier(){
   h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk serie eller tjeneste" aria-label="Søk">
     <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
     <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select>
-    <select class="ctl${F.so ? " on" : ""}" data-k="so" aria-label="Sortering">${opt("","Sorter: A–Å",F.so)}${opt("dato","Sorter: Dato",F.so)}</select></div>`;
+    <select class="ctl${F.so ? " on" : ""}" data-k="so" aria-label="Sortering">${opt("","Sorter: A–Å",F.so)}${opt("dato","Sorter: Dato / ukedag",F.so)}</select></div>`;
   h += `<div class="acts" style="margin-bottom:4px"><button class="btn" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button>${edit ? `<button class="btn pri" data-a="ny">Legg til serie</button>` : ""}</div>`;
   h += sect("now", "Ser nå", now.length, now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`, 2);
   const groups = [["date","Bekreftet, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["wait","Sjekkes …"]];
