@@ -254,7 +254,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202230132";
+const BUILD = "20261202230453";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -334,8 +334,9 @@ function render(){
   if(!data) return;
   const L = data.land, cDel = count(L, "del"), cType = count(L, "type");
   const deler = DELER.filter(d => cDel[d]).length;
-  $("tot").innerHTML = `<span><b>${L.length}</b> land</span><span class="dot">·</span><span><b>${deler}</b> av 6 verdensdeler</span><span class="nl"></span>` +
-    TYPER.map((t,i) => `${i ? '<span class="dot">·</span>' : ""}<span>${TYPETXT[t]} <b>${cType[t] || 0}</b></span>`).join("");
+  $("tot").innerHTML = `<span><b>${L.length}</b> land</span>` +
+    TYPER.map(t => `<span class="dot">·</span><span>${TYPETXT[t]} <b>${cType[t] || 0}</b></span>`).join("") +
+    `<span class="nl"></span><span><b>${deler}</b> av 6 verdensdeler</span>`;
 
   let h = `<div class="acts allrow" style="margin-bottom:4px;justify-content:flex-start"><button class="btn" type="button" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button></div>`;
   /* Kart */
