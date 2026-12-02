@@ -455,7 +455,7 @@ function vSerier(){
   now.sort((a,b) => dagN(a[0]) - dagN(b[0]) || a[0].t.localeCompare(b[0].t,"nb"));
   const infos = data.serier.filter(s => !s.nå).map(info);
   const cConf = infos.filter(n => n.k === "date" || n.k === "conf").length, cUn = infos.filter(n => n.k === "unconf").length;
-  let h = `<div class="sum"><div><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div><b>${infos.length}</b><span>Venter på</span><small>${cConf} bekreftet · ${cUn} ikke bekreftet</small></div>
+  let h = `<div class="sum"><div class="hl"><b>${data.serier.length}</b><span>Serier nå</span></div><div><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div><b>${infos.length}</b><span>Venter på</span><small>${cConf} bekreftet · ${cUn} ikke bekreftet</small></div>
     <div class="hl"><b>${newSeasons().length}</b><span>Ny sesong på serier du har sett</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk serie eller tjeneste" aria-label="Søk">
     <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
@@ -503,7 +503,7 @@ function vFerdig(){
   const list = data.ferdig.filter(f => qOk(f.t, F.fq) && (!F.fv || (F.fv === "notv" ? !f.tv : !!newSeason(f)))).sort((a,b) => a.t.localeCompare(b.t,"nb"));
   const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
   const seasons = data.ferdig.reduce((t,f) => t + nS(f), 0);
-  let h = `<div class="sum"><div><b>${data.ferdig.length}</b><span>Serier sett</span></div><div><b>${seasons}</b><span>Sesonger</span></div><div><b>${data.toppserier.length}</b><span>I Topp serier sett</span></div></div>`;
+  let h = `<div class="sum"><div class="hl"><b>${data.ferdig.length}</b><span>Serier sett</span></div><div><b>${seasons}</b><span>Sesonger</span></div><div><b>${data.toppserier.length}</b><span>I Topp serier sett</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.fq ? " on" : ""}" type="search" data-k="fq" value="${esc(F.fq)}" placeholder="Søk i serier sett" aria-label="Søk">
     <select class="ctl${F.fv ? " on" : ""}" data-k="fv" aria-label="Status">${opt("","Alle statuser",F.fv)}${opt("ny","Med ny sesong",F.fv)}${opt("notv","Uten TVmaze",F.fv)}</select>
     ${resetBtn(["fq","fv"])}</div>` + merkRow();
@@ -523,7 +523,7 @@ function vTopp(){
   const fq = s => qOk(s.t + " " + s.g, F.tq) && (!F.tv2 || (F.tv2 === "notv" ? !s.tv : !!newSeason(s)));
   const fl = s => !F.tl || lands(s.l).includes(F.tl), fg = s => !F.tg || decade(parseInt(s.tid)) === F.tg;
   const list = T.filter(s => fq(s) && fl(s) && fg(s));
-  let h = `<div class="sum"><div><b>${T.length}</b><span>Serier</span></div><div><b>${T.reduce((t,s)=>t+s.s,0)}</b><span>Sesonger</span></div><div><b>${T.reduce((t,s)=>t+s.ep,0).toLocaleString("nb-NO")}</b><span>Episoder</span></div></div>`;
+  let h = `<div class="sum"><div class="hl"><b>${T.length}</b><span>Topp serier sett</span></div><div><b>${T.reduce((t,s)=>t+s.s,0)}</b><span>Sesonger</span></div><div><b>${T.reduce((t,s)=>t+s.ep,0).toLocaleString("nb-NO")}</b><span>Episoder</span></div></div>`;
   const away = data.serier.filter(s => s.topp);
   if(away.length) h += `<p class="note" style="margin:0 0 10px">Står i Serier nå til alle sesongene er sett, og kommer da tilbake hit: ${away.map(s => `${esc(s.t)} (plass ${s.topp.n})`).join(", ")}.</p>`;
   h += `<div class="controls"><input class="ctl${F.tq ? " on" : ""}" type="search" data-k="tq" value="${esc(F.tq)}" placeholder="Søk serie eller sjanger" aria-label="Søk">
