@@ -205,9 +205,6 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .zoombtns button{min-width:36px;height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 1.05rem/1 inherit;cursor:pointer;padding:0 8px;opacity:.95}
 .zoombtns button.all{font-size:.8rem}
 .zoombtns button[hidden]{display:none}
-.czs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.cz{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .82rem/1.2 inherit;cursor:pointer;min-height:34px}
-.cz.on{background:var(--hl,#E3EEFB);border-color:var(--hl-line,#C5DAF4);color:var(--hl-ink,#1F4E8C)}
 .maphint{margin:4px 2px 0;font-size:.8rem;color:var(--muted)}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox path{fill:#E4E6EE;stroke:#FFFFFF;stroke-width:.5;cursor:pointer}
@@ -269,7 +266,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202235058";
+const BUILD = "20261202235410";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -354,14 +351,13 @@ function render(){
   let h = `<div class="acts allrow" style="margin-bottom:4px;justify-content:flex-start"><button class="btn" type="button" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button></div>`;
   /* Kart */
   h += sec("kart", "Kart", null,
-    `<div class="czs" role="group" aria-label="Zoom til verdensdel">${DELER.map(d => `<button type="button" class="cz${czValgt === d ? " on" : ""}" data-cz="${d}">${d}</button>`).join("")}</div>
-    <div class="mapbox" id="mapbox">${MAP}<div class="zoombtns"><button type="button" class="all" data-z="0" hidden>Hele kartet</button><button type="button" data-z="-1" aria-label="Zoom ut">−</button><button type="button" data-z="1" aria-label="Zoom inn">+</button></div></div>
+    `<div class="mapbox" id="mapbox">${MAP}<div class="zoombtns"><button type="button" class="all" data-z="0" hidden>Hele kartet</button><button type="button" data-z="-1" aria-label="Zoom ut">−</button><button type="button" data-z="1" aria-label="Zoom inn">+</button></div></div>
      <div class="legend">${TYPER.map(t => `<span><i class="sw t-${t}"></i>${TYPETXT[t]} (${cType[t] || 0})</span>`).join("")}<span><i class="sw"></i>Ikke besøkt</span></div>
-     <p class="maphint">Trykk på en verdensdel, knip med to fingre eller bruk + og − for å zoome. Dra for å flytte kartet når det er forstørret.</p>
+     <p class="maphint">Knip med to fingre eller bruk + og − for å zoome. Dra for å flytte kartet når det er forstørret.</p>
      <p class="maptip" id="maptip">${valgt && data.land.find(l => l.navn === valgt) ? tipFor(data.land.find(l => l.navn === valgt)) : "Trykk på et land for å se navnet."}</p>`);
 
   /* Fordeling */
-  h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista.</p>`);
+  h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
 
   /* Liste */
   const q = F.q.trim().toLowerCase();
@@ -392,7 +388,7 @@ const tipFor = x => `<b>${esc(x.navn)}</b> · ${esc(x.del)} · ${TYPETXT[x.type]
 /* Trykk på et land i lista: kartet åpnes, zoomer til landet og markerer det */
 function showOnMap(kart){
   const x = data.land.find(l => l.kart === kart); if(!x) return;
-  valgt = x.navn; czValgt = "";
+  valgt = x.navn;
   if(shut.has("kart")){ shut.delete("kart"); store.set("land-lukket", [...shut]); }
   render();
   const box = $("mapbox"), el = box && box.querySelector(`[data-n="${CSS.escape(kart)}"]`); if(!el) return;
@@ -414,7 +410,11 @@ const view$ = $("view");
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
 view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("land-sort", F.so); render(); } });
 view$.addEventListener("click", e => {
-  const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render(); return; }
+  const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render();
+    if(k === "del"){ /* verdensdel: kartet zoomer til den, og tilbake til hele kartet når den velges bort */
+      if(F.del) zoomRect(CONT[F.del]); else { Z.x = 0; Z.y = 0; Z.w = VW; applyZoom(); }
+      if(!shut.has("kart") && $("mapbox")) $("mapbox").scrollIntoView({behavior:"smooth", block:"center"}); }
+    return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
     if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; render(); }
@@ -422,10 +422,7 @@ view$.addEventListener("click", e => {
     else if(a.dataset.a === "ny") dialog(null);
     else if(a.dataset.a === "endre") dialog(a.dataset.k);
     return; }
-  const cz = e.target.closest("[data-cz]"); if(cz){ czValgt = czValgt === cz.dataset.cz ? "" : cz.dataset.cz;
-    view$.querySelectorAll("[data-cz]").forEach(b => b.classList.toggle("on", b.dataset.cz === czValgt));
-    if(czValgt) zoomRect(CONT[czValgt]); else { Z.x = 0; Z.y = 0; Z.w = VW; applyZoom(); } return; }
-  if(e.target.closest("#mapbox [data-z]")){ czValgt = ""; view$.querySelectorAll("[data-cz]").forEach(b => b.classList.remove("on")); return; }
+  if(e.target.closest("#mapbox [data-z]")) return;
   if(e.target.closest("#mapbox") && Z.dragged){ Z.dragged = false; return; }
   const p = e.target.closest("#mapbox [data-n]");
   if(p){ const x = data.land.find(l => l.kart === p.dataset.n);
@@ -452,7 +449,6 @@ const Z = {x:0, y:0, w:1000, h:520, dragged:false};
 const VW = 1000, VH = 520, ZMAX = 20;
 /* Utsnitt for hver verdensdel i kartets koordinater (x, y, bredde, høyde) */
 const CONT = {"Europa": [434.1, 68.8, 184.5, 114], "Asia": [558.8, 113.1, 359.6, 215.3], "Afrika": [447, 169.9, 198, 239.7], "Nord-Amerika": [138.2, 67.5, 254.7, 202.9], "Sør-Amerika": [271.3, 251, 148.8, 221.8], "Oseania": [772, 292.9, 230.1, 155.1]};
-let czValgt = "";
 function zoomRect(r, pad){ const k = pad || 1.08; Z.w = Math.min(VW, Math.max(r[2] * k, r[3] * k * VW / VH, VW / ZMAX)); Z.h = Z.w * VH / VW; Z.x = r[0] + r[2] / 2 - Z.w / 2; Z.y = r[1] + r[3] / 2 - Z.h / 2; applyZoom(); }
 function applyZoom(){
   const box = $("mapbox"); if(!box) return;
