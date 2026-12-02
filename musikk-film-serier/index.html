@@ -57,8 +57,8 @@ button,select,input{font:inherit;color:inherit}
 /* Faner */
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:6px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-/* På Mac og andre store skjermer brytes fanene over flere linjer, så alle synes uten sidelengs rulling */
-@media (min-width:700px){.tabs{flex-wrap:wrap;overflow-x:visible}}
+/* Med mus eller styreflate (Mac) brytes fanene over flere linjer, så alle synes uten sidelengs rulling; på telefon rulles de sidelengs */
+@media (pointer:fine), (min-width:700px){.tabs{flex-wrap:wrap;overflow-x:visible}}
 .tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.92rem;white-space:nowrap}
 .tab{--tb:#E4E1F7;--tl:#C9C3EE;--tc:#2E2A52;--ts:#2E2A52;--ti:#FFFFFF}
 .tab.film{--tb:#D5ECEF;--tl:#A9D5DB;--tc:#11414A;--ts:#11414A}
@@ -230,7 +230,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202133621";
+const BUILD = "20261202133808";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
