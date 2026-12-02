@@ -503,7 +503,7 @@ function vFerdig(){
   const list = data.ferdig.filter(f => qOk(f.t, F.fq) && (!F.fv || (F.fv === "notv" ? !f.tv : !!newSeason(f)))).sort((a,b) => a.t.localeCompare(b.t,"nb"));
   const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
   const seasons = data.ferdig.reduce((t,f) => t + nS(f), 0);
-  let h = `<div class="sum"><div class="hl"><b>${data.ferdig.length}</b><span>Serier sett</span></div><div><b>${seasons}</b><span>Sesonger</span></div><div><b>${data.toppserier.length}</b><span>I Topp serier sett</span></div></div>`;
+  let h = `<div class="sum"><div class="hl"><b>${data.ferdig.length}</b><span>Serier sett</span></div><div><b>${seasons}</b><span>Sesonger</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.fq ? " on" : ""}" type="search" data-k="fq" value="${esc(F.fq)}" placeholder="Søk i serier sett" aria-label="Søk">
     <select class="ctl${F.fv ? " on" : ""}" data-k="fv" aria-label="Status">${opt("","Alle statuser",F.fv)}${opt("ny","Med ny sesong",F.fv)}${opt("notv","Uten TVmaze",F.fv)}</select>
     ${resetBtn(["fq","fv"])}</div>` + merkRow();
