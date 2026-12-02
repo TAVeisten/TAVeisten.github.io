@@ -232,7 +232,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202135554";
+const BUILD = "20261202140315";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -248,7 +248,7 @@ let data = null, sha = null, view = "serier", edit = false, loadedAt = new Date(
 let tvm = store.get("mfs-tvm") || {};          // TVmaze-svar per serie-ID
 let tvmCheckedAt = store.get("mfs-tvm-at") || 0;
 let checking = false, checkMsg = "";
-const F = { fv:"", tv2:"", q:"", tj:"", st:"", fq:"", tq:"", tl:"", tg:"", mq:"", ml:"", md:"", bl:"", bd:"" };
+const F = { so:store.get("mfs-sort") || "", fv:"", tv2:"", q:"", tj:"", st:"", fq:"", tq:"", tl:"", tg:"", mq:"", ml:"", md:"", bl:"", bd:"" };
 
 /* ---------- tid ---------- */
 const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
@@ -437,14 +437,15 @@ function vSerier(){
     <div class="hl"><b>${cConf}</b><span>Ny sesong bekreftet</span></div><div><b>${cUn}</b><span>Ikke bekreftet</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk serie eller tjeneste" aria-label="Søk">
     <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
-    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select></div>`;
+    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select>
+    <select class="ctl${F.so ? " on" : ""}" data-k="so" aria-label="Sortering">${opt("","Sorter: A–Å",F.so)}${opt("dato","Sorter: Dato",F.so)}</select></div>`;
   h += `<div class="acts" style="margin-bottom:4px"><button class="btn" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button>${edit ? `<button class="btn pri" data-a="ny">Legg til serie</button>` : ""}</div>`;
   h += sect("now", "Ser nå", now.length, now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`, 2);
   const groups = [["date","Bekreftet, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["wait","Sjekkes …"]];
   const by = {}; wait.forEach(w => { const k = info(w[0]).k; (by[k] = by[k] || []).push(w); });
   let body = "";
   groups.forEach(([k,label]) => { const g = by[k]; if(!g) return;
-    g.sort((a,b) => (k === "date" ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
+    g.sort((a,b) => (k === "date" && F.so === "dato" ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
     body += sect("w-" + k, label, g.length, `<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
   h += sect("wait", "Venter på", wait.length, body || `<div class="empty">Ingen serier her.</div>`, 2);
   const tjc = {}; all.map(x => x[0]).filter(s => qOk(s.t + " " + s.tj, F.q) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
@@ -680,7 +681,7 @@ function doEndre(i){
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
 const view$ = $("view");
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
-view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; render(); } });
+view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
 view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
