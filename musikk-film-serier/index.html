@@ -77,6 +77,8 @@ button,select,input{font:inherit;color:inherit}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
 .ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
 .controls input[type="search"]{grid-column:1/-1}
+.sortrow{display:flex;justify-content:flex-end;margin:0 0 8px}
+.sortrow .ctl{width:auto}
 .ctl.on{background:var(--hl);border-color:var(--hl-line);color:var(--hl-ink)}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.88rem;font-weight:600}
 .btn.pri{background:var(--band);border-color:var(--band);color:var(--band-ink)}
@@ -232,7 +234,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202140916";
+const BUILD = "20261202141435";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -437,8 +439,7 @@ function vSerier(){
     <div class="hl"><b>${cConf}</b><span>Ny sesong bekreftet</span></div><div><b>${cUn}</b><span>Ikke bekreftet</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk serie eller tjeneste" aria-label="Søk">
     <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
-    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select>
-    <select class="ctl${F.so ? " on" : ""}" data-k="so" aria-label="Sortering">${opt("","Sorter: A–Å",F.so)}${opt("dato","Sorter: Dato",F.so)}</select></div>`;
+    <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select></div>`;
   h += `<div class="acts" style="margin-bottom:4px"><button class="btn" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button>${edit ? `<button class="btn pri" data-a="ny">Legg til serie</button>` : ""}</div>`;
   h += sect("now", "Ser nå", now.length, now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`, 2);
   const groups = [["date","Bekreftet, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["wait","Sjekkes …"]];
@@ -446,7 +447,8 @@ function vSerier(){
   let body = "";
   groups.forEach(([k,label]) => { const g = by[k]; if(!g) return;
     g.sort((a,b) => (k === "date" && F.so === "dato" ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
-    body += sect("w-" + k, label, g.length, `<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
+    const sortRow = k === "date" ? `<div class="sortrow"><select class="ctl${F.so ? " on" : ""}" data-k="so" aria-label="Sortering i Bekreftet, med dato">${opt("","Sorter: A–Å",F.so)}${opt("dato","Sorter: Dato",F.so)}</select></div>` : "";
+    body += sect("w-" + k, label, g.length, `${sortRow}<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
   h += sect("wait", "Venter på", wait.length, body || `<div class="empty">Ingen serier her.</div>`, 2);
   const tjc = {}; all.map(x => x[0]).filter(s => qOk(s.t + " " + s.tj, F.q) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
   h += sect("fordeling", "Fordeling", Object.keys(tjc).length, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
