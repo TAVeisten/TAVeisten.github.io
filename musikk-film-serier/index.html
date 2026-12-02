@@ -234,7 +234,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202154719";
+const BUILD = "20261202172231";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -630,8 +630,8 @@ function doSett(i){
 function doTilVent(kind, title){
   const src = kind === "topp" ? data.toppserier : data.ferdig, e = src.find(x => x.t === title); if(!e) return;
   const ns = newSeason(e), n = ns ? ns.n : seenMax(e) + 1;
-  dialog(`<h3>${esc(e.t)} til Venter på?</h3><p>Serien flyttes fra ${kind === "topp" ? `Topp serier sett (plass ${e.n})` : "Serier sett"} til Venter på med S${n}.${kind === "topp" ? " Når alle sesongene er sett, kan den settes tilbake på plassen sin." : ""}</p>
-    <div class="form"><label>Tjenester<input class="ctl" id="vJ" placeholder="Netflix"></label></div>
+  const o = dialog(`<h3>${esc(e.t)} til Venter på?</h3><p>Serien flyttes fra ${kind === "topp" ? `Topp serier sett (plass ${e.n})` : "Serier sett"} til Venter på med S${n}.${kind === "topp" ? " Når alle sesongene er sett, kan den settes tilbake på plassen sin." : ""}</p>
+    <div class="form"><label>Tjenester<input class="ctl" id="vJ"></label></div>
     <div class="acts" style="margin-top:10px"><button class="btn pri" data-ok="1">Lagre</button><button class="btn" data-x>Avbryt</button></div>`,
     o => { const tj = o.querySelector("#vJ").value.trim();
       return save(`${e.t}: til Venter på S${n}`, d => {
@@ -641,6 +641,16 @@ function doTilVent(kind, title){
         if(kind === "topp"){ z.topp = x; L.forEach((t,k) => t.n = k + 1); }
         d.serier.push(z);
       }); });
+  /* Fyll inn tjenesten når TVmaze viser en strømmetjeneste som finnes i Norge */
+  if(e.tv) fetch(`${TVM}/shows/${e.tv}`).then(r => r.ok ? r.json() : null).then(sh => {
+    const el = o.querySelector("#vJ"), tj = sh && tjFromShow(sh); if(el && tj && !el.value) el.value = tj;
+  }).catch(() => {});
+}
+/* Strømmetjeneste fra TVmaze, med navnet slik det står i listene; tom når TVmaze bare viser en TV-kanal fra et annet land */
+function tjFromShow(sh){
+  const n = ((sh.webChannel || {}).name || "") + " | " + ((sh.network || {}).name || "");
+  const hit = [["Apple TV",/apple/i],["Disney+",/disney/i],["HBO Max",/hbo|(^| )max( |$)/i],["Netflix",/netflix/i],["NRK TV",/nrk/i],["Prime Video",/prime video|amazon/i],["SkyShowtime",/skyshowtime/i],["TV 2 Play",/tv ?2/i],["Viaplay",/viaplay/i]].find(t => t[1].test(n));
+  return hit ? hit[0] : "";
 }
 function doStart(i){
   const s = data.serier[i];
@@ -656,7 +666,7 @@ function doEndre(i){
     <div class="form"><label>Tittel<input class="ctl" id="fT" value="${esc(s.t)}"></label>
     <label>Sesong<input class="ctl" id="fS" value="${esc(s.s)}" placeholder="S2"></label>
     <label>Episoder<input class="ctl" id="fE" type="number" min="1" inputmode="numeric" value="${s.ep || ""}"></label>
-    <label>Tjenester<input class="ctl" id="fJ" value="${esc(s.tj)}" placeholder="Netflix"></label>
+    <label>Tjenester<input class="ctl" id="fJ" value="${esc(s.tj)}"></label>
     <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
     <label>Ny sesong<select class="ctl" id="fQ"><option value="nei"${s.q ? " selected" : ""}>Ikke bekreftet</option><option value="ja"${s.q ? "" : " selected"}>Bekreftet</option></select></label>
     <label>Premiere i Norge<input class="ctl" id="fP" type="date" value="${esc(s.pd || "")}"></label>
