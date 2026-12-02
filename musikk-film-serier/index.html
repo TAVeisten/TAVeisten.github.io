@@ -234,7 +234,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202175637";
+const BUILD = "20261202180310";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -387,8 +387,9 @@ function info(s){
     if(!s.slutt && !s.mini) tags.push(nextInfo(s, x, cur + 1).tag);
     return {k:"now", tags};
   }
+  /* I Venter på står status i gruppeoverskriften, så merket viser bare datoen */
   const n = nextInfo(s, x, Math.min(...s.sn));
-  return {k:n.k, d:n.d, tags:[n.tag]};
+  return {k:n.k, d:n.d, tags: n.k === "date" ? [[n.tag[0].replace(" bekreftet · ", " "), n.tag[1]]] : []};
 }
 
 /* ---------- visning ---------- */
