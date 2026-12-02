@@ -54,10 +54,6 @@ button,select,input{font:inherit;color:inherit}
 .tot .nl{flex-basis:100%;height:0}
 .tot .sm{font-size:.78rem;font-weight:700;color:var(--band-ink)}
 .tot i{font-style:normal}
-/* Land: tettere første linje, litt større prikker og litt mindre tekst og tall på jobb/privat */
-.tot{column-gap:3px}
-.tot .dot{margin:0;font-size:1.4em;line-height:1.05;opacity:.9}
-.tot .lb{font-size:.9em}
 .status b{color:var(--band-ink);font-weight:600}
 
 /* Faner */
@@ -258,7 +254,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202231115";
+const BUILD = "20261202231835";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -338,15 +334,13 @@ function render(){
   if(!data) return;
   const L = data.land, cDel = count(L, "del"), cType = count(L, "type");
   const deler = DELER.filter(d => cDel[d]).length;
-  $("tot").innerHTML = `<span><b>${L.length}</b> land</span>` +
-    TYPER.map(t => `<span class="dot">·</span><span class="lb">${TYPETXT[t]} <b>${cType[t] || 0}</b></span>`).join("") +
-    `<span class="nl"></span><span><b>${deler}</b> av 6 verdensdeler</span>`;
+  $("tot").innerHTML = `<span><b>${L.length}</b> land i <b>${deler}</b> av 6 verdensdeler</span>`;
 
   let h = `<div class="acts allrow" style="margin-bottom:4px;justify-content:flex-start"><button class="btn" type="button" data-a="alle">${shut.size ? "Åpne alle" : "Lukk alle"}</button></div>`;
   /* Kart */
   h += sec("kart", "Kart", null,
     `<div class="mapbox" id="mapbox">${MAP}</div>
-     <div class="legend">${TYPER.map(t => `<span><i class="sw t-${t}"></i>${TYPETXT[t]}</span>`).join("")}<span><i class="sw"></i>Ikke besøkt</span></div>
+     <div class="legend">${TYPER.map(t => `<span><i class="sw t-${t}"></i>${TYPETXT[t]} (${cType[t] || 0})</span>`).join("")}<span><i class="sw"></i>Ikke besøkt</span></div>
      <p class="maptip" id="maptip">${valgt ? esc(valgt) : "Trykk på et land for å se navnet."}</p>`);
 
   /* Fordeling */
