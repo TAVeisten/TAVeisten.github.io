@@ -260,13 +260,12 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
   </div>
 
   <main id="view"></main>
-  <p class="note">Endringer i lista gjøres via Claude.</p>
 </div>
 <script>
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202235828";
+const BUILD = "20261203000022";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
