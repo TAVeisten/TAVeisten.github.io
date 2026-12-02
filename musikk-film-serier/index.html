@@ -232,7 +232,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202135244";
+const BUILD = "20261202135554";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -261,7 +261,7 @@ function showStatus(){
   if(!data) return;
   let s = "Oppdatert " + stamp(new Date(data.updated)) + "<br>Siden lastet kl. <b>" + hms(loadedAt) + "</b>";
   if(checking) s += "<br>" + esc(checkMsg);
-  else if(tvmCheckedAt) s += "<br>Seriestatus sjekket " + stamp(new Date(tvmCheckedAt));
+  else if(tvmCheckedAt) s += "<br>Status sjekket " + stamp(new Date(tvmCheckedAt));
   $("status").innerHTML = s;
 }
 const dShort = iso => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"});
@@ -535,7 +535,7 @@ function render(){
   if(!data) return;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === view)));
   const nå = data.serier.filter(z => z.nå).length, tall = n => n.toLocaleString("nb-NO");
-  $("tot").innerHTML = `<span><b>${tall(data.serier.length + data.ferdig.length + data.toppserier.length)} serier:</b></span><span>${nå} ser nå <i class="dot">·</i></span><span>${data.serier.length - nå} venter på <i class="dot">·</i></span><span>${data.ferdig.length} sett <i class="dot">·</i></span><span>${data.toppserier.length} topp</span>`
+  $("tot").innerHTML = `<span><b>${tall(data.serier.length + data.ferdig.length + data.toppserier.length)} serier:</b></span><i class="nl"></i><span>${nå} ser nå <i class="dot">·</i></span><span>${data.serier.length - nå} venter på <i class="dot">·</i></span><span>${data.ferdig.length} sett <i class="dot">·</i></span><span>${data.toppserier.length} topp</span>`
     + `<i class="nl"></i><span class="sm">Topp ${data.filmer.length} filmer <i class="dot">·</i></span><span class="sm">Topp ${data.album.length} album <i class="dot">·</i></span><span class="sm">Topp ${data.ballader.length} power ballads</span>`;
   const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
   v.innerHTML = view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view);
