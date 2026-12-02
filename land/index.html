@@ -260,7 +260,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203005000";
+const BUILD = "20261203005500";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -396,10 +396,6 @@ function markMap(){
     const sel = valgt && x.navn === valgt;
     return {stroke:true, color:sel ? col.ink : col[x.type], weight:sel ? 3 : 1.5, opacity:1, fill:true, fillColor:col[x.type], fillOpacity:.45}; };
   Object.entries(LAYERS).forEach(([n, l]) => { l.setStyle(st(n)); if(valgt && byKart[n] && byKart[n].navn === valgt) l.bringToFront(); });
-  /* Små besøkte land får en prikk når kartet viser hele verden eller en verdensdel */
-  Object.entries(DOTS).forEach(([n, d]) => { const x = byKart[n], show = x && map.getZoom() < homeZ + 3;
-    if(show){ const sel = valgt && x.navn === valgt; d.setStyle({color:sel ? col.ink : col.edge, weight:sel ? 2 : 1, fillColor:col[x.type], fillOpacity:1}); if(!map.hasLayer(d)) d.addTo(map); }
-    else if(map.hasLayer(d)) d.remove(); });
 }
 const view$ = $("view");
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
@@ -439,21 +435,23 @@ const WORLD = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json
 const HOME = [[-56, -170], [78, 180]];
 /* Utsnitt for hver verdensdel (sør-vest, nord-øst) */
 const CONTB = {"Europa": [[34, -25], [71, 45]], "Asia": [[-11, 25], [60, 150]], "Afrika": [[-35, -18], [38, 52]], "Nord-Amerika": [[7, -170], [72, -52]], "Sør-Amerika": [[-56, -82], [13, -34]], "Oseania": [[-48, 110], [0, 180]]};
-/* Deler av land som har egen farge på kartet (et besøk på fastlandet farger ikke disse) */
+/* Deler av land som ikke farges når landet er besøkt (fjerne øyer og områder) */
 const SPLIT = {
   "United States of America": [["Alaska", (lo, la) => la > 50 && (lo < -129 || lo > 170)], ["Hawaii", (lo, la) => la < 30 && lo < -150]],
-  "Norway": [["Svalbard", (lo, la) => la > 74]],
+  "Norway": [["Svalbard", (lo, la) => la > 74], ["Jan Mayen", (lo, la) => lo < 0]],
+  "Portugal": [["Asorene og Madeira", (lo, la) => lo < -10]],
+  "South Africa": [["Prins Edward-øyene", (lo, la) => la < -40]],
   "France": [["Frankrikes oversjøiske områder", (lo, la) => lo < -10 || lo > 20 || la < 35]],
   "Netherlands": [["Nederlands oversjøiske områder", (lo, la) => la < 30]]
 };
 let map = null, mapEl = null, homeZ = 0, polys = {};
-const LAYERS = {}, DOTS = {};
+const LAYERS = {};
 function mapColors(){
   const c = {}, el = document.createElement("i"); document.body.appendChild(el);
   TYPER.forEach(t => { el.className = "t-" + t; c[t] = getComputedStyle(el).getPropertyValue("--c").trim(); });
   el.remove();
   const root = getComputedStyle(document.documentElement);
-  c.ink = root.getPropertyValue("--ink").trim(); c.edge = root.getPropertyValue("--card").trim();
+  c.ink = root.getPropertyValue("--ink").trim();
   return c;
 }
 function mapBox(){
@@ -523,9 +521,7 @@ async function initMap(){
     const r = await fetch(WORLD); if(!r.ok) throw new Error("HTTP " + r.status);
     const t = await r.json();
     L.geoJSON(splitWorld(topojson.feature(t, t.objects.countries).features), {
-      onEachFeature:(f, l) => { const n = f.properties.name; LAYERS[n] = l; l.on("click", () => mapClick(n));
-        const P = polys[n], area = P.reduce((a, p) => a + ringArea(p[0]), 0);
-        if(area < 1){ const d = L.circleMarker(mainBounds(n).getCenter(), {radius:3.5}); d.on("click", () => mapClick(n)); DOTS[n] = d; } }
+      onEachFeature:(f, l) => { const n = f.properties.name; LAYERS[n] = l; l.on("click", () => mapClick(n)); }
     }).addTo(map);
   }catch(e){ $("maptip").innerHTML = '<span class="err">Fikk ikke hentet landgrensene (' + esc(e.message) + ').</span>'; }
   markMap();
