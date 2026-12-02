@@ -422,7 +422,8 @@ function card(s, i){
 }
 
 /* Seksjoner som kan lukkes; siden husker hva som er lukket */
-let shut = new Set(store.get("mfs-shut") || []);
+// Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
+let shut = new Set(["w-conf","w-unconf","w-wait"]);
 // Åpne alle / Lukk alle for the tab that is shown; syncAll() sets the text and hides it when the tab has fewer than two parts
 const allBtn = () => `<div class="acts allrow" style="margin-bottom:4px"><button class="btn" data-a="alle">Åpne alle</button></div>`;
 function syncAll(){
@@ -734,7 +735,7 @@ view$.addEventListener("click", e => {
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
     if(a.dataset.a === "alle"){ const secs = [...view$.querySelectorAll(".sec")], close = secs.every(x => x.classList.contains("open"));
-      secs.forEach(x => close ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); store.set("mfs-shut", [...shut]); render();
+      secs.forEach(x => close ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); render();
       const first = view$.querySelector(".sec"); if(close && first && first.getBoundingClientRect().top < 0) first.scrollIntoView({block:"start"}); }
     else if(a.dataset.a === "nullstill"){ a.dataset.keys.split(",").forEach(k => F[k] = ""); render(); }
     else if(a.dataset.a === "tilvent") doTilVent(a.dataset.k, a.dataset.t);
@@ -749,7 +750,7 @@ view$.addEventListener("click", e => {
 function toggleSec(sec){
   const id = sec.dataset.sec, open = !sec.classList.contains("open");
   sec.classList.toggle("open", open); sec.firstElementChild.setAttribute("aria-expanded", String(open));
-  if(open) shut.delete(id); else shut.add(id); store.set("mfs-shut", [...shut]);
+  if(open) shut.delete(id); else shut.add(id);
   syncAll();
   if(!open && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({block:"start"});
 }
