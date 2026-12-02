@@ -41,7 +41,9 @@ h2{font-weight:800;font-size:1.3rem;font-size:clamp(.95rem,calc((50cqi - 28px) /
 .hero.gig{--hero:#4A2D6B;--hero-sub:#DCCDEE;--stripe:#B98AF0}
 .hero.kino{--hero:#123B4A;--hero-sub:#BCD3DB;--stripe:#4FB3C7}
 .hero.fisk{--hero:#1F4433;--hero-sub:#C3DCCD;--stripe:#5DBB86}
-@media (prefers-color-scheme: dark){.hero.job{--hero:#1F3550;--hero-sub:#B5C6DD;--stripe:#4F86C9}.hero.gig{--hero:#3A2652;--hero-sub:#CDBCE2;--stripe:#9A6FD1}.hero.kino{--hero:#163A47;--hero-sub:#A9C3CC;--stripe:#3E97AA}.hero.fisk{--hero:#1B3A2C;--hero-sub:#B3CCBE;--stripe:#4A9E70}}
+.hero.mfs{--hero:#2E2A52;--hero-sub:#C9C5E6;--stripe:#8E86E0}
+.hero.land{--hero:#2F3F4F;--hero-sub:#C3D0DC;--stripe:#8FA9C2}
+@media (prefers-color-scheme: dark){.hero.job{--hero:#1F3550;--hero-sub:#B5C6DD;--stripe:#4F86C9}.hero.gig{--hero:#3A2652;--hero-sub:#CDBCE2;--stripe:#9A6FD1}.hero.kino{--hero:#163A47;--hero-sub:#A9C3CC;--stripe:#3E97AA}.hero.fisk{--hero:#1B3A2C;--hero-sub:#B3CCBE;--stripe:#4A9E70}.hero.mfs{--hero:#2B2750;--hero-sub:#B9B4E0;--stripe:#7A72CC}.hero.land{--hero:#28384A;--hero-sub:#AFC0CF;--stripe:#7891AB}}
 /* Boble på konsertkortet: nye konserter fra favorittene siden sist (lyseblå, ikke rød) */
 .hero .hnew{align-self:center;background:#e6eefc;color:#2a52b8;font-weight:700;font-size:.82rem;line-height:1.2;border-radius:999px;padding:4px 10px}
 .hero .hnew[hidden]{display:none}
@@ -104,20 +106,22 @@ html:not(.top) body{padding-top:0}
       <a class="hname" href="https://taveisten.github.io/kino/">Kinoprogram Drammen</a>
       <span class="hsub">Med IMDb og Rotten Tomatoes</span>
     </div>
+    <div class="hero mfs">
+      <span class="hicon">🎞️</span>
+      <a class="hname" href="https://taveisten.github.io/musikk-film-serier/" aria-label="Musikk, film &amp; serier">Musikk, film<br>&amp;&nbsp;serier</a>
+      <span class="hsub">Serier nå og topplister</span>
+    </div>
+    <div class="hero land">
+      <span class="hicon">🌍</span>
+      <a class="hname" href="https://taveisten.github.io/land/">Land jeg har besøkt</a>
+      <span class="hsub">Kart og liste</span>
+    </div>
   </div>
 
   <h2>Claude</h2>
   <div class="list">
     <a class="item" href="https://claude.ai/new">
       <span class="icon">💬</span><span class="txt"><span class="name">Ny chat</span></span><span class="arrow">›</span></a>
-  </div>
-
-  <h2>Lister</h2>
-  <div class="list">
-    <a class="item" href="https://taveisten.github.io/land/">
-      <span class="icon">🌍</span><span class="txt"><span class="name">Land jeg har besøkt</span></span><span class="arrow">›</span></a>
-    <a class="item" href="https://taveisten.github.io/musikk-film-serier/">
-      <span class="icon">🎞️</span><span class="txt"><span class="name">Musikk, film & serier</span></span><span class="arrow">›</span></a>
   </div>
 
   <h2>Privat</h2>
