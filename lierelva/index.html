@@ -79,6 +79,9 @@ h3{font-size:1rem;margin:0 0 6px}
 nav{position:sticky;top:0;z-index:5;background:var(--sheet);margin:0 -16px;padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
 @media (min-width:760px){nav{margin:0 -28px;padding:8px 28px}}
 nav a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.88rem;padding:5px 10px;border-radius:999px;background:var(--chip)}
+/* Åpne alle / Lukk alle: own row under the menu, to the right (not in the menu, so the pinned menu stays one line on mobile) */
+.allrow{display:flex;justify-content:flex-end;margin:10px 0 -12px}
+.allbtn{font:inherit;font-weight:600;font-size:.88rem;color:var(--accent);background:none;border:1px solid var(--accent);padding:4px 10px;border-radius:999px;cursor:pointer}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer}
@@ -190,7 +193,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
 .news .ns{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .news .ns b{display:block;margin-bottom:3px}
 .news .ns ul{margin:0;padding-left:18px;display:grid;gap:2px}
-@media (max-width:520px){nav{gap:4px}nav a{padding:5px 8px;font-size:.84rem}@media (max-width:389px){nav a{padding:5px 6px;font-size:.78rem}}body{font-size:14.5px}h1{font-size:1.5rem}.sheet{padding:10px 12px 24px}nav{margin:0 -12px;padding:8px 12px}.box{padding:10px}.chart{height:230px}.kpi .v{font-size:1.25rem}}
+@media (max-width:520px){nav{gap:4px}nav a,.allbtn{padding:5px 8px;font-size:.84rem}.allbtn{padding:4px 8px}@media (max-width:389px){nav a,.allbtn{padding:5px 6px;font-size:.78rem}.allbtn{padding:4px 6px}}body{font-size:14.5px}h1{font-size:1.5rem}.sheet{padding:10px 12px 24px}nav{margin:0 -12px;padding:8px 12px}.box{padding:10px}.chart{height:230px}.kpi .v{font-size:1.25rem}}
 </style>
 </head>
 <body>
@@ -206,6 +209,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
   <nav>
     <a href="#sesong">Sesong</a><a href="#alle">Alle år</a><a href="#aar">År for år</a><a href="#topp">Topplister</a><a href="#fangster">Fangster</a>
   </nav>
+  <div class="allrow"><button type="button" class="allbtn" id="foldAll" aria-expanded="false">Åpne alle</button></div>
 
   <section id="sesong">
     <h2 id="sesongTittel">Sesong</h2>
@@ -312,9 +316,19 @@ var ART = {L:"Laks",S:"Sjøørret"};
   s.classList.add("fold"); if (id !== "sesong") s.classList.add("shut");
   h.setAttribute("role", "button"); h.setAttribute("tabindex", "0"); h.setAttribute("aria-expanded", id === "sesong" ? "true" : "false");
 });
-function openSec(id){ var s = document.getElementById(id); if (s && s.classList.contains("shut")) { s.classList.remove("shut"); s.querySelector("h2").setAttribute("aria-expanded", "true"); } }
+function openSec(id){ var s = document.getElementById(id); if (s && s.classList.contains("shut")) { s.classList.remove("shut"); s.querySelector("h2").setAttribute("aria-expanded", "true"); syncAll(); } }
 function toggleSec(s){ var shut = s.classList.toggle("shut"); s.querySelector("h2").setAttribute("aria-expanded", shut ? "false" : "true");
-  if (shut && s.getBoundingClientRect().top < 0) s.scrollIntoView(); }
+  if (shut && s.getBoundingClientRect().top < 0) s.scrollIntoView(); syncAll(); }
+// Åpne alle / Lukk alle: shows «Lukk alle» when all five sections are open
+var FOLDS = ["sesong","alle","aar","topp","fangster"].map(function(id){ return document.getElementById(id); });
+function syncAll(){ var all = FOLDS.every(function(s){ return !s.classList.contains("shut"); }), b = document.getElementById("foldAll");
+  b.textContent = all ? "Lukk alle" : "Åpne alle"; b.setAttribute("aria-expanded", all ? "true" : "false"); }
+document.getElementById("foldAll").addEventListener("click", function(){
+  var shut = FOLDS.every(function(s){ return !s.classList.contains("shut"); });
+  FOLDS.forEach(function(s){ s.classList.toggle("shut", shut); s.querySelector("h2").setAttribute("aria-expanded", shut ? "false" : "true"); });
+  if (shut && FOLDS[0].getBoundingClientRect().top < 0) FOLDS[0].scrollIntoView();
+  syncAll();
+});
 // Høyden på menyen, så åpne overskrifter henger rett under den
 function navH(){ document.documentElement.style.setProperty("--navh", document.querySelector("nav").offsetHeight + "px"); }
 navH(); window.addEventListener("resize", navH);
