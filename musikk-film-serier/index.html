@@ -234,7 +234,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202152328";
+const BUILD = "20261202154719";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -686,16 +686,15 @@ function tvFind(o, query){
 function doEndreSett(kind, title){
   const topp = kind === "topp", e = (topp ? data.toppserier : data.ferdig).find(x => x.t === title); if(!e) return;
   const o = dialog(`<h3>Endre ${esc(e.t)}</h3><p>${topp ? `Topp serier sett, plass ${e.n}` : "Serier sett"}</p>
-    <div class="form">${topp ? `<label>Antall sesonger sett<input class="ctl" id="eS" type="number" min="1" inputmode="numeric" value="${e.s}"></label>`
-      : `<label>Sesonger sett<input class="ctl" id="eS" value="${esc(e.s)}" placeholder="S1-2"></label>`}
+    <div class="form"><label>Sett til og med sesong<input class="ctl" id="eS" type="number" min="1" inputmode="numeric" value="${seenMax(e)}"></label>
     <label>TVmaze-ID (tom = ingen kobling)<input class="ctl" id="fV" type="number" inputmode="numeric" value="${e.tv || ""}"></label></div>
     <div class="acts" style="margin-top:8px"><button class="btn" type="button" id="fFind">Finn i TVmaze</button><button class="btn" type="button" id="eNo">Fjern kobling</button></div><div class="cand" id="fCand"></div>
     <div class="acts" style="margin-top:10px"><button class="btn pri" data-ok="1">Lagre</button><button class="btn" data-x>Avbryt</button></div>`,
     o => {
-      const sv = o.querySelector("#eS").value.trim().toUpperCase(), tv = +o.querySelector("#fV").value || null;
-      if(topp ? !(+sv >= 1) : !/^S\d/.test(sv)){ toast(topp ? "Skriv antall sesonger, f.eks. 2." : "Skriv sesongene, f.eks. S1-2.", true); return false; }
+      const n = Math.floor(+o.querySelector("#eS").value), tv = +o.querySelector("#fV").value || null;
+      if(!(n >= 1)){ toast("Skriv hvilken sesong du har sett til og med, f.eks. 2.", true); return false; }
       return save(`${e.t}: endret`, d => { const x = (topp ? d.toppserier : d.ferdig).find(y => y.t === e.t); if(!x) return false;
-        x.s = topp ? +sv : sv; x.tv = tv; });
+        x.s = topp ? n : (n > 1 ? `S1-${n}` : "S1"); x.tv = tv; });
     });
   tvFind(o, () => e.t);
   o.querySelector("#eNo").addEventListener("click", () => { o.querySelector("#fV").value = ""; o.querySelector("#fCand").textContent = "Koblingen fjernes når du lagrer."; });
