@@ -215,7 +215,8 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
   .mapbox path{fill:#2A2D3C;stroke:#171925}.mapbox .dot{stroke:#171925}
   .t-Jobb{--c:#6EA2EC}.t-Privat{--c:#5CC394}.t-Begge{--c:#A68CF0}}
 .mapbox .v{fill:var(--c)}
-.mapbox .sel{stroke:var(--ink);stroke-width:1.6}
+.mapbox .sel{stroke:var(--ink);stroke-width:2px}
+.mapbox.close .v[data-t].sel{stroke:var(--ink);stroke-width:6px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px 0;font-size:.85rem;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:6px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:#E4E6EE;border:1px solid var(--line)}
@@ -226,7 +227,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .chart .br .bb i{background:var(--bar)}
 h3.grp{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px}
 h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
-.lrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.lrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line);cursor:pointer}
+.lrow:hover{background:var(--hl,rgba(120,140,200,.08))}
+.listhint{margin:0 0 8px;font-size:.8rem;color:var(--muted)}
 .lrow:first-child{border-top:0}
 .lrow .ln{font-weight:600;flex:1 1 auto}
 .lrow .ld{color:var(--muted);font-size:.84rem;white-space:nowrap}
@@ -263,7 +266,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202233901";
+const BUILD = "20261202234628";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -351,7 +354,7 @@ function render(){
     `<div class="mapbox" id="mapbox">${MAP}<div class="zoombtns"><button type="button" class="all" data-z="0" hidden>Hele kartet</button><button type="button" data-z="-1" aria-label="Zoom ut">−</button><button type="button" data-z="1" aria-label="Zoom inn">+</button></div></div>
      <div class="legend">${TYPER.map(t => `<span><i class="sw t-${t}"></i>${TYPETXT[t]} (${cType[t] || 0})</span>`).join("")}<span><i class="sw"></i>Ikke besøkt</span></div>
      <p class="maphint">Knip med to fingre eller bruk + og − for å zoome. Dra for å flytte kartet når det er forstørret.</p>
-     <p class="maptip" id="maptip">${valgt ? esc(valgt) : "Trykk på et land for å se navnet."}</p>`);
+     <p class="maptip" id="maptip">${valgt && data.land.find(l => l.navn === valgt) ? tipFor(data.land.find(l => l.navn === valgt)) : "Trykk på et land for å se navnet."}</p>`);
 
   /* Fordeling */
   h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista.</p>`);
@@ -366,6 +369,7 @@ function render(){
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>
       <select class="ctl" data-k="so" aria-label="Sortering"><option value="del"${F.so === "del" ? " selected" : ""}>Per verdensdel</option><option value="navn"${F.so === "navn" ? " selected" : ""}>Alfabetisk</option></select>
     </div>`;
+  lb += `<p class="listhint">Trykk på et land for å se det på kartet.</p>`;
   if(F.q || F.del || F.type) lb += `<div class="sortrow"><button class="btn" type="button" data-a="nullstill">Nullstill filtre</button></div>`;
   const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${F.so === "navn" ? `<span class="ld">${esc(x.del)}</span>` : ""}${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
   if(!hits.length) lb += `<p class="empty">Ingen land passer til filteret.</p>`;
@@ -379,6 +383,21 @@ function render(){
   setupZoom();
   if(ak){ const el = $("view").querySelector(`[data-k="${ak}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
   window.scrollTo(0, y);
+}
+const tipFor = x => `<b>${esc(x.navn)}</b> · ${esc(x.del)} · ${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}`;
+/* Trykk på et land i lista: kartet åpnes, zoomer til landet og markerer det */
+function showOnMap(kart){
+  const x = data.land.find(l => l.kart === kart); if(!x) return;
+  valgt = x.navn;
+  if(shut.has("kart")){ shut.delete("kart"); store.set("land-lukket", [...shut]); }
+  render();
+  const box = $("mapbox"), el = box && box.querySelector(`[data-n="${CSS.escape(kart)}"]`); if(!el) return;
+  const b = el.getBBox(), pad = 2.2;
+  let w = Math.max(b.width * pad, b.height * pad * VW / VH, VW / ZMAX);
+  Z.w = Math.min(VW, w); Z.h = Z.w * VH / VW;
+  Z.x = b.x + b.width / 2 - Z.w / 2; Z.y = b.y + b.height / 2 - Z.h / 2;
+  applyZoom();
+  box.scrollIntoView({behavior:"smooth", block:"center"});
 }
 function markMap(){
   const box = $("mapbox"); if(!box) return;
@@ -404,9 +423,10 @@ view$.addEventListener("click", e => {
   const p = e.target.closest("#mapbox [data-n]");
   if(p){ const x = data.land.find(l => l.kart === p.dataset.n);
     valgt = x ? x.navn : "";
-    $("maptip").innerHTML = x ? `<b>${esc(x.navn)}</b> · ${esc(x.del)} · ${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}` : esc((NAMES.find(n => n[0] === p.dataset.n) || [0, p.dataset.n])[1]) + " – ikke besøkt";
+    $("maptip").innerHTML = x ? tipFor(x) : esc((NAMES.find(n => n[0] === p.dataset.n) || [0, p.dataset.n])[1]) + " – ikke besøkt";
     if(!x) valgt = ""; markMap(); return; }
   if(e.target.closest("#mapbox")) return;
+  const lr = e.target.closest(".lrow[data-n]"); if(lr && !e.target.closest("button")){ showOnMap(lr.dataset.n); return; }
   /* En åpen seksjon lukkes når du trykker inni den (ikke på lenker, knapper eller felt) */
   if(e.target.closest("a,button,input,select,label,.br")) return;
   const s = e.target.closest(".sec.open"); if(s) toggleSec(s);
