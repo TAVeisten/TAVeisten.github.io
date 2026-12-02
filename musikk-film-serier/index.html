@@ -162,7 +162,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .br.on .bt{color:var(--hl-ink);font-weight:700}.br.on .bb i{background:var(--hl-ink)}
 
 /* Redigering */
-.editbar{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem}
+.editbar{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin:0 0 8px;color:var(--muted);font-size:.85rem;text-align:right}
+.editbar.on{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
+.editbar[hidden]{display:none}
 .keybox,.dlg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
 .keybox p{margin:0 0 8px;font-size:.88rem}
 .kr{display:flex;gap:8px;flex-wrap:wrap}.kr .ctl{flex:1 1 220px}
@@ -217,8 +219,10 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
     <button class="tab musikk" role="tab" data-v="ballader">Topp 50 power ballads</button>
   </nav>
 
-  <main id="view"></main>
-
+  <div class="editbar">
+    <button class="btn" type="button" id="editTgl">Endre seriene</button>
+    <span id="editInfo">Bare for meg: krever GitHub-nøkkel.</span>
+  </div>
   <div class="keybox" id="keybox" hidden>
     <p>For å endre listene trengs en GitHub-nøkkel med tilgangen <b>Contents: Read and write</b> på repoet <b>TAVeisten.github.io</b>.
       Enklest er å <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">redigere nøkkelen du bruker i konsertkalenderen og kinoprogrammet</a>
@@ -228,10 +232,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
     <p class="err" id="keyErr"></p>
   </div>
 
-  <div class="editbar">
-    <button class="btn" type="button" id="editTgl">Endre seriene</button>
-    <span id="editInfo">Bare for meg: krever GitHub-nøkkel.</span>
-  </div>
+
+  <main id="view"></main>
+
 </div>
 
 <script>
@@ -239,7 +242,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202185821";
+const BUILD = "20261202222935";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -773,14 +776,14 @@ view$.addEventListener("keydown", e => { const sh = e.target.closest(".sh"); if(
 $("refresh").addEventListener("click", async () => { const b = $("refresh"); b.disabled = true; loadedAt = new Date(); data = null; await load(); await checkTVmaze(true); b.disabled = false; });
 $("editTgl").addEventListener("click", () => {
   if(!token()){ askKey(""); return; }
-  edit = !edit; $("editTgl").textContent = edit ? "Ferdig med å endre" : "Endre seriene";
+  edit = !edit; $("editTgl").textContent = edit ? "Ferdig med å endre" : "Endre seriene"; $("editTgl").parentElement.classList.toggle("on", edit);
   $("editInfo").textContent = edit ? "Endringene lagres på GitHub med en gang." : "Bare for meg: krever GitHub-nøkkel.";
   if(edit && !sha){ data = null; load(); } else render();
 });
 $("keySave").addEventListener("click", () => {
   const tk = $("keyIn").value.trim();
   if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)){ $("keyErr").textContent = "Det ser ikke ut som en GitHub-nøkkel. Den begynner med github_pat_."; return; }
-  store.set("mfs-ghtoken", tk); $("keyIn").value = ""; $("keybox").hidden = true; edit = true; $("editTgl").textContent = "Ferdig med å endre"; data = null; load();
+  store.set("mfs-ghtoken", tk); $("keyIn").value = ""; $("keybox").hidden = true; edit = true; $("editTgl").textContent = "Ferdig med å endre"; $("editTgl").parentElement.classList.add("on"); data = null; load();
 });
 
 const h0 = location.hash.slice(1); if(["oversikt","serier","ferdig","toppserier","filmer","album","ballader"].includes(h0)) view = h0;
