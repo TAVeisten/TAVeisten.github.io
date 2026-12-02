@@ -203,9 +203,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 #lmap{width:100%;aspect-ratio:16/10;max-height:72vh;background:var(--card);font:inherit}
 #lmap .err{padding:12px;margin:0}
 .leaflet-control-attribution{font-size:10px}
-.zoombtns{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;z-index:1000}
-.zoombtns button{min-width:36px;height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 1.05rem/1 inherit;cursor:pointer;padding:0 8px;opacity:.95}
-.zoombtns button.all{font-size:.8rem}
+.zoombtns{position:absolute;left:6px;bottom:6px;display:flex;gap:4px;z-index:1000}
+.zoombtns button{min-width:28px;height:28px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;font:600 .95rem/1 inherit;cursor:pointer;padding:0 6px;opacity:.75}
+.zoombtns button.all{font-size:.72rem}
 .zoombtns button[hidden]{display:none}
 .t-Jobb{--c:#3D7BD6}.t-Privat{--c:#2E9B67}.t-Begge{--c:#7B5CC9}
 @media (prefers-color-scheme: dark){
@@ -260,7 +260,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203010000";
+const BUILD = "20261203010500";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -506,7 +506,7 @@ async function initMap(){
   const box = $("lmap"); if(!box || map) return;
   if(!window.L || !window.topojson){ box.innerHTML = '<p class="err">Fikk ikke lastet kartet. Prøv å laste siden på nytt.</p>'; return; }
   map = L.map(box, {zoomControl:false, attributionControl:false, scrollWheelZoom:false, doubleClickZoom:true, zoomSnap:0, zoomDelta:1, maxZoom:12, maxBounds:[[-85, -200], [85, 200]], maxBoundsViscosity:1});
-  L.control.attribution({position:"bottomleft", prefix:false}).addTo(map);
+  L.control.attribution({position:"bottomright", prefix:false}).addTo(map);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   home();
