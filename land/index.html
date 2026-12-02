@@ -260,7 +260,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203005500";
+const BUILD = "20261203010000";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -441,6 +441,7 @@ const SPLIT = {
   "Norway": [["Svalbard", (lo, la) => la > 74], ["Jan Mayen", (lo, la) => lo < 0]],
   "Portugal": [["Asorene og Madeira", (lo, la) => lo < -10]],
   "South Africa": [["Prins Edward-øyene", (lo, la) => la < -40]],
+  "Australia": [["Macquarie-øya", (lo, la) => la < -50]],
   "France": [["Frankrikes oversjøiske områder", (lo, la) => lo < -10 || lo > 20 || la < 35]],
   "Netherlands": [["Nederlands oversjøiske områder", (lo, la) => la < 30]]
 };
