@@ -266,7 +266,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202235410";
+const BUILD = "20261202235828";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -411,9 +411,9 @@ view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.t
 view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("land-sort", F.so); render(); } });
 view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render();
-    if(k === "del"){ /* verdensdel: kartet zoomer til den, og tilbake til hele kartet når den velges bort */
+    if(k === "del"){ /* verdensdel: kartet zoomer dit uten at siden flytter seg, og tilbake til hele kartet når den velges bort */
       if(F.del) zoomRect(CONT[F.del]); else { Z.x = 0; Z.y = 0; Z.w = VW; applyZoom(); }
-      if(!shut.has("kart") && $("mapbox")) $("mapbox").scrollIntoView({behavior:"smooth", block:"center"}); }
+      }
     return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
