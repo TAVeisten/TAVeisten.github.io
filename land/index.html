@@ -201,24 +201,23 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 /* Land */
 .mapbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 #lmap{width:100%;aspect-ratio:16/10;max-height:72vh;background:var(--card);font:inherit}
-@media (max-width:600px){#lmap{aspect-ratio:4/3}}
 #lmap .err{padding:12px;margin:0}
 .leaflet-control-attribution{font-size:10px}
 .zoombtns{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;z-index:1000}
 .zoombtns button{min-width:36px;height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 1.05rem/1 inherit;cursor:pointer;padding:0 8px;opacity:.95}
 .zoombtns button.all{font-size:.8rem}
 .zoombtns button[hidden]{display:none}
-.maphint{margin:4px 2px 0;font-size:.8rem;color:var(--muted)}
 .t-Jobb{--c:#3D7BD6}.t-Privat{--c:#2E9B67}.t-Begge{--c:#7B5CC9}
 @media (prefers-color-scheme: dark){
   .t-Jobb{--c:#6EA2EC}.t-Privat{--c:#5CC394}.t-Begge{--c:#A68CF0}
+  #lmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85)}
   .leaflet-container .leaflet-control-attribution{background:rgba(23,25,37,.8);color:var(--muted)}
   .leaflet-container .leaflet-control-attribution a{color:var(--muted)}}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px 0;font-size:.85rem;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:6px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
 .sw[class*="t-"]{background:var(--c);border-color:var(--c)}
-.maptip{margin:6px 2px 0;font-size:.9rem;min-height:1.3em;color:var(--muted)}
+.maptip{margin:4px 2px 0;font-size:.8rem;min-height:1.3em;color:var(--muted)}
 .maptip b{color:var(--ink)}
 .chart .br .bb i{background:var(--bar)}
 h3.grp{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px}
@@ -261,7 +260,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203004500";
+const BUILD = "20261203005000";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -348,8 +347,7 @@ function render(){
   h += sec("kart", "Kart", null,
     `<div id="mapslot"></div>
      <div class="legend">${TYPER.map(t => `<span><i class="sw t-${t}"></i>${TYPETXT[t]} (${cType[t] || 0})</span>`).join("")}</div>
-     <p class="maphint">Knip med to fingre eller bruk + og − for å zoome. Dra for å flytte kartet når det er forstørret.</p>
-     <p class="maptip" id="maptip">${valgt && data.land.find(l => l.navn === valgt) ? tipFor(data.land.find(l => l.navn === valgt)) : "Trykk på et land for å se navnet."}</p>`);
+     <p class="maptip" id="maptip">${valgt && data.land.find(l => l.navn === valgt) ? tipFor(data.land.find(l => l.navn === valgt)) : "Knip eller + og − for å zoome · trykk på et land"}</p>`);
 
   /* Fordeling */
   h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
@@ -435,7 +433,7 @@ function toggleSec(s){
   const ab = view$.querySelector('[data-a="alle"]'); if(ab) ab.textContent = shut.size ? "Åpne alle" : "Lukk alle";
   if(!open && s.getBoundingClientRect().top < 0) s.scrollIntoView({block:"start"});
 }
-/* Kart: bakgrunnskart fra CARTO (OpenStreetMap-data) med Leaflet; landgrensene er Natural Earth 1:50m fra world-atlas.
+/* Kart: bakgrunnskart fra OpenStreetMap med Leaflet (mørk modus: fargefilter på kartbildene); landgrensene er Natural Earth 1:50m fra world-atlas.
    Kartet lages én gang og flyttes inn i siden ved hver oppdatering, så zoom og utsnitt beholdes. */
 const WORLD = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json";
 const HOME = [[-56, -170], [78, 180]];
@@ -508,11 +506,10 @@ function mapClick(n){
 async function initMap(){
   const box = $("lmap"); if(!box || map) return;
   if(!window.L || !window.topojson){ box.innerHTML = '<p class="err">Fikk ikke lastet kartet. Prøv å laste siden på nytt.</p>'; return; }
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
   map = L.map(box, {zoomControl:false, attributionControl:false, scrollWheelZoom:false, doubleClickZoom:true, zoomSnap:0, zoomDelta:1, maxZoom:12, maxBounds:[[-85, -200], [85, 200]], maxBoundsViscosity:1});
   L.control.attribution({position:"bottomleft", prefix:false}).addTo(map);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/" + (dark ? "dark_all" : "rastertiles/voyager") + "/{z}/{x}/{y}{r}.png",
-    {subdomains:"abcd", maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   home();
   map.on("zoomend", onZoom);
   map.on("resize", () => { const at = map.getZoom() <= homeZ + .05; homeZ = map.getBoundsZoom(HOME); map.setMinZoom(homeZ); if(at) map.fitBounds(HOME, {animate:false}); });
@@ -528,7 +525,7 @@ async function initMap(){
     L.geoJSON(splitWorld(topojson.feature(t, t.objects.countries).features), {
       onEachFeature:(f, l) => { const n = f.properties.name; LAYERS[n] = l; l.on("click", () => mapClick(n));
         const P = polys[n], area = P.reduce((a, p) => a + ringArea(p[0]), 0);
-        if(area < 1){ const d = L.circleMarker(mainBounds(n).getCenter(), {radius:5}); d.on("click", () => mapClick(n)); DOTS[n] = d; } }
+        if(area < 1){ const d = L.circleMarker(mainBounds(n).getCenter(), {radius:3.5}); d.on("click", () => mapClick(n)); DOTS[n] = d; } }
     }).addTo(map);
   }catch(e){ $("maptip").innerHTML = '<span class="err">Fikk ikke hentet landgrensene (' + esc(e.message) + ').</span>'; }
   markMap();
