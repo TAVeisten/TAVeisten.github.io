@@ -79,6 +79,8 @@ button,select,input{font:inherit;color:inherit}
 .controls input[type="search"]{grid-column:1/-1}
 .sortrow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .sortrow .ctl{width:auto}
+.divider{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line)}
 .ctl.on{background:var(--hl);border-color:var(--hl-line);color:var(--hl-ink)}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.88rem;font-weight:600}
 .btn.pri{background:var(--band);border-color:var(--band);color:var(--band-ink)}
@@ -234,7 +236,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202141435";
+const BUILD = "20261202142558";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -371,7 +373,7 @@ function nextInfo(s, x, n){
   const today = osloDate(new Date());
   if(s.pd) return {k:"date", d:s.pd, tag:[s.pd <= today ? `S${n} ute i Norge fra ${dLong(s.pd)}` : `S${n} kommer i Norge ${dLong(s.pd)}`,"hl"]};
   const se = x && x.ss.find(z => z.n === n);
-  if(se && se.p) return {k:"date", d:se.p, tag:[`S${n} bekreftet · int. premiere ${dLong(se.p)}`,"hl"]};
+  if(se && se.p) return {k:"date", d:se.p, tag:se.p < today ? [`S${n} vist int. ${dLong(se.p)}`,""] : [`S${n} bekreftet · int. premiere ${dLong(se.p)}`,"hl"]};
   if(se || !s.q) return {k:"conf", tag:[`S${n} bekreftet`,"hl"]};
   return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
 }
@@ -446,9 +448,11 @@ function vSerier(){
   const by = {}; wait.forEach(w => { const k = info(w[0]).k; (by[k] = by[k] || []).push(w); });
   let body = "";
   groups.forEach(([k,label]) => { const g = by[k]; if(!g) return;
-    g.sort((a,b) => (k === "date" && F.so === "dato" ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
+    const today = osloDate(new Date()), past = w => k === "date" && String(info(w[0]).d) < today;
+    g.sort((a,b) => past(a) - past(b) || (k === "date" && F.so === "dato" && !past(a) ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
+    const fut = g.filter(w => !past(w)), old = g.filter(past), cards = l => `<div class="cards">${l.map(([s,i]) => card(s,i)).join("")}</div>`;
     const sortRow = k === "date" ? `<div class="sortrow"><select class="ctl${F.so ? " on" : ""}" data-k="so" aria-label="Sortering i Bekreftet, med dato">${opt("","Sorter: A–Å",F.so)}${opt("dato","Sorter: Dato",F.so)}</select></div>` : "";
-    body += sect("w-" + k, label, g.length, `${sortRow}<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
+    body += sect("w-" + k, label, g.length, `${sortRow}${fut.length ? cards(fut) : ""}${old.length ? `<div class="divider">Allerede vist internasjonalt – ikke kjent når i Norge <small>(${old.length})</small></div>${cards(old)}` : ""}`, 3); });
   h += sect("wait", "Venter på", wait.length, body || `<div class="empty">Ingen serier her.</div>`, 2);
   const tjc = {}; all.map(x => x[0]).filter(s => qOk(s.t + " " + s.tj, F.q) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
   h += sect("fordeling", "Fordeling", Object.keys(tjc).length, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
