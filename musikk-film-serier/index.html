@@ -228,7 +228,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202012125";
+const BUILD = "20261202132922";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -443,7 +443,7 @@ function vSerier(){
     g.sort((a,b) => (k === "date" ? String(info(a[0]).d).localeCompare(String(info(b[0]).d)) : 0) || a[0].t.localeCompare(b[0].t,"nb"));
     body += sect("w-" + k, label, g.length, `<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
   h += sect("wait", "Venter på", wait.length, body || `<div class="empty">Ingen serier her.</div>`, 2);
-  const tjc = {}; data.serier.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
+  const tjc = {}; all.map(x => x[0]).filter(s => qOk(s.t + " " + s.tj, F.q) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
   h += sect("fordeling", "Fordeling", Object.keys(tjc).length, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
   return h;
 }
@@ -457,9 +457,9 @@ function vOversikt(){
     <div><b>${data.ferdig.length}</b><span>Serier sett</span></div><div><b>${data.toppserier.length}</b><span>Topp serier sett</span></div><div><b>${ses.toLocaleString("nb-NO")}</b><span>Sesonger sett</span></div></div>`;
   const today = osloDate(new Date());
   const soon = vent.map((s,i) => [s, inf[i]]).filter(([s,n]) => n.k === "date" && n.d >= today).sort((a,b) => a[1].d.localeCompare(b[1].d)).slice(0, 10);
-  h += sect("ov-snart", "Kommer snart", soon.length, soon.length ? `<div class="list">${soon.map(([s,n]) => `<div class="row d${s.pd ? " no" : ""}"><span class="n"><span class="where">${s.pd ? "Norge" : "Int."}</span>${esc(dShort(n.d))}</span><div><div class="tt">${esc(s.t)} ${esc(s.s)}</div><div class="sub">${s.pd ? "Premiere i Norge" : "Internasjonal premiere – dato i Norge ukjent"} · ${esc(s.tj)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ingen kjente premieredatoer.</div>`, 2);
+  h += sect("ov-snart", "Kommer snart", soon.length, soon.length ? `<div class="list">${soon.map(([s,n]) => `<div class="row d${s.pd ? " no" : ""}"><span class="n"><span class="where">${s.pd ? "Release Norge" : "Int. release"}</span>${esc(dShort(n.d))}</span><div><div class="tt">${esc(s.t)} ${esc(s.s)}</div><div class="sub">${s.pd ? "Premiere i Norge" : "Internasjonal premiere – dato i Norge ukjent"} · ${esc(s.tj)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ingen kjente premieredatoer.</div>`, 2);
   const ny = newSeasons().sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
-  h += sect("ov-ny", "Ny sesong på serier du har sett", ny.length, ny.length ? `<div class="list">${ny.map(([e,k,ns]) => `<div class="row d"><span class="n">${k === "topp" ? "Topp" : "Sett"}</span><div><div class="tt">${esc(e.t)}</div><div class="sub">Sett ${esc(e.n != null ? "S1-" + e.s : e.s)} · ${esc(ns.txt)}</div>${edit ? `<div class="acts"><button class="btn pri" data-a="tilvent" data-k="${k}" data-t="${esc(e.t)}">Til Venter på</button></div>` : ""}</div></div>`).join("")}</div>` : `<div class="empty">Ingen nye sesonger funnet.</div>`, 2);
+  h += sect("ov-ny", "Ny sesong på serier du har sett", ny.length, ny.length ? `<div class="list">${ny.map(([e,k,ns]) => `<div class="row d"><span class="n">${k === "topp" ? "Topp" : "Sett"}</span><div><div class="tt">${esc(e.t)}</div><div class="sub">Sett ${esc(e.n != null ? "S1" + (e.s > 1 ? "-" + e.s : "") : e.s)} · ${esc(ns.txt)}</div>${edit ? `<div class="acts"><button class="btn pri" data-a="tilvent" data-k="${k}" data-t="${esc(e.t)}">Til Venter på</button></div>` : ""}</div></div>`).join("")}</div>` : `<div class="empty">Ingen nye sesonger funnet.</div>`, 2);
   const st = {"Ser nå":nå.length, "Venter, bekreftet":inf.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":inf.filter(n => n.k === "unconf" || n.k === "wait").length, "Serier sett":data.ferdig.length, "Topp serier sett":data.toppserier.length};
   const tj = {}; S.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); const k = t ? t[0] : "Andre"; tj[k] = (tj[k]||0) + 1; });
   const sc = count(data.ferdig, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
@@ -480,13 +480,15 @@ function vFerdig(){
     if(L !== last){ body += `<div class="letter">${esc(L)}</div>`; last = L; }
     const ns = newSeason(f);
     body += `<div class="it">${esc(f.t)}${f.s ? `<span>${esc(f.s)}</span>` : ""}${ns ? ` <span class="tag hl">${esc(ns.txt)}</span>` : ""}${f.tv ? "" : ` <span class="tag">Uten TVmaze</span>`}</div>`; });
-  const sc = count(data.ferdig, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
+  const sc = count(list, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
   return h + `<div class="fs">${body}</div><h2>Fordeling</h2><div class="charts">${bars("Antall sesonger", sc, "", "", 6)}</div>`;
 }
 
 function vTopp(){
   const T = data.toppserier;
-  const list = T.filter(s => qOk(s.t + " " + s.g, F.tq) && (!F.tl || lands(s.l).includes(F.tl)) && (!F.tg || decade(parseInt(s.tid)) === F.tg) && (!F.tv2 || (F.tv2 === "notv" ? !s.tv : !!newSeason(s))));
+  const fq = s => qOk(s.t + " " + s.g, F.tq) && (!F.tv2 || (F.tv2 === "notv" ? !s.tv : !!newSeason(s)));
+  const fl = s => !F.tl || lands(s.l).includes(F.tl), fg = s => !F.tg || decade(parseInt(s.tid)) === F.tg;
+  const list = T.filter(s => fq(s) && fl(s) && fg(s));
   let h = `<div class="sum"><div><b>${T.length}</b><span>Serier</span></div><div><b>${T.reduce((t,s)=>t+s.s,0)}</b><span>Sesonger</span></div><div><b>${T.reduce((t,s)=>t+s.ep,0).toLocaleString("nb-NO")}</b><span>Episoder</span></div></div>`;
   const away = data.serier.filter(s => s.topp);
   if(away.length) h += `<p class="note" style="margin:0 0 10px">Står i Serier nå til alle sesongene er sett, og kommer da tilbake hit: ${away.map(s => `${esc(s.t)} (plass ${s.topp.n})`).join(", ")}.</p>`;
@@ -494,28 +496,30 @@ function vTopp(){
     <select class="ctl${F.tl ? " on" : ""}" data-k="tl" aria-label="Land">${opt("","Alle land",F.tl)}${Object.keys(count(T, s => lands(s.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.tl)).join("")}</select>
     <select class="ctl${F.tv2 ? " on" : ""}" data-k="tv2" aria-label="Vis">${opt("","Alle serier",F.tv2)}${opt("ny","Med ny sesong",F.tv2)}${opt("notv","Uten TVmaze",F.tv2)}</select>
     ${resetBtn(["tq","tl","tg","tv2"])}</div>`;
-  h += `<div class="charts">${bars("Land", count(T, s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T, s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`;
-  h += list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${T.indexOf(s) + 1}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div>${(ns => ns ? `<div class="tags" style="margin-top:3px"><span class="tag hl">${esc(ns.txt)}</span></div>` : "")(newSeason(s))}${s.tv ? "" : `<div class="tags" style="margin-top:3px"><span class="tag">Uten TVmaze</span></div>`}</div><span class="r">${s.s} ses. · ${s.ep} ep.<br>${esc(s.tid)}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`;
+  h += `<div class="charts">${bars("Land", count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`;
+  h += list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${T.indexOf(s) + 1}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div>${(ns => ns ? `<div class="tags" style="margin-top:3px"><span class="tag hl">${esc(ns.txt)}</span></div>` : "")(newSeason(s))}${s.tv ? "" : `<div class="tags" style="margin-top:3px"><span class="tag">Uten TVmaze</span></div>`}</div><span class="r">S1${s.s > 1 ? "-" + s.s : ""} · ${s.ep} ep.<br>${esc(s.tid)}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`;
   return h;
 }
 
 function vFilmer(){
   const M = data.filmer, yr = f => parseInt(f.d);
-  const list = M.filter(f => qOk(f.t + " " + f.g + " " + f.f.map(x=>x.t).join(" "), F.mq) && (!F.ml || lands(f.l).includes(F.ml)) && (!F.md || decade(yr(f)) === F.md));
+  const fq = f => qOk(f.t + " " + f.g + " " + f.f.map(x=>x.t).join(" "), F.mq), fl = f => !F.ml || lands(f.l).includes(F.ml), fd = f => !F.md || decade(yr(f)) === F.md;
+  const list = M.filter(f => fq(f) && fl(f) && fd(f));
   let h = `<div class="sum"><div><b>${M.length}</b><span>Filmer på lista</span></div><div><b>${M.reduce((t,f)=>t+f.f.length,0)}</b><span>Oppfølgere i tillegg</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.mq ? " on" : ""}" type="search" data-k="mq" value="${esc(F.mq)}" placeholder="Søk film eller sjanger" aria-label="Søk">
     <select class="ctl${F.ml ? " on" : ""}" data-k="ml" aria-label="Land">${opt("","Alle land",F.ml)}${Object.keys(count(M, f => lands(f.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.ml)).join("")}</select>
     ${resetBtn(["mq","ml","md"])}</div>`;
-  h += `<div class="charts">${bars("Land", count(M, f => lands(f.l)), "ml", F.ml, 8)}${bars("Tiår", count(M, f => decade(yr(f))), "md", F.md, 8)}</div>`;
+  h += `<div class="charts">${bars("Land", count(M.filter(f => fq(f) && fd(f)), f => lands(f.l)), "ml", F.ml, 8)}${bars("Tiår", count(M.filter(f => fq(f) && fl(f)), f => decade(yr(f))), "md", F.md, 8)}</div>`;
   h += list.length ? `<div class="list">${list.map(f => `<div class="row"><span class="n">${f.n}</span><div><div class="tt">${esc(f.t)}</div><div class="sub">${esc(f.g)} · ${esc(f.l)}</div>${f.f.length ? `<details class="seq"><summary>${f.f.length} oppfølger${f.f.length > 1 ? "e" : ""}</summary><ul>${f.f.map(x => `<li>${esc(x.t)} (${esc(String(x.d).slice(0,4))})</li>`).join("")}</ul></details>` : ""}</div><span class="r">${esc(String(f.d).slice(0,4))}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`;
   return h;
 }
 
 function vMusikk(kind){
   const A = data[kind], bal = kind === "ballader";
-  const list = A.filter(x => (!F.bl || x.l === F.bl) && (!F.bd || decade(x.y) === F.bd));
+  const fl = x => !F.bl || x.l === F.bl, fd = x => !F.bd || decade(x.y) === F.bd;
+  const list = A.filter(x => fl(x) && fd(x));
   let h = `<div class="sum"><div><b>${A.length}</b><span>${bal ? "Låter" : "Album"}</span></div><div><b>${Object.keys(count(A, x => x.a)).length}</b><span>Artister</span></div></div>`;
-  h += `<div class="charts">${bars("Land", count(A, x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A, x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(A, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`;
+  h += `<div class="charts">${bars("Land", count(A.filter(fd), x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A.filter(fl), x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`;
   if(F.bl || F.bd) h += `<div class="acts" style="margin-bottom:8px">${resetBtn(["bl","bd"])}</div>`;
   h += `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span></div>`).join("")}</div>`;
   return h;
