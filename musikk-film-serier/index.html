@@ -88,9 +88,9 @@ button,select,input{font:inherit;color:inherit}
 /* Oppsummering */
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
 .sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.sum b{display:block;font-size:1.45rem;line-height:1.1;font-weight:800}
-.sum span{color:var(--muted);font-size:.8rem}
-.sum small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+.sum b{display:block;font-size:1.6rem;line-height:1.1;font-weight:800}
+.sum span{display:block;color:var(--ink);font-size:1rem;font-weight:600;line-height:1.25;margin-top:2px}
+.sum small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
 .sum .hl{background:var(--hl);border-color:var(--hl-line)}
 .sum .hl b,.sum .hl span,.sum .hl small{color:var(--hl-ink)}
 
@@ -235,7 +235,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202181037";
+const BUILD = "20261202181417";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
