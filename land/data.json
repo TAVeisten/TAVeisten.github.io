@@ -1,0 +1,492 @@
+{
+ "updated": "2023-01-09",
+ "kilde": "Thom Are - Countries visited v2 - 23.01.09.xlsx",
+ "land": [
+  {
+   "no": 1,
+   "navn": "Australia",
+   "excel": "Australia",
+   "kart": "Australia",
+   "type": "Privat",
+   "merknad": "",
+   "del": "Oseania"
+  },
+  {
+   "no": 2,
+   "navn": "Bangladesh",
+   "excel": "Bangladesh",
+   "kart": "Bangladesh",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 3,
+   "navn": "Danmark",
+   "excel": "Danmark",
+   "kart": "Denmark",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 4,
+   "navn": "Egypt",
+   "excel": "Egypt",
+   "kart": "Egypt",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Afrika"
+  },
+  {
+   "no": 5,
+   "navn": "England",
+   "excel": "England",
+   "kart": "United Kingdom",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 6,
+   "navn": "Etiopia",
+   "excel": "Etiopia",
+   "kart": "Ethiopia",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Afrika"
+  },
+  {
+   "no": 7,
+   "navn": "Filippinene",
+   "excel": "Filippinene",
+   "kart": "Philippines",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 8,
+   "navn": "Frankrike",
+   "excel": "Frankrike",
+   "kart": "France",
+   "type": "Privat",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 9,
+   "navn": "Georgia",
+   "excel": "Georgia",
+   "kart": "Georgia",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 10,
+   "navn": "Haiti",
+   "excel": "Haiti",
+   "kart": "Haiti",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Nord-Amerika"
+  },
+  {
+   "no": 11,
+   "navn": "Hellas",
+   "excel": "Hellas",
+   "kart": "Greece",
+   "type": "Privat",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 12,
+   "navn": "Hong Kong",
+   "excel": "Hong Kong",
+   "kart": "Hong Kong",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 13,
+   "navn": "India",
+   "excel": "India",
+   "kart": "India",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 14,
+   "navn": "Indonesia",
+   "excel": "Indonesia",
+   "kart": "Indonesia",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 15,
+   "navn": "Iran",
+   "excel": "Iran",
+   "kart": "Iran",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 16,
+   "navn": "Italia",
+   "excel": "Italia",
+   "kart": "Italy",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 17,
+   "navn": "Japan",
+   "excel": "Japan",
+   "kart": "Japan",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 18,
+   "navn": "Kina",
+   "excel": "Kina",
+   "kart": "China",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 19,
+   "navn": "Kambodsja",
+   "excel": "Kambodsja",
+   "kart": "Cambodia",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 20,
+   "navn": "Korea",
+   "excel": "Korea",
+   "kart": "South Korea",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 21,
+   "navn": "Kroatia",
+   "excel": "Kroatia",
+   "kart": "Croatia",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 22,
+   "navn": "Kypros",
+   "excel": "Kypros",
+   "kart": "Cyprus",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 23,
+   "navn": "Laos",
+   "excel": "Laos",
+   "kart": "Laos",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 24,
+   "navn": "Latvia",
+   "excel": "Latvia",
+   "kart": "Latvia",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 25,
+   "navn": "Litauen",
+   "excel": "Littauen",
+   "kart": "Lithuania",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 26,
+   "navn": "Macau",
+   "excel": "Macau",
+   "kart": "Macao",
+   "type": "Privat",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 27,
+   "navn": "Malaysia",
+   "excel": "Malaysia",
+   "kart": "Malaysia",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 28,
+   "navn": "Maldivene",
+   "excel": "Maldivene",
+   "kart": "Maldives",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 29,
+   "navn": "Malta",
+   "excel": "Malta",
+   "kart": "Malta",
+   "type": "Jobb",
+   "merknad": "DMH",
+   "del": "Europa"
+  },
+  {
+   "no": 30,
+   "navn": "Mexico",
+   "excel": "Mexico",
+   "kart": "Mexico",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Nord-Amerika"
+  },
+  {
+   "no": 31,
+   "navn": "Montenegro",
+   "excel": "Montenegro",
+   "kart": "Montenegro",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 32,
+   "navn": "Myanmar",
+   "excel": "Myanmar",
+   "kart": "Myanmar",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 33,
+   "navn": "Nederland",
+   "excel": "Nederland",
+   "kart": "Netherlands",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 34,
+   "navn": "Nepal",
+   "excel": "Nepal",
+   "kart": "Nepal",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 35,
+   "navn": "Norge",
+   "excel": "Norge",
+   "kart": "Norway",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 36,
+   "navn": "Pakistan",
+   "excel": "Pakistan",
+   "kart": "Pakistan",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 37,
+   "navn": "Polen",
+   "excel": "Polen",
+   "kart": "Poland",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 38,
+   "navn": "Portugal",
+   "excel": "Portugal",
+   "kart": "Portugal",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 39,
+   "navn": "Qatar",
+   "excel": "Qatar",
+   "kart": "Qatar",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 40,
+   "navn": "Russland",
+   "excel": "Russland",
+   "kart": "Russia",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 41,
+   "navn": "Singapore",
+   "excel": "Singapore",
+   "kart": "Singapore",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 42,
+   "navn": "Sri Lanka",
+   "excel": "Sri Lanka",
+   "kart": "Sri Lanka",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 43,
+   "navn": "Sveits",
+   "excel": "Sveits",
+   "kart": "Switzerland",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 44,
+   "navn": "Sverige",
+   "excel": "Sverige",
+   "kart": "Sweden",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 45,
+   "navn": "Sør-Afrika",
+   "excel": "Sør Afrika",
+   "kart": "South Africa",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Afrika"
+  },
+  {
+   "no": 46,
+   "navn": "Taiwan",
+   "excel": "Taiwan",
+   "kart": "Taiwan",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 47,
+   "navn": "Thailand",
+   "excel": "Thailand",
+   "kart": "Thailand",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 48,
+   "navn": "Tyrkia",
+   "excel": "Tyrkia",
+   "kart": "Turkey",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 49,
+   "navn": "Tyskland",
+   "excel": "Tyskland",
+   "kart": "Germany",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 50,
+   "navn": "De forente arabiske emirater (UAE)",
+   "excel": "UAE",
+   "kart": "United Arab Emirates",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 51,
+   "navn": "Ungarn",
+   "excel": "Ungarn",
+   "kart": "Hungary",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  },
+  {
+   "no": 52,
+   "navn": "USA",
+   "excel": "USA",
+   "kart": "United States of America",
+   "type": "Begge",
+   "merknad": "",
+   "del": "Nord-Amerika"
+  },
+  {
+   "no": 53,
+   "navn": "Vietnam",
+   "excel": "Vietnam",
+   "kart": "Vietnam",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Asia"
+  },
+  {
+   "no": 54,
+   "navn": "Slovakia",
+   "excel": "Slovakia",
+   "kart": "Slovakia",
+   "type": "Jobb",
+   "merknad": "",
+   "del": "Europa"
+  }
+ ]
+}
