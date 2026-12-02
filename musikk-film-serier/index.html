@@ -234,7 +234,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261202143133";
+const BUILD = "20261202150050";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -360,7 +360,7 @@ function newSeason(e){
   const x = e.tv && tvm[e.tv]; if(!x) return null;
   const seen = seenMax(e), ns = x.ss.filter(z => z.n > seen).sort((a,b) => a.n - b.n)[0]; if(!ns) return null;
   const today = osloDate(new Date());
-  return {n:ns.n, d:ns.p, txt: ns.p ? (ns.p <= today ? `S${ns.n} ute int. fra ${dLong(ns.p)}` : `S${ns.n} kommer int. ${dLong(ns.p)}`) : `S${ns.n} bekreftet`};
+  return {n:ns.n, d:ns.p, txt: ns.p ? (ns.p < today ? `S${ns.n} vist int. ${dLong(ns.p)}` : `S${ns.n} bekreftet · int. premiere ${dLong(ns.p)}`) : `S${ns.n} bekreftet`};
 }
 function newSeasons(){
   return [...data.ferdig.map(e => [e, "sett"]), ...data.toppserier.map(e => [e, "topp"])].map(([e,k]) => [e, k, newSeason(e)]).filter(x => x[2]);
