@@ -165,6 +165,8 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:6px 0 14px}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .chart h4{margin:0 0 8px;font-size:.88rem}
+/* Når siden ruller til en seksjon eller graf, blir det luft over den, så overskriften ikke havner bak klokka på mobilen */
+.sec,.chart{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
 .br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:.82rem;margin:3px 0;cursor:pointer;border-radius:5px}
 .br:hover .bt{color:var(--hl-ink)}
 .br .bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
