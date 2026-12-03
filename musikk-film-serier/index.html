@@ -116,7 +116,7 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sh::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.8em;transition:transform .15s}
 .sec:not(.open)>.sh::after{transform:rotate(-90deg)}
 .sec:not(.open)>.sb{display:none}
-h3.sh.sub{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px;color:var(--ink)}
+h3.sh.sub{font-weight:800;font-size:clamp(1.2rem,4vw,1.4rem);line-height:1.15;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);color:var(--ink)}
 .sh:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px;border-radius:4px}
 
 /* Seriekort */
@@ -494,9 +494,10 @@ function card(s, i){
 function merkRow(){
   return `<div class="mrk"><label><input type="checkbox" data-m="tv"${MV.tv ? " checked" : ""}> Vis «Uten TVmaze»</label><label><input type="checkbox" data-m="ny"${MV.ny ? " checked" : ""}> Vis ny sesong</label><span>· gjelder alle seriefanene</span></div>`;
 }
-/* Seksjoner som kan lukkes; siden husker hva som er lukket */
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
 let shut = new Set(["w-conf","w-unconf","w-wait"]);
+// Lists inside a part that a tile or graph bar does not open unless it names them itself
+const TILE_SHUT = new Set(["w-unconf","w-wait"]);
 // Åpne alle / Lukk alle for the tab that is shown: at the right end of the checkbox line when the tab has one, else in its own row right above the first part; hidden when the tab has fewer than two parts
 const allRow = $("allRow"), alleBtn = $("alleBtn");
 function syncAll(){
@@ -817,7 +818,7 @@ function goTo(spec){
   if(v !== view){ view = v; history.replaceState(null, "", "#" + view); }
   render();
   ids.forEach(id => { shut.delete(id); const inner = [...view$.querySelectorAll(`[data-sec="${id}"] .sec`)];
-    if(!inner.some(x => ids.includes(x.dataset.sec))) inner.forEach(x => shut.delete(x.dataset.sec)); });
+    if(!inner.some(x => ids.includes(x.dataset.sec))) inner.filter(x => !TILE_SHUT.has(x.dataset.sec)).forEach(x => shut.delete(x.dataset.sec)); });
   render();
   const sec = view$.querySelector(`[data-sec="${ids[0]}"]`); if(!sec) return;
   /* Luft under siden så seksjonen kan rulles helt opp, også når den er nær bunnen */
