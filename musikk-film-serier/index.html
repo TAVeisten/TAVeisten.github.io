@@ -286,7 +286,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203142926";
+const BUILD = "20261203144016";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -797,13 +797,16 @@ function doEndreSett(kind, title){
 }
 
 /* ---------- hendelser ---------- */
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; back = null; view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
 const view$ = $("view");
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
 view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; store.set("mfs-merker", MV); render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
-/* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første */
+/* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første.
+   Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, rullet helt opp */
+let back = null;
 function goTo(spec){
   const [v, list] = spec.includes(":") ? spec.split(":") : [view, spec], ids = list.split(",");
+  if(back){ shut = new Set(back.shut); back.ids = ids; } else back = {view, shut:[...shut], ids};
   if(v !== view){ view = v; history.replaceState(null, "", "#" + view); }
   render();
   ids.forEach(id => { shut.delete(id); view$.querySelectorAll(`[data-sec="${id}"] .sec`).forEach(x => shut.delete(x.dataset.sec)); });
@@ -829,8 +832,13 @@ view$.addEventListener("click", e => {
   const d = e.target.closest("details[open]"); if(d && !e.target.closest("summary")){ d.open = false; return; }
   const sec = e.target.closest(".sec.open"); if(sec) toggleSec(sec);
 });
+function goBack(){
+  view = back.view; shut = new Set(back.shut); back = null;
+  history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0});
+}
 function toggleSec(sec){
   const id = sec.dataset.sec, open = !sec.classList.contains("open");
+  if(!open && back && back.ids.some(x => sec.closest(`[data-sec="${x}"]`))){ goBack(); return; }
   sec.classList.toggle("open", open); sec.firstElementChild.setAttribute("aria-expanded", String(open));
   if(open) shut.delete(id); else shut.add(id);
   if(!open) view$.style.paddingBottom = "";
@@ -839,7 +847,7 @@ function toggleSec(sec){
 }
 view$.addEventListener("keydown", e => { const sh = e.target.closest(".sh"); if(sh && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleSec(sh.parentElement); return; } const br = e.target.closest(".br[data-f]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
 $("refresh").addEventListener("click", async () => { const b = $("refresh"); b.disabled = true; loadedAt = new Date(); data = null; await load(); await checkTVmaze(true); b.disabled = false; });
-alleBtn.addEventListener("click", () => { const secs = [...view$.querySelectorAll(".sec")], close = secs.every(x => x.classList.contains("open"));
+alleBtn.addEventListener("click", () => { back = null; const secs = [...view$.querySelectorAll(".sec")], close = secs.every(x => x.classList.contains("open"));
   secs.forEach(x => close ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); render();
   const first = view$.querySelector(".sec"); if(close && first && first.getBoundingClientRect().top < 0) first.scrollIntoView({block:"start"}); });
 function setEdit(on){
