@@ -147,6 +147,12 @@ h3.sh.sub{font-weight:800;font-size:clamp(1.2rem,4vw,1.4rem);line-height:1.15;ma
 .row.d.no .where{color:var(--hl-ink)}
 .row .n{color:var(--faint);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .row .tt{font-weight:600}
+.row[data-go]{cursor:pointer}
+.bdg{font-size:.62em;font-weight:700;border-radius:999px;padding:2px 9px;align-self:center;white-space:nowrap}
+.bdg.ny{background:var(--hl);color:var(--hl-ink)}
+.bdg.feil{background:var(--err);color:var(--err-ink)}
+.nyh{font-size:.85rem;font-weight:700;color:var(--muted);margin:10px 0 6px}
+.nyh.feil{color:var(--err-ink)}
 .row .sub{color:var(--muted);font-size:.84rem}
 .row .r{color:var(--muted);font-size:.84rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 details.seq{margin-top:2px}
@@ -305,6 +311,11 @@ const MV = Object.assign({tv:true, ny:true}, store.get("mfs-merker") || {});   /
 let checking = false, checkMsg = "";
 // TVmaze ids that did not answer in the latest check; their series get the tag «Kunne ikke sjekkes»
 const tvFail = new Set();
+// TVmaze ids that TVmaze does not know (wrong or removed link)
+const tvGone = new Set();
+/* «Nytt siden sist»: shared for all devices in nytt.json in the repo. sett = when the box was last opened, snap = last known status per series, items = what has changed */
+const NFILE = "musikk-film-serier/nytt.json";
+let nytt = {sett:"", snap:{}, items:[]}, nyttSeenLocal = store.get("mfs-nytt-sett") || "";
 const F = { so:store.get("mfs-sort") || "", fv:"", tv2:"", q:"", tj:"", st:"", fq:"", fs:"", tq:"", tl:"", tg:"", mq:"", ml:"", md:"", bl:"", bd:"" };
 
 /* ---------- tid ---------- */
@@ -342,6 +353,7 @@ async function load(){
     }
     if(!data){ const r = await fetch("data.json?v=" + Date.now(), {cache:"no-store"}); data = await r.json(); }
   }catch(e){ $("status").textContent = "Fikk ikke hentet listene. Dra ned for å prøve igjen."; return; }
+  await nyttLoad();
   showStatus(); render(); checkTVmaze(false);
 }
 
@@ -377,6 +389,90 @@ function toast(msg, bad){ let t = document.querySelector(".toast"); if(!t){ t = 
   t.className = "toast" + (bad ? " err" : ""); t.textContent = msg; t.setAttribute("role","status");
   clearTimeout(toastT); toastT = setTimeout(() => t.remove(), bad ? 6000 : 3000); }
 
+/* ---------- Nytt siden sist ---------- */
+async function nyttLoad(){
+  try{
+    if(token()){ const r = await gh(`/contents/${NFILE}?ref=main`); if(r.ok){ nytt = JSON.parse(unb64((await r.json()).content)); return; } if(r.status === 404) return; }
+    const r = await fetch("nytt.json?v=" + Date.now(), {cache:"no-store"}); if(r.ok) nytt = await r.json();
+  }catch(e){}
+}
+/* Lagrer nytt.json: henter siste utgave, bruker endringen på den og prøver én gang til hvis en annen enhet lagret samtidig */
+async function nyttSave(msg, change){
+  if(!token()) return;
+  for(let attempt = 0; attempt < 2; attempt++){
+    let cur = {sett:"", snap:{}, items:[]}, nsha;
+    const r0 = await gh(`/contents/${NFILE}?ref=main`);
+    if(r0.ok){ const j = await r0.json(); nsha = j.sha; cur = JSON.parse(unb64(j.content)); } else if(r0.status !== 404) return;
+    if(change(cur) === false){ nytt = cur; render(); return; }
+    const r = await gh(`/contents/${NFILE}`, {method:"PUT", body:JSON.stringify(Object.assign({message:msg, content:b64(JSON.stringify(cur)), branch:"main"}, nsha ? {sha:nsha} : {}))});
+    if(r.ok){ nytt = cur; render(); return; }
+    if(r.status !== 409 && r.status !== 422) return;
+  }
+}
+/* Status nå for alt boksen følger med på */
+function nyttSnap(){
+  const today = osloDate(new Date()), snap = {}, ok = s => s.pd || (s.tv && tvm[s.tv] && !tvFail.has(s.tv));
+  data.serier.forEach(s => {
+    if(!ok(s)) return;
+    if(s.nå){ const x = s.tv && tvm[s.tv]; if(x && x.nx && osloDate(new Date(x.nx.a)) === today) snap["ep|" + s.t + "|S" + x.nx.s + "E" + x.nx.e] = today; }
+    else { const n = info(s); snap["v|" + s.t] = n.k + (n.d ? "|" + n.d : ""); }
+  });
+  [...data.ferdig, ...data.toppserier].forEach(e => { if(e.tv && tvm[e.tv] && !tvFail.has(e.tv)){ const ns = newSeason(e); snap["n|" + e.t] = ns ? ns.n : 0; } });
+  return snap;
+}
+/* Det som er nytt i forhold til forrige status. Serier som er nye i listene dine, gir ingen linje */
+function nyttDiff(old, snap){
+  const out = [], ser = t => data.serier.find(x => x.t === t) || {}, season = t => ser(t).s || "", where = t => ser(t).pd ? "premiere i Norge" : "int. premiere";
+  Object.entries(snap).forEach(([key, val]) => {
+    const [k, t, ep] = key.split("|"), prev = old[key];
+    if(k === "ep"){ if(prev == null) out.push({id:key, tt:t, txt:`Ny episode i dag: ${ep}`, go:"serier:now?q=" + encodeURIComponent(t)}); return; }
+    if(prev == null || prev === val) return;
+    if(k === "n"){ if(val > prev) out.push({id:key + "|" + val, tt:t, txt:`Ny sesong på serie du har sett: S${val} bekreftet`, go:"oversikt:ov-ny"}); return; }
+    const [pk] = String(prev).split("|"), [ck, d] = String(val).split("|"), go = "serier:wait,w-" + ck + "?q=" + encodeURIComponent(t);
+    if(pk === "unconf" && ck !== "unconf") out.push({id:key + "|" + val, tt:t, txt:`Ny sesong bekreftet: ${season(t)}` + (d ? ` · ${where(t)} ${dLong(d.slice(0,10))}` : ""), go});
+    else if(ck === "date") out.push({id:key + "|" + val, tt:t, txt:(pk === "date" ? "Ny premieredato: " : "Premieredato: ") + `${season(t)} · ${where(t)} ${dLong(d.slice(0,10))}`, go});
+  });
+  return out;
+}
+function nyttRun(){
+  if(!data || !token()) return;
+  const snap = nyttSnap(), now = new Date().toISOString().replace(/\.\d+Z$/,"Z");
+  const merge = cur => {
+    cur.snap = cur.snap || {}; cur.items = cur.items || [];
+    const first = !Object.keys(cur.snap).length, ids = new Set(cur.items.map(i => i.id));
+    const add = first ? [] : nyttDiff(cur.snap, snap).filter(i => !ids.has(i.id)).map(i => Object.assign({t:now}, i));
+    const keep = Object.assign({}, cur.snap); Object.keys(keep).forEach(k => { if(k.startsWith("ep|")) delete keep[k]; });
+    const next = Object.assign(keep, snap);
+    const cut = new Date(Date.now() - 30*864e5).toISOString();
+    const items = [...add, ...cur.items].filter(i => i.t >= cut).slice(0, 60);
+    if(JSON.stringify(next) === JSON.stringify(cur.snap) && items.length === cur.items.length && !add.length) return false;
+    cur.snap = next; cur.items = items; if(first && !cur.sett) cur.sett = now;
+  };
+  nyttSave("Nytt siden sist oppdatert", merge);
+}
+/* Serier i Serier nå som ikke blir sjekket mot TVmaze */
+function nyttFeil(){
+  return data.serier.filter(s => !s.tv || tvFail.has(s.tv) || tvGone.has(s.tv)).map(s => [s, !s.tv ? "Uten TVmaze" : tvGone.has(s.tv) ? "Ikke funnet i TVmaze" : "Kunne ikke sjekkes"]).sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
+}
+const nyttSett = () => [nytt.sett || "", nyttSeenLocal].sort().pop();
+function nyttBox(){
+  const items = nytt.items || [], seen = nyttSett(), nye = items.filter(i => i.t > seen).length, feil = nyttFeil();
+  const badges = (nye ? `<span class="bdg ny">${nye} nye</span>` : "") + (feil.length ? `<span class="bdg feil">${feil.length} feil</span>` : "");
+  const dd = iso => new Date(iso).toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",timeZone:"Europe/Oslo"});
+  let b = "";
+  if(feil.length) b += `<div class="nyh feil">Blir ikke sjekket mot TVmaze – rett det med «Endre» → «Finn i TVmaze»</div><div class="list">${feil.map(([s,why]) => `<div class="row d" data-go="serier:now,wait?q=${encodeURIComponent(s.t)}" role="button" tabindex="0"><span class="n">${s.nå ? "Ser nå" : "Venter på"}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${why}</div></div></div>`).join("")}</div>`;
+  if(feil.length) b += `<div class="nyh">Nytt</div>`;
+  b += items.length ? `<div class="list">${items.map(i => `<div class="row d${i.t > seen ? " no" : ""}" data-go="${esc(i.go)}" role="button" tabindex="0"><span class="n">${dd(i.t)}</span><div><div class="tt">${esc(i.tt)}</div><div class="sub">${esc(i.txt)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ikke noe nytt de siste 30 dagene.</div>`;
+  return sect("nytt", "Nytt siden sist", items.length, b, 2, badges);
+}
+/* Merket forsvinner på alle enheter når boksen åpnes */
+function nyttSeen(){
+  const items = nytt.items || []; if(!items.length || !items.some(i => i.t > nyttSett())) return;
+  const now = new Date().toISOString().replace(/\.\d+Z$/,"Z");
+  nyttSeenLocal = now; store.set("mfs-nytt-sett", now);
+  nyttSave("Nytt siden sist sett", cur => { if((cur.sett || "") >= now) return false; cur.sett = now; });
+}
+
 /* ---------- TVmaze ---------- */
 const TVM = "https://api.tvmaze.com";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -384,6 +480,7 @@ async function tvGet(id){
   for(let i = 0; i < 3; i++){
     const r = await fetch(`${TVM}/shows/${id}?embed[]=seasons&embed[]=nextepisode&embed[]=previousepisode`);
     if(r.status === 429){ await sleep(2500); continue; }
+    if(r.status === 404) return false;
     if(!r.ok) return null;
     const s = await r.json(), e = s._embedded || {};
     const ep = x => x ? {s:x.season, e:x.number, a:x.airstamp || x.airdate} : null;
@@ -404,12 +501,12 @@ async function checkTVmaze(all){
     const soon = new Set(data.serier.filter(s => s.nå && s.dag).map(s => s.tv));
     todo = ids.filter(id => !tvm[id] || (upd[id] && upd[id] > (tvm[id].u || 0)) || soon.has(id));
   }
-  if(!todo.length){ tvmCheckedAt = Date.now(); store.set("mfs-tvm-at", tvmCheckedAt); showStatus(); return; }
-  checking = true; let done = 0, fails = 0; todo.forEach(id => tvFail.delete(id));
+  if(!todo.length){ tvmCheckedAt = Date.now(); store.set("mfs-tvm-at", tvmCheckedAt); showStatus(); nyttRun(); return; }
+  checking = true; let done = 0, fails = 0; todo.forEach(id => { tvFail.delete(id); tvGone.delete(id); });
   const startAt = Date.now();
   for(const id of todo){
     checkMsg = `Sjekker TVmaze … ${done}/${todo.length}`; showStatus();
-    try{ const x = await tvGet(id); if(x) tvm[id] = x; else { fails++; tvFail.add(id); } }catch(e){ fails++; tvFail.add(id); }
+    try{ const x = await tvGet(id); if(x) tvm[id] = x; else if(x === false){ delete tvm[id]; tvGone.add(id); } else { fails++; tvFail.add(id); } }catch(e){ fails++; tvFail.add(id); }
     done++;
     if(done % 10 === 0 || done === todo.length){ store.set("mfs-tvm", tvm); if(["serier","oversikt","ferdig","toppserier"].includes(view)) render(); }
     await sleep(520);
@@ -417,6 +514,7 @@ async function checkTVmaze(all){
   checking = false; tvmCheckedAt = startAt; store.set("mfs-tvm", tvm); store.set("mfs-tvm-at", tvmCheckedAt);
   showStatus(); if(["serier","oversikt","ferdig","toppserier"].includes(view)) render();
   if(fails) toast(`Fikk ikke sjekket ${fails} serie${fails > 1 ? "r" : ""} hos TVmaze.`, true);
+  nyttRun();
 }
 
 /* Status for en serie ut fra TVmaze. TVmaze kjenner bare premieren utenfor Norge, og «avsluttet» der er ikke til å stole på,
@@ -483,6 +581,7 @@ function card(s, i){
   if(kind) tags.push(`<span class="tag">${kind}</span>`);
   if(!s.tv && MV.tv) tags.push(`<span class="tag">Uten TVmaze</span>`);
   if(s.tv && tvFail.has(s.tv)) tags.push(`<span class="tag err">Kunne ikke sjekkes</span>`);
+  if(s.tv && tvGone.has(s.tv)) tags.push(`<span class="tag err">Ikke funnet i TVmaze</span>`);
   n.tags.forEach(([t,c,ny]) => { if(!ny || MV.ny) tags.push(`<span class="tag ${c}">${esc(t)}</span>`); });
   const title = x && x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t);
   let acts = "";
@@ -496,7 +595,7 @@ function merkRow(){
   return `<div class="mrk"><label><input type="checkbox" data-m="tv"${MV.tv ? " checked" : ""}> Vis «Uten TVmaze»</label><label><input type="checkbox" data-m="ny"${MV.ny ? " checked" : ""}> Vis ny sesong</label><span>· gjelder alle seriefanene</span></div>`;
 }
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
-let shut = new Set(["w-conf","w-unconf"]);
+let shut = new Set(["nytt","w-conf","w-unconf"]);
 // Lists inside a part that a tile or graph bar does not open unless it names them itself
 const TILE_SHUT = new Set(["w-unconf"]);
 // Åpne alle / Lukk alle for the tab that is shown: at the right end of the checkbox line when the tab has one, else in its own row right above the first part; hidden when the tab has fewer than two parts
@@ -509,9 +608,9 @@ function syncAll(){
   if(mrk) mrk.append(allRow); else if(secs.length) secs[0].before(allRow);
   $("editDone").parentElement.hidden = !edit;
 }
-function sect(id, title, n, body, lvl){
+function sect(id, title, n, body, lvl, extra){
   const open = !shut.has(id), H = lvl === 3 ? "h3" : "h2";
-  return `<section class="sec${open ? " open" : ""}" data-sec="${id}"><${H} class="sh${lvl === 3 ? " sub" : ""}" role="button" tabindex="0" aria-expanded="${open}">${title} <small>(${n})</small></${H}><div class="sb">${body}</div></section>`;
+  return `<section class="sec${open ? " open" : ""}" data-sec="${id}"><${H} class="sh${lvl === 3 ? " sub" : ""}" role="button" tabindex="0" aria-expanded="${open}">${title} <small>(${n})</small>${extra || ""}</${H}><div class="sb">${body}</div></section>`;
 }
 function vSerier(){
   const all = data.serier.map((s,i) => [s,i]);
@@ -521,7 +620,7 @@ function vSerier(){
   now.sort((a,b) => dagN(a[0]) - dagN(b[0]) || a[0].t.localeCompare(b[0].t,"nb"));
   const infos = data.serier.filter(s => !s.nå).map(info);
   const cConf = infos.filter(n => n.k === "date" || n.k === "conf").length, cUn = infos.filter(n => n.k === "unconf").length;
-  let h = `<div class="sum"><div class="hl" data-go="now,wait"><b>${data.serier.length}</b><span>Serier nå</span></div><div data-go="now"><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div data-go="wait"><b>${infos.length}</b><span>Venter på</span><small>${cConf} bekreftet · ${cUn} ikke bekreftet</small></div>
+  let h = nyttBox() + `<div class="sum"><div class="hl" data-go="now,wait"><b>${data.serier.length}</b><span>Serier nå</span></div><div data-go="now"><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div data-go="wait"><b>${infos.length}</b><span>Venter på</span><small>${cConf} bekreftet · ${cUn} ikke bekreftet</small></div>
     <div class="hl" data-go="oversikt:ov-ny"><b>${newSeasons().length}</b><span>Ny sesong på serier du har sett</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk serie eller tjeneste" aria-label="Søk">
     <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
@@ -637,6 +736,7 @@ function render(){
   const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
   v.innerHTML = view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view);
   syncAll();
+  if(view$.querySelector('[data-sec="nytt"].open')) nyttSeen();
   if(focusK){ const el = v.querySelector(`[data-k="${focusK}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
 }
 
@@ -828,7 +928,7 @@ function goTo(spec){
   sec.scrollIntoView({block:"start"});
 }
 view$.addEventListener("click", e => {
-  const go = e.target.closest(".sum>[data-go],.br[data-go]"); if(go){ goTo(go.dataset.go); return; }
+  const go = e.target.closest(".sum>[data-go],.br[data-go],.row[data-go]"); if(go){ goTo(go.dataset.go); return; }
   const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
@@ -851,11 +951,12 @@ function toggleSec(sec){
   if(!open && back && back.ids.some(x => sec.closest(`[data-sec="${x}"]`))){ goBack(); return; }
   sec.classList.toggle("open", open); sec.firstElementChild.setAttribute("aria-expanded", String(open));
   if(open) shut.delete(id); else shut.add(id);
+  if(open && id === "nytt") nyttSeen();
   if(!open) view$.style.paddingBottom = "";
   syncAll();
   if(!open && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({block:"start"});
 }
-view$.addEventListener("keydown", e => { const sh = e.target.closest(".sh"); if(sh && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleSec(sh.parentElement); return; } const br = e.target.closest(".br[data-f],.br[data-go]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
+view$.addEventListener("keydown", e => { const sh = e.target.closest(".sh"); if(sh && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleSec(sh.parentElement); return; } const br = e.target.closest(".br[data-f],.br[data-go],.row[data-go]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
 $("refresh").addEventListener("click", async () => { const b = $("refresh"); b.disabled = true; loadedAt = new Date(); data = null; await load(); await checkTVmaze(true); b.disabled = false; });
 alleBtn.addEventListener("click", () => { back = null; const secs = [...view$.querySelectorAll(".sec")], close = secs.every(x => x.classList.contains("open"));
   secs.forEach(x => close ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); render();
