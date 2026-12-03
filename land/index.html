@@ -269,9 +269,8 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
         <p id="keyStat"></p>
         <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Lim inn nøkkelen (github_pat_…)" aria-label="GitHub-nøkkel"><button class="btn pri" type="button" id="keySave">Lagre</button></div>
         <p class="err" id="keyErr" role="status"></p>
-        <p id="keyHelp">For å endre lista trengs en GitHub-nøkkel med tilgangen <b>Contents: Read and write</b> på repoet <b>TAVeisten.github.io</b>.
-      Nøkkelen du bruker på Musikk, film &amp; serier virker også her.</p>
-        <button class="linkbtn" type="button" id="keyRm">Fjern nøkkelen fra denne enheten</button>
+        <p id="keyHelp">For å endre lista trengs en GitHub-nøkkel. Én nøkkel gjelder alle sidene dine. Lag eller rediger den på <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com</a>: velg repoene <b>konsertkalender</b> og <b>TAVeisten.github.io</b> og tilgangene <b>Contents: Read and write</b> og <b>Actions: Read and write</b>.</p>
+        <button class="linkbtn" type="button" id="keyRm">Fjern nøkkelen fra denne enheten (alle sidene)</button>
       </div>
     </div>
   </header>
@@ -288,7 +287,7 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203014146";
+const BUILD = "20261203015851";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -303,7 +302,11 @@ const TYPETXT = {Jobb:"Jobb", Privat:"Privat", Begge:"Jobb og privat"};
 let data = null, loadedAt = new Date(), shut = new Set(store.get("land-lukket") || []), valgt = "";
 let edit = false, toastT = null;
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "land/data.json";
-function token(){ return store.get("mfs-ghtoken") || store.get("kino-ghtoken") || store.get("kk-ghtoken") || ""; }
+/* én GitHub-nøkkel for alle sidene på taveisten.github.io (tav-ghtoken); nøkler under de gamle navnene flyttes hit */
+(function(){ try{ const ls = localStorage, old = ["kk-ghtoken","mfs-ghtoken","kino-ghtoken"];
+  if(!ls.getItem("tav-ghtoken")) for(const k of old){ const v = ls.getItem(k); if(v && JSON.parse(v)){ ls.setItem("tav-ghtoken", v); break; } }
+  old.forEach(k => ls.removeItem(k)); }catch(e){} })();
+function token(){ return store.get("tav-ghtoken") || ""; }
 function gh(path, opt){ return fetch("https://api.github.com/repos/" + REPO + path, Object.assign({cache:"no-store"}, opt, {headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer " + token()}, (opt&&opt.headers)||{})})); }
 const b64 = s => { const b = new TextEncoder().encode(s); let x = ""; for(let i=0;i<b.length;i+=0x8000) x += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(x); };
 const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")), c => c.charCodeAt(0)));
@@ -314,11 +317,10 @@ function toast(msg, bad){ let t = document.querySelector(".toast"); if(!t){ t = 
   clearTimeout(toastT); toastT = setTimeout(() => t.remove(), bad ? 6000 : 3000); }
 let keyBad = false;
 function keyUi(){
-  const own = store.get("mfs-ghtoken"), other = !own && (store.get("kino-ghtoken") ? "kinoprogrammet" : store.get("kk-ghtoken") ? "konsertkalenderen" : "");
   const need = keyBad || !token();
   $("keyStat").className = need ? "" : "ok";
-  $("keyStat").textContent = keyBad ? "Nøkkelen på denne enheten virker ikke her. Lim inn en ny." : own ? "✓ Nøkkelen er lagt inn på denne enheten." : other ? "✓ Bruker nøkkelen fra " + other + " på denne enheten." : "Ingen nøkkel på denne enheten.";
-  $("keyRow").hidden = $("keyHelp").hidden = !need; $("keyRm").hidden = !own;
+  $("keyStat").textContent = keyBad ? "Nøkkelen virker ikke her. Rediger den på github.com som beskrevet under, eller lim inn en ny." : token() ? "✓ Nøkkelen er lagt inn på denne enheten. Den gjelder alle sidene dine." : "Ingen nøkkel på denne enheten.";
+  $("keyRow").hidden = $("keyHelp").hidden = !need; $("keyRm").hidden = !token();
   $("gear").classList.toggle("dot", edit || keyBad);
 }
 function gearOpen(on){ $("gearPanel").hidden = !on; $("gear").setAttribute("aria-expanded", String(on)); if(on) keyUi(); }
@@ -623,12 +625,12 @@ $("keySave").addEventListener("click", async () => {
   try{
     const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + FILE + "?ref=main", {cache:"no-store", headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + tk}});
     if(!r.ok){ err.textContent = r.status === 401 ? "GitHub godtok ikke nøkkelen. Sjekk at du kopierte hele." : "Nøkkelen har ikke tilgang til repoet TAVeisten.github.io."; return; }
-    store.set("mfs-ghtoken", tk); $("keyIn").value = ""; err.textContent = ""; keyBad = false; gearOpen(false); setEdit(true);
+    store.set("tav-ghtoken", tk); $("keyIn").value = ""; err.textContent = ""; keyBad = false; gearOpen(false); setEdit(true);
   }catch(e){ err.textContent = "Fikk ikke kontakt med GitHub. Prøv igjen."; }
   finally{ go.disabled = false; }
 });
 $("keyIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); $("keySave").click(); } });
-$("keyRm").addEventListener("click", () => { try{ localStorage.removeItem("mfs-ghtoken"); }catch(e){} keyBad = false; $("keyErr").textContent = ""; if(edit) setEdit(false); keyUi(); });
+$("keyRm").addEventListener("click", () => { try{ localStorage.removeItem("tav-ghtoken"); }catch(e){} keyBad = false; $("keyErr").textContent = ""; if(edit) setEdit(false); keyUi(); });
 /* tannhjulet: åpnes og lukkes med knappen; lukkes ved trykk utenfor, på Esc og ved trykk inne i panelet (ikke på knapper, lenker og felt) */
 $("gear").addEventListener("click", e => { e.stopPropagation(); gearOpen($("gearPanel").hidden); });
 $("gearPanel").addEventListener("click", e => { if(!e.target.closest("button,a,input,select,label,textarea")) gearOpen(false); });
