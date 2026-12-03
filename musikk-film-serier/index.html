@@ -622,8 +622,6 @@ function merkRow(){
 }
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
 let shut = new Set(["nytt","w-conf","w-unconf"]);
-// Lists inside a part that a tile or graph bar does not open unless it names them itself
-const TILE_SHUT = new Set(["w-unconf"]);
 // Åpne alle / Lukk alle for the tab that is shown: at the right end of the checkbox line when the tab has one, else in its own row right above the first part; hidden when the tab has fewer than two parts
 const allRow = $("allRow"), alleBtn = $("alleBtn");
 function syncAll(){
@@ -946,7 +944,7 @@ function goTo(spec){
   if(v !== view){ view = v; history.replaceState(null, "", "#" + view); }
   render();
   ids.forEach(id => { shut.delete(id); const inner = [...view$.querySelectorAll(`[data-sec="${id}"] .sec`)];
-    if(!inner.some(x => ids.includes(x.dataset.sec))) inner.filter(x => !TILE_SHUT.has(x.dataset.sec)).forEach(x => shut.delete(x.dataset.sec)); });
+    if(!inner.some(x => ids.includes(x.dataset.sec))) inner.forEach(x => shut.delete(x.dataset.sec)); });
   render();
   const sec = view$.querySelector(`[data-sec="${ids[0]}"]`); if(!sec) return;
   /* Luft under siden så seksjonen kan rulles helt opp, også når den er nær bunnen */
