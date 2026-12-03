@@ -166,7 +166,8 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 
 /* Redigering */
 .editbar{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin:0 0 8px;color:var(--muted);font-size:.85rem;text-align:right}
-#alleBtn{margin-right:auto}
+/* Åpne alle / Lukk alle: egen linje rett over første seksjon som åpnes og lukkes, til høyre (likt på alle sidene) */
+.allrow{display:flex;justify-content:flex-end;margin:0 0 6px}
 .editbar.on{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
 .lrow .btn.sm{flex:none;padding:4px 10px;min-height:30px;font-size:.82rem}
 .addrow{display:flex;justify-content:flex-end;margin:0 0 8px}
@@ -275,8 +276,9 @@ h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
     </div>
   </header>
 
-  <div class="editbar">
-    <button class="btn" type="button" id="alleBtn">Lukk alle</button>
+  <div class="allrow" id="allRow"><button class="btn" type="button" id="alleBtn">Lukk alle</button></div>
+
+  <div class="editbar" hidden>
     <span id="editInfo" hidden>Endringene lagres på GitHub med en gang.</span>
     <button class="btn" type="button" id="editDone" hidden>Ferdig med å endre</button>
   </div>
@@ -376,6 +378,7 @@ function bars(title, key, counts, order){
 function count(arr, k){ const c = {}; arr.forEach(x => c[x[k]] = (c[x[k]] || 0) + 1); return c; }
 const sortNavn = (a,b) => a.navn.localeCompare(b.navn, "nb");
 
+const allRow = document.getElementById("allRow");
 function render(){
   if(!data) return;
   const L = data.land, cDel = count(L, "del"), cType = count(L, "type");
@@ -413,6 +416,8 @@ function render(){
 
   const y = window.scrollY, act = document.activeElement, ak = act && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
   $("view").innerHTML = h;
+  /* Åpne alle / Lukk alle: egen linje rett over første seksjon, til høyre */
+  const s0 = $("view").querySelector(".sec"); if(s0) s0.before(allRow);
   const slot = $("mapslot"); if(slot){ slot.replaceWith(mapBox()); if(map) map.invalidateSize(); else initMap(); }
   markMap();
   if(ak){ const el = $("view").querySelector(`[data-k="${ak}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
@@ -613,7 +618,7 @@ function dialog(kart){
 $("alleBtn").addEventListener("click", () => { const ids = ["kart","fordeling","liste"]; if(shut.size){ shut.clear(); } else ids.forEach(i => shut.add(i)); store.set("land-lukket", [...shut]); render(); if(shut.size) window.scrollTo(0, 0); });
 function setEdit(on){
   edit = on; $("editTgl").textContent = on ? "Ferdig med å endre" : "Endre lista";
-  $("editDone").parentElement.classList.toggle("on", on); $("editDone").hidden = $("editInfo").hidden = !on; keyUi();
+  $("editDone").parentElement.classList.toggle("on", on); $("editDone").parentElement.hidden = $("editDone").hidden = $("editInfo").hidden = !on; keyUi();
   if(edit){ data = null; load(); } else render();
 }
 $("editTgl").addEventListener("click", () => { if(!token()){ askKey(""); return; } gearOpen(false); setEdit(!edit); });

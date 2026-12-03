@@ -173,7 +173,8 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .editbar{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin:0 0 8px;color:var(--muted);font-size:.85rem;text-align:right}
 .editbar.on{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
 .editbar[hidden],.editbar [hidden]{display:none}
-#alleBtn{margin-right:auto}
+/* Åpne alle / Lukk alle: egen linje rett over første seksjon som åpnes og lukkes, til høyre (likt på alle sidene) */
+.allrow{display:flex;justify-content:flex-end;margin:0 0 6px}
 .dlg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
 .band{position:relative}
 .btop{display:flex;align-items:flex-start;gap:10px}.btop h1{flex:1 1 auto}
@@ -260,8 +261,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
     <button class="tab musikk" role="tab" data-v="ballader">Topp 50 power ballads</button>
   </nav>
 
-  <div class="editbar">
-    <button class="btn" type="button" id="alleBtn" hidden>Åpne alle</button>
+  <div class="allrow" id="allRow" hidden><button class="btn" type="button" id="alleBtn">Åpne alle</button></div>
+
+  <div class="editbar" hidden>
     <span id="editInfo" hidden>Endringene lagres på GitHub med en gang.</span>
     <button class="btn" type="button" id="editDone" hidden>Ferdig med å endre</button>
   </div>
@@ -484,12 +486,14 @@ function merkRow(){
 /* Seksjoner som kan lukkes; siden husker hva som er lukket */
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
 let shut = new Set(["w-conf","w-unconf","w-wait"]);
-// Åpne alle / Lukk alle for the tab that is shown, at the left of the bar that also holds «Ferdig med å endre»; syncAll() sets the text and hides it when the tab has fewer than two parts
+// Åpne alle / Lukk alle for the tab that is shown, in its own row right above the first part that opens and closes; hidden when the tab has fewer than two parts
+const allRow = $("allRow"), alleBtn = $("alleBtn");
 function syncAll(){
-  const b = $("alleBtn"), secs = [...view$.querySelectorAll(".sec")];
-  b.textContent = secs.every(x => x.classList.contains("open")) ? "Lukk alle" : "Åpne alle";
-  b.hidden = secs.length < 2;
-  b.parentElement.hidden = b.hidden && !edit;
+  const secs = [...view$.querySelectorAll(".sec")];
+  alleBtn.textContent = secs.every(x => x.classList.contains("open")) ? "Lukk alle" : "Åpne alle";
+  allRow.hidden = secs.length < 2;
+  if(secs.length) secs[0].before(allRow);
+  $("editDone").parentElement.hidden = !edit;
 }
 function sect(id, title, n, body, lvl){
   const open = !shut.has(id), H = lvl === 3 ? "h3" : "h2";
@@ -810,7 +814,7 @@ function toggleSec(sec){
 }
 view$.addEventListener("keydown", e => { const sh = e.target.closest(".sh"); if(sh && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleSec(sh.parentElement); return; } const br = e.target.closest(".br[data-f]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
 $("refresh").addEventListener("click", async () => { const b = $("refresh"); b.disabled = true; loadedAt = new Date(); data = null; await load(); await checkTVmaze(true); b.disabled = false; });
-$("alleBtn").addEventListener("click", () => { const secs = [...view$.querySelectorAll(".sec")], close = secs.every(x => x.classList.contains("open"));
+alleBtn.addEventListener("click", () => { const secs = [...view$.querySelectorAll(".sec")], close = secs.every(x => x.classList.contains("open"));
   secs.forEach(x => close ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); render();
   const first = view$.querySelector(".sec"); if(close && first && first.getBoundingClientRect().top < 0) first.scrollIntoView({block:"start"}); });
 function setEdit(on){
