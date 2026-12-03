@@ -166,7 +166,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .chart h4{margin:0 0 8px;font-size:.88rem}
 /* Når siden ruller til en seksjon eller graf, blir det luft over den, så overskriften ikke havner bak klokka på mobilen */
-.sec,.chart{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.sec,.chart{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 64px)}
 .br.nf{cursor:auto}
 .br{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:.82rem;margin:3px 0;cursor:pointer;border-radius:5px}
 .br:hover .bt{color:var(--hl-ink)}
@@ -286,7 +286,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203141728";
+const BUILD = "20261203142602";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
