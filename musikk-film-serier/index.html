@@ -98,8 +98,12 @@ button,select,input{font:inherit;color:inherit}
 .btn[disabled]{opacity:.55;cursor:default}
 
 /* Oppsummering */
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
-.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+/* Tallboksene: én felles ramme som på Jobbtavla; trykk går til seksjonen boksen gjelder */
+.sum{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;margin:0 0 12px;background:var(--band);border:2px solid var(--band);border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgb(0 0 0 / .06)}
+@media (max-width:560px){.sum{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.sum>div:last-child:nth-child(odd){grid-column:1/-1}}
+.sum>div{background:var(--card);padding:8px 10px;min-width:0}
+.sum>[data-go]{cursor:pointer}
+.sum>[data-go]:hover{filter:brightness(.97)}
 .sum b{display:block;font-size:1.6rem;line-height:1.1;font-weight:800}
 .sum span{display:block;color:var(--ink);font-size:1rem;font-weight:600;line-height:1.25;margin-top:2px}
 .sum small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
@@ -509,8 +513,8 @@ function vSerier(){
   now.sort((a,b) => dagN(a[0]) - dagN(b[0]) || a[0].t.localeCompare(b[0].t,"nb"));
   const infos = data.serier.filter(s => !s.nå).map(info);
   const cConf = infos.filter(n => n.k === "date" || n.k === "conf").length, cUn = infos.filter(n => n.k === "unconf").length;
-  let h = `<div class="sum"><div class="hl"><b>${data.serier.length}</b><span>Serier nå</span></div><div><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div><b>${infos.length}</b><span>Venter på</span><small>${cConf} bekreftet · ${cUn} ikke bekreftet</small></div>
-    <div class="hl"><b>${newSeasons().length}</b><span>Ny sesong på serier du har sett</span></div></div>`;
+  let h = `<div class="sum"><div class="hl" data-go="now"><b>${data.serier.length}</b><span>Serier nå</span></div><div data-go="now"><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div data-go="wait"><b>${infos.length}</b><span>Venter på</span><small>${cConf} bekreftet · ${cUn} ikke bekreftet</small></div>
+    <div class="hl" data-go="oversikt:ov-ny"><b>${newSeasons().length}</b><span>Ny sesong på serier du har sett</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.q ? " on" : ""}" type="search" data-k="q" value="${esc(F.q)}" placeholder="Søk serie eller tjeneste" aria-label="Søk">
     <select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
     <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select>
@@ -535,10 +539,10 @@ function vOversikt(){
   const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
   const total = S.length + data.ferdig.length + data.toppserier.length;
   const tall = n => n.toLocaleString("nb-NO"), T = data.toppserier;
-  let h = `<div class="sum"><div class="hl"><b>${tall(total)}</b><span>Serier i alt</span></div>
-    <div><b>${S.length}</b><span>Pågående</span><small>${nå.length} ser nå · ${vent.length} venter på</small></div>
-    <div><b>${data.ferdig.length}</b><span>Serier sett</span><small>${tall(data.ferdig.reduce((t,f) => t + nS(f), 0))} sesonger</small></div>
-    <div><b>${T.length}</b><span>Topp serier sett</span><small>${tall(T.reduce((t,s) => t + s.s, 0))} sesonger · ${tall(T.reduce((t,s) => t + (s.ep || 0), 0))} episoder</small></div></div>`;
+  let h = `<div class="sum"><div class="hl" data-go="ov-graf"><b>${tall(total)}</b><span>Serier i alt</span></div>
+    <div data-go="serier:now"><b>${S.length}</b><span>Pågående</span><small>${nå.length} ser nå · ${vent.length} venter på</small></div>
+    <div data-go="ferdig:fe-liste"><b>${data.ferdig.length}</b><span>Serier sett</span><small>${tall(data.ferdig.reduce((t,f) => t + nS(f), 0))} sesonger</small></div>
+    <div data-go="toppserier:tp-liste"><b>${T.length}</b><span>Topp serier sett</span><small>${tall(T.reduce((t,s) => t + s.s, 0))} sesonger · ${tall(T.reduce((t,s) => t + (s.ep || 0), 0))} episoder</small></div></div>`;
   const today = osloDate(new Date());
   const soon = vent.map((s,i) => [s, inf[i]]).filter(([s,n]) => n.k === "date" && n.d >= today).sort((a,b) => a[1].d.localeCompare(b[1].d)).slice(0, 10);
   h += sect("ov-snart", "Kommer snart", soon.length, soon.length ? `<div class="list">${soon.map(([s,n]) => `<div class="row d${s.pd ? " no" : ""}"><span class="n"><span class="where">${s.pd ? "Release Norge" : "Int. release"}</span>${esc(dShort(n.d))}</span><div><div class="tt">${esc(s.t)} ${esc(s.s)}</div><div class="sub">${s.pd ? "Premiere i Norge" : "Internasjonal premiere – dato i Norge ukjent"} · ${esc(s.tj)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ingen kjente premieredatoer.</div>`, 2);
@@ -556,7 +560,7 @@ function vFerdig(){
   const list = data.ferdig.filter(f => qOk(f.t, F.fq) && (!F.fv || (F.fv === "notv" ? !f.tv : !!newSeason(f)))).sort((a,b) => a.t.localeCompare(b.t,"nb"));
   const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
   const seasons = data.ferdig.reduce((t,f) => t + nS(f), 0);
-  let h = `<div class="sum"><div class="hl"><b>${data.ferdig.length}</b><span>Serier sett</span></div><div><b>${seasons}</b><span>Sesonger</span></div></div>`;
+  let h = `<div class="sum"><div class="hl" data-go="fe-liste"><b>${data.ferdig.length}</b><span>Serier sett</span></div><div data-go="fe-liste"><b>${seasons}</b><span>Sesonger</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.fq ? " on" : ""}" type="search" data-k="fq" value="${esc(F.fq)}" placeholder="Søk i serier sett" aria-label="Søk">
     <select class="ctl${F.fv ? " on" : ""}" data-k="fv" aria-label="Status">${opt("","Alle statuser",F.fv)}${opt("ny","Med ny sesong",F.fv)}${opt("notv","Uten TVmaze",F.fv)}</select>
     ${resetBtn(["fq","fv"])}</div>` + merkRow();
@@ -575,7 +579,7 @@ function vTopp(){
   const fq = s => qOk(s.t + " " + s.g, F.tq) && (!F.tv2 || (F.tv2 === "notv" ? !s.tv : !!newSeason(s)));
   const fl = s => !F.tl || lands(s.l).includes(F.tl), fg = s => !F.tg || decade(parseInt(s.tid)) === F.tg;
   const list = T.filter(s => fq(s) && fl(s) && fg(s));
-  let h = `<div class="sum"><div class="hl"><b>${T.length}</b><span>Topp serier sett</span></div><div><b>${T.reduce((t,s)=>t+s.s,0)}</b><span>Sesonger</span></div><div><b>${T.reduce((t,s)=>t+s.ep,0).toLocaleString("nb-NO")}</b><span>Episoder</span></div></div>`;
+  let h = `<div class="sum"><div class="hl" data-go="tp-liste"><b>${T.length}</b><span>Topp serier sett</span></div><div data-go="tp-liste"><b>${T.reduce((t,s)=>t+s.s,0)}</b><span>Sesonger</span></div><div data-go="tp-liste"><b>${T.reduce((t,s)=>t+s.ep,0).toLocaleString("nb-NO")}</b><span>Episoder</span></div></div>`;
   const away = data.serier.filter(s => s.topp);
   if(away.length) h += `<p class="note" style="margin:0 0 10px">Står i Serier nå til alle sesongene er sett, og kommer da tilbake hit: ${away.map(s => `${esc(s.t)} (plass ${s.topp.n})`).join(", ")}.</p>`;
   h += `<div class="controls"><input class="ctl${F.tq ? " on" : ""}" type="search" data-k="tq" value="${esc(F.tq)}" placeholder="Søk serie eller sjanger" aria-label="Søk">
@@ -591,7 +595,7 @@ function vFilmer(){
   const M = data.filmer, yr = f => parseInt(f.d);
   const fq = f => qOk(f.t + " " + f.g + " " + f.f.map(x=>x.t).join(" "), F.mq), fl = f => !F.ml || lands(f.l).includes(F.ml), fd = f => !F.md || decade(yr(f)) === F.md;
   const list = M.filter(f => fq(f) && fl(f) && fd(f));
-  let h = `<div class="sum"><div><b>${M.length}</b><span>Filmer på lista</span></div><div><b>${M.reduce((t,f)=>t+f.f.length,0)}</b><span>Oppfølgere i tillegg</span></div></div>`;
+  let h = `<div class="sum"><div data-go="fi-liste"><b>${M.length}</b><span>Filmer på lista</span></div><div data-go="fi-liste"><b>${M.reduce((t,f)=>t+f.f.length,0)}</b><span>Oppfølgere i tillegg</span></div></div>`;
   h += `<div class="controls"><input class="ctl${F.mq ? " on" : ""}" type="search" data-k="mq" value="${esc(F.mq)}" placeholder="Søk film eller sjanger" aria-label="Søk">
     <select class="ctl${F.ml ? " on" : ""}" data-k="ml" aria-label="Land">${opt("","Alle land",F.ml)}${Object.keys(count(M, f => lands(f.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.ml)).join("")}</select>
     ${resetBtn(["mq","ml","md"])}</div>`;
@@ -604,7 +608,7 @@ function vMusikk(kind){
   const A = data[kind], bal = kind === "ballader";
   const fl = x => !F.bl || x.l === F.bl, fd = x => !F.bd || decade(x.y) === F.bd;
   const list = A.filter(x => fl(x) && fd(x));
-  let h = `<div class="sum"><div><b>${A.length}</b><span>${bal ? "Låter" : "Album"}</span></div><div><b>${Object.keys(count(A, x => x.a)).length}</b><span>Artister</span></div></div>`;
+  let h = `<div class="sum"><div data-go="${kind}-liste"><b>${A.length}</b><span>${bal ? "Låter" : "Album"}</span></div><div data-go="${kind}-liste"><b>${Object.keys(count(A, x => x.a)).length}</b><span>Artister</span></div></div>`;
   h += sect(kind + "-graf", "Fordeling", bal ? 3 : 2, `<div class="charts">${bars("Land", count(A.filter(fd), x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A.filter(fl), x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
   if(F.bl || F.bd) h += `<div class="acts" style="margin-bottom:8px">${resetBtn(["bl","bd"])}</div>`;
   h += sect(kind + "-liste", bal ? "Låter" : "Album", list.length, `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span></div>`).join("")}</div>`, 2);
@@ -793,7 +797,15 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); i
 const view$ = $("view");
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
 view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; store.set("mfs-merker", MV); render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
+/* Tallboks trykket: åpner seksjonen den gjelder (i en annen fane om nødvendig) og ruller dit */
+function goTo(spec){
+  const [v, id] = spec.includes(":") ? spec.split(":") : [view, spec];
+  if(v !== view){ view = v; history.replaceState(null, "", "#" + view); }
+  shut.delete(id); render();
+  const sec = view$.querySelector(`[data-sec="${id}"]`); if(sec) sec.scrollIntoView({block:"start"});
+}
 view$.addEventListener("click", e => {
+  const go = e.target.closest(".sum>[data-go]"); if(go){ goTo(go.dataset.go); return; }
   const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
