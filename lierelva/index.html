@@ -40,6 +40,39 @@ header.top .info{color:#DCEBE2;margin:0 0 8px}
 header.top .info a{color:#A8E0BF}
 header.top .lead{color:#C3DCCD;margin:0}
 header.top .lead b{color:#fff;font-weight:600}
+/* Toppen: tittel med tannhjul, «Oppdater nå» til venstre for status (som på Kinoprogram Drammen) */
+header.top{position:relative}
+.btop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.btop h1{flex:1 1 auto;min-width:0}
+header.top .meta{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+header.top .meta .lead{flex:1 1 auto;min-width:0;line-height:1.4}
+.refresh{flex:none;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:6px 10px;font:600 .85rem var(--body);cursor:pointer;color:#fff}
+.refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
+.refresh[disabled]{opacity:.6;cursor:default}
+.gear{flex:none;position:relative;height:34px;min-width:34px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px 0 9px;font:600 .85rem var(--body)}
+.gear:hover,.gear:focus-visible,.gear[aria-expanded="true"]{background:rgba(255,255,255,.26);outline:none}
+.gear svg{width:20px;height:20px;flex:none}
+@media (max-width:399px){.gear{padding:0 7px}.gear .gl{display:none}}
+.gear.dot::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#7FB2F0;box-shadow:0 0 0 2px #1F4433}
+.gearpanel{position:absolute;top:58px;right:12px;z-index:30;width:min(360px,calc(100vw - 32px));max-height:75vh;overflow:auto;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:14px;display:grid;gap:10px;text-align:left}
+.gearpanel[hidden]{display:none}
+.gearpanel h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gearpanel .gs{display:grid;gap:8px}
+header.top .gearpanel p{margin:0;font-size:.85rem;line-height:1.45;color:var(--muted)}
+header.top .gearpanel p b{color:var(--ink)}
+header.top .gearpanel p.err:empty{display:none}
+header.top .gearpanel p.ok{color:var(--ink)}
+.gearpanel a{color:var(--accent)}
+.gearpanel .kr{display:flex;gap:6px;flex-wrap:wrap}
+.gearpanel .kr input{flex:1 1 200px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.gearpanel .kr button{border:0;background:#1F4433;color:#fff;border-radius:8px;padding:8px 14px;font:600 .9rem var(--body);cursor:pointer}
+.gearpanel .kr button[disabled]{opacity:.6;cursor:default}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:.85rem var(--body);justify-self:start}
+/* «Oppdater nå» til venstre for status: dato med årstall og klokkeslett får plass på én linje, også på smale mobiler */
+.meta{gap:10px!important}
+.meta .refresh{padding:6px 8px;font-size:.85rem}
+.meta .status,.meta .lead{font-size:.8rem}
+@media (max-width:389px){.meta .status,.meta .lead{font-size:.75rem}.meta .refresh{font-size:.8rem;padding:6px 7px}}
 @media (prefers-color-scheme: dark){header.top{background:#1B3A2C;border-top-color:#4A9E70}}
 @media (min-width:760px){header.top{margin:-22px -28px 14px;padding:20px 28px 16px;border-radius:17px 17px 0 0}}
 @media (max-width:520px){header.top{margin:-10px -12px 12px;padding:14px 12px 12px}}
@@ -201,9 +234,26 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
 <body>
 <div class="sheet">
   <header class="top">
-  <h1>🐟 Lierelva Laks & sjøørret</h1>
+  <div class="btop"><h1>🐟 Lierelva Laks & sjøørret</h1>
+    <button id="gear" class="gear" type="button" aria-label="Innstillinger" aria-haspopup="true" aria-expanded="false" title="Innstillinger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="gl">Innstillinger</span></button></div>
   <p class="info">Dataene er frivillige innmeldinger på <a href="https://www.lierelva.com/dataHeleSng.php">lierelva.com</a> og utgjør bare ca. 1/3 av alle fangster i elva. Trendene fra år til år er likevel interessante, gitt at andelen som meldes inn er mer eller mindre stabil.</p>
-  <p class="lead" id="lead">Laster fangstdata …</p>
+  <div class="meta">
+    <button class="refresh" id="refresh" type="button">Oppdater nå</button>
+    <span class="lead" id="lead" role="status">Laster fangstdata …</span>
+  </div>
+  <p class="lead" id="fangst"></p>
+  <div class="gearpanel" id="gearPanel" hidden>
+    <h2>Innstillinger</h2>
+    <div class="gs">
+      <h2>GitHub-nøkkel</h2>
+      <p id="keyStat"></p>
+      <div class="kr" id="keyRow"><input id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Lim inn nøkkelen (github_pat_…)" aria-label="GitHub-nøkkel"><button type="button" id="keySave">Lagre og oppdater</button></div>
+      <p class="err" id="keyErr" role="status"></p>
+      <p id="keyHelp">«Oppdater nå» trenger en GitHub-nøkkel. Én nøkkel gjelder alle sidene dine. Lag eller rediger den på <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com</a>: velg repoene <b>konsertkalender</b> og <b>TAVeisten.github.io</b> og tilgangene <b>Contents: Read and write</b> og <b>Actions: Read and write</b>.</p>
+      <p id="keyManual">Du kan også starte hentingen selv: <a href="https://github.com/TAVeisten/TAVeisten.github.io/actions/workflows/lierelva.yml" target="_blank" rel="noopener">åpne den på GitHub</a> og trykk «Run workflow».</p>
+      <button class="linkbtn" type="button" id="keyRm">Fjern nøkkelen fra denne enheten (alle sidene)</button>
+    </div>
+  </div>
   </header>
   <section class="news" id="news" hidden role="button" tabindex="0" aria-expanded="false" title="Trykk for å se hele">
     <span class="nl">Nytt siden sist <span id="newsWhen"></span></span><div class="nt" id="newsBody"></div><div class="ns" id="newsList"></div><span class="nm" id="newsMore" hidden>Vis alt</span>
@@ -870,12 +920,13 @@ fetch("data.json", {cache:"no-store"}).then(function(r){ if (!r.ok) throw new Er
   function hms(dt, sec){ return dt.toLocaleTimeString("nb-NO", sec ? {hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"} : {hour:"2-digit",minute:"2-digit",timeZone:"Europe/Oslo"}); }
   function stamp(dt, sec){ var now = new Date(), t = hms(dt, sec);
     return dt.toLocaleDateString("nb-NO",{timeZone:"Europe/Oslo"}) === now.toLocaleDateString("nb-NO",{timeZone:"Europe/Oslo"}) ? "i dag kl. " + t : dt.toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:dt.getFullYear() === now.getFullYear() ? undefined : "numeric",timeZone:"Europe/Oslo"}) + " kl. " + t; }
-  /* Som stamp, men bare dato og klokkeslett i fet skrift (likt på alle de dynamiske sidene) */
-  function stampB(dt, sec){ var now = new Date(), t = "<b>" + hms(dt, sec) + "</b>";
-    return dt.toLocaleDateString("nb-NO",{timeZone:"Europe/Oslo"}) === now.toLocaleDateString("nb-NO",{timeZone:"Europe/Oslo"}) ? "<b>i dag</b> kl. " + t : "<b>" + dt.toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:dt.getFullYear() === now.getFullYear() ? undefined : "numeric",timeZone:"Europe/Oslo"}) + "</b> kl. " + t; }
+  /* Bare dato og klokkeslett i fet skrift, dato som 02.12.2026 (likt på alle de dynamiske sidene) */
+  function stampB(dt, sec){ return "<b>" + dt.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(dt, sec) + "</b>"; }
   /* Hentingen går 15. mai–31. oktober (fiskesesongen er 15. mai–15. september) */
   var nd = new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Oslo"})), mnd = nd.getMonth() + 1, iSesong = (mnd > 5 && mnd <= 10) || (mnd === 5 && nd.getDate() >= 15);
-  document.getElementById("lead").innerHTML = (chk ? "Oppdatert " + stampB(chk, /T\d\d:\d\d:\d\d/.test(d.checked)) : "") + (wy ? " · siste fangst <b>" + dato(web[wy].sist) + "</b>" : "") + (iSesong ? "" : " · neste henting 15. mai") + "<br>Siden lastet kl. <b>" + hms(new Date(), true) + "</b>";
+  window.LAST_CHECKED = d.checked || "";
+  document.getElementById("lead").innerHTML = (chk ? "Oppdatert " + stampB(chk, /T\d\d:\d\d:\d\d/.test(d.checked)) + "<br>" : "") + "Siden lastet kl. <b>" + hms(new Date(), true) + "</b>";
+  document.getElementById("fangst").innerHTML = (wy ? "Siste fangst <b>" + dato(web[wy].sist) + "</b>" : "") + (iSesong ? "" : (wy ? " · n" : "N") + "este henting 15. mai");
   // Nytt siden sist
   var nyt = d.nytt;
   if (nyt && nyt.punkter && nyt.punkter.length) {
@@ -903,6 +954,67 @@ fetch("data.json", {cache:"no-store"}).then(function(r){ if (!r.ok) throw new Er
 }).catch(function(e){
   document.getElementById("lead").innerHTML = '<span class="err">Klarte ikke å laste fangstdataene (' + esc(e.message) + ').</span>';
 });
+})();
+</script>
+<script>
+/* ---------- Oppdater nå: starter hentingen fra lierelva.com på GitHub, venter til den er ferdig og laster siden på nytt ---------- */
+(function(){
+  var REPO = "TAVeisten/TAVeisten.github.io", WF = "lierelva.yml", FILE = "lierelva/data.json", $ = function(id){ return document.getElementById(id); };
+  function token(){ try{ return JSON.parse(localStorage.getItem("tav-ghtoken")) || ""; }catch(e){ return ""; } }
+  function gh(path, opt, tk){ opt = opt || {}; return fetch("https://api.github.com/repos/" + REPO + path, Object.assign({cache:"no-store"}, opt, {headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer " + (tk || token())}, opt.headers || {})})); }
+  var keyBad = false;
+  function keyUi(){
+    var need = keyBad || !token();
+    $("keyStat").className = need ? "" : "ok";
+    $("keyStat").textContent = keyBad ? "Nøkkelen virker ikke her. Rediger den på github.com som beskrevet under, eller lim inn en ny." : token() ? "✓ Nøkkelen er lagt inn på denne enheten. Den gjelder alle sidene dine." : "Ingen nøkkel på denne enheten. «Oppdater nå» trenger en.";
+    $("keyRow").hidden = $("keyHelp").hidden = $("keyManual").hidden = !need; $("keyRm").hidden = !token();
+    $("gear").classList.toggle("dot", keyBad);
+  }
+  function gearOpen(on){ $("gearPanel").hidden = !on; $("gear").setAttribute("aria-expanded", String(on)); if (on) keyUi(); }
+  function askKey(msg){ keyBad = !!msg; $("keyErr").textContent = msg || ""; gearOpen(true); window.scrollTo({top:0, behavior:"smooth"}); setTimeout(function(){ $("keyIn").focus({preventScroll:true}); }, 300); }
+  async function refresh(){
+    var btn = $("refresh"), st = $("lead");
+    if (!token()) { askKey(""); return; }
+    btn.disabled = true; st.textContent = "Starter hentingen …";
+    try {
+      var r = await gh("/actions/workflows/" + WF + "/dispatches", {method:"POST", body:JSON.stringify({ref:"main"})});
+      if (r.status === 401 || r.status === 403 || r.status === 404) { st.textContent = "Nøkkelen har ikke tilgang til å starte hentingen."; askKey("Nøkkelen har ikke tilgang til å starte hentingen. Den trenger tilgangen Actions: Read and write på TAVeisten.github.io."); return; }
+      if (!r.ok) throw new Error(r.status);
+      var t0 = Date.now();
+      while (Date.now() - t0 < 6*60e3) {
+        await new Promise(function(res){ setTimeout(res, 8000); });
+        st.textContent = "Henter fangstene fra lierelva.com … (" + Math.round((Date.now()-t0)/1000) + " s, tar vanligvis 1 minutt)";
+        var c = await gh("/contents/" + FILE + "?ref=main", {headers:{"Accept":"application/vnd.github.raw+json"}});
+        if (c.ok) { var j = await c.json().catch(function(){ return null; }); if (j && j.checked && j.checked !== window.LAST_CHECKED) { st.textContent = "Ferdig. Laster siden på nytt …"; setTimeout(function(){ location.reload(); }, 400); return; } }
+        var runs = await gh("/actions/workflows/" + WF + "/runs?per_page=1").then(function(x){ return x.json(); }).catch(function(){ return null; });
+        var run = runs && runs.workflow_runs && runs.workflow_runs[0];
+        if (run && run.status === "completed" && Date.parse(run.created_at) >= t0 - 60e3 && run.conclusion !== "success") { st.textContent = "Hentingen feilet. Tallene under er fra forrige gang."; return; }
+      }
+      st.textContent = "Hentingen tar lengre tid enn vanlig. Last siden på nytt om litt.";
+    } catch(e) { st.textContent = "Fikk ikke kontakt med GitHub. Prøv igjen."; }
+    finally { btn.disabled = false; }
+  }
+  $("refresh").addEventListener("click", refresh);
+  $("keySave").addEventListener("click", async function(){
+    var tk = $("keyIn").value.trim(), err = $("keyErr"), go = $("keySave"); if (!tk) return;
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)) { err.textContent = "Det ser ikke ut som en GitHub-nøkkel. Den begynner med github_pat_."; return; }
+    go.disabled = true; err.textContent = "Sjekker nøkkelen …";
+    try {
+      var r = await gh("/actions/workflows/" + WF, {}, tk);
+      if (!r.ok) { err.textContent = r.status === 401 ? "GitHub godtok ikke nøkkelen. Sjekk at du kopierte hele." : "Nøkkelen har ikke tilgang til Actions på repoet TAVeisten.github.io."; return; }
+      try{ localStorage.setItem("tav-ghtoken", JSON.stringify(tk)); }catch(e){}
+      $("keyIn").value = ""; err.textContent = ""; keyBad = false; gearOpen(false); keyUi(); refresh();
+    } catch(e) { err.textContent = "Fikk ikke kontakt med GitHub. Prøv igjen."; }
+    finally { go.disabled = false; }
+  });
+  $("keyIn").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); $("keySave").click(); } });
+  $("keyRm").addEventListener("click", function(){ try{ localStorage.removeItem("tav-ghtoken"); }catch(e){} keyBad = false; $("keyErr").textContent = ""; keyUi(); });
+  /* tannhjulet: åpnes og lukkes med knappen; lukkes ved trykk utenfor, på Esc og ved trykk inne i panelet (ikke på knapper, lenker og felt) */
+  $("gear").addEventListener("click", function(e){ e.stopPropagation(); gearOpen($("gearPanel").hidden); });
+  $("gearPanel").addEventListener("click", function(e){ if (!e.target.closest("button,a,input,select,label,textarea")) gearOpen(false); });
+  document.addEventListener("pointerdown", function(e){ if (!$("gearPanel").hidden && !$("gearPanel").contains(e.target) && !$("gear").contains(e.target)) gearOpen(false); }, true);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") gearOpen(false); });
+  keyUi();
 })();
 </script>
 <!--ptr: dra ned fra toppen for å laste siden på nytt (virker også når siden er åpnet fra hjemskjermen eller i Claude-appen) -->

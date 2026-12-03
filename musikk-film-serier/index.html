@@ -58,6 +58,11 @@ button,select,input{font:inherit;color:inherit}
 .tot .sm{font-size:.78rem;font-weight:700;color:var(--band-ink)}
 .tot i{font-style:normal}
 .status b{color:var(--band-ink);font-weight:600}
+/* «Oppdater nå» til venstre for status: dato med årstall og klokkeslett får plass på én linje, også på smale mobiler */
+.meta{gap:10px!important}
+.meta .refresh{padding:6px 8px;font-size:.85rem}
+.meta .status,.meta .lead{font-size:.8rem}
+@media (max-width:389px){.meta .status,.meta .lead{font-size:.75rem}.meta .refresh{font-size:.8rem;padding:6px 7px}}
 
 /* Faner */
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:6px;scrollbar-width:none}
@@ -293,10 +298,8 @@ const F = { so:store.get("mfs-sort") || "", fv:"", tv2:"", q:"", tj:"", st:"", f
 /* ---------- tid ---------- */
 const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
-function stamp(d){
-  const same = osloDate(d) === osloDate(new Date());
-  return (same ? "<b>i dag</b>" : "<b>" + d.toLocaleDateString("nb-NO",{day:"numeric",month:"short",timeZone:"Europe/Oslo"}) + "</b>") + " kl. <b>" + hms(d) + "</b>";
-}
+/* Dato som 02.12.2026, likt på alle sidene med «Oppdater nå» */
+function stamp(d){ return "<b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(d) + "</b>"; }
 function showStatus(){
   if(!data) return;
   const line = t => `<span class="sl">${t}</span>`;
