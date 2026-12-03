@@ -932,16 +932,16 @@ function doEndreSett(kind, title){
 }
 
 /* ---------- hendelser ---------- */
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; back = null; view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back = null; } view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
 const view$ = $("view");
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
 view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; store.set("mfs-merker", MV); render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
 /* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første.
-   Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, rullet helt opp */
+   Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, til samme sted. Bytter du fane i stedet, fjernes filteret hoppet satte */
 let back = null;
 function goTo(spec){
   const [path, q] = spec.split("?"), [v, list] = path.includes(":") ? path.split(":") : [view, path], ids = list.split(",");
-  if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back.ids = ids; } else back = {view, shut:[...shut], F:{...F}, ids};
+  if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back.ids = ids; } else back = {view, shut:[...shut], F:{...F}, ids, y:scrollY};
   if(q){ const [k, val] = q.split("="); F[k] = decodeURIComponent(val); }
   if(v !== view){ view = v; history.replaceState(null, "", "#" + view); }
   render();
@@ -979,8 +979,8 @@ $("nyttTop").addEventListener("click", e => {
 });
 $("nyttTop").addEventListener("keydown", e => { const el = e.target.closest(".sh,.row[data-go]"); if(el && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); el.click(); } });
 function goBack(){
-  view = back.view; shut = new Set(back.shut); Object.assign(F, back.F); back = null;
-  history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0});
+  const y = back.y || 0; view = back.view; shut = new Set(back.shut); Object.assign(F, back.F); back = null;
+  history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:y});
 }
 function toggleSec(sec){
   const id = sec.dataset.sec, open = !sec.classList.contains("open");
