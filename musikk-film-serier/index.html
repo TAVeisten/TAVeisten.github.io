@@ -303,6 +303,8 @@ let tvm = store.get("mfs-tvm") || {};          // TVmaze-svar per serie-ID
 let tvmCheckedAt = store.get("mfs-tvm-at") || 0;
 const MV = Object.assign({tv:true, ny:true}, store.get("mfs-merker") || {});   // hvilke merker som vises i de tre seriefanene
 let checking = false, checkMsg = "";
+// TVmaze ids that did not answer in the latest check; their series get the tag «Kunne ikke sjekkes»
+const tvFail = new Set();
 const F = { so:store.get("mfs-sort") || "", fv:"", tv2:"", q:"", tj:"", st:"", fq:"", fs:"", tq:"", tl:"", tg:"", mq:"", ml:"", md:"", bl:"", bd:"" };
 
 /* ---------- tid ---------- */
@@ -403,11 +405,11 @@ async function checkTVmaze(all){
     todo = ids.filter(id => !tvm[id] || (upd[id] && upd[id] > (tvm[id].u || 0)) || soon.has(id));
   }
   if(!todo.length){ tvmCheckedAt = Date.now(); store.set("mfs-tvm-at", tvmCheckedAt); showStatus(); return; }
-  checking = true; let done = 0, fails = 0;
+  checking = true; let done = 0, fails = 0; todo.forEach(id => tvFail.delete(id));
   const startAt = Date.now();
   for(const id of todo){
     checkMsg = `Sjekker TVmaze … ${done}/${todo.length}`; showStatus();
-    try{ const x = await tvGet(id); if(x) tvm[id] = x; else fails++; }catch(e){ fails++; }
+    try{ const x = await tvGet(id); if(x) tvm[id] = x; else { fails++; tvFail.add(id); } }catch(e){ fails++; tvFail.add(id); }
     done++;
     if(done % 10 === 0 || done === todo.length){ store.set("mfs-tvm", tvm); if(["serier","oversikt","ferdig","toppserier"].includes(view)) render(); }
     await sleep(520);
@@ -442,7 +444,6 @@ function nextInfo(s, x, n){
 }
 function info(s){
   const x = s.tv ? tvm[s.tv] : null;
-  if(s.tv && !x && s.q && !s.pd) return {k:"wait", tags:[]};
   if(s.nå){
     const cur = Math.max(...s.sn), tags = [];
     if(x && x.nx && x.nx.s === cur){
@@ -481,7 +482,7 @@ function card(s, i){
   const tags = [];
   if(kind) tags.push(`<span class="tag">${kind}</span>`);
   if(!s.tv && MV.tv) tags.push(`<span class="tag">Uten TVmaze</span>`);
-  if(s.q && n.k === "wait" && !s.slutt && !s.mini && MV.ny) tags.push(`<span class="tag">Ny sesong ikke bekreftet</span>`);
+  if(s.tv && tvFail.has(s.tv)) tags.push(`<span class="tag err">Kunne ikke sjekkes</span>`);
   n.tags.forEach(([t,c,ny]) => { if(!ny || MV.ny) tags.push(`<span class="tag ${c}">${esc(t)}</span>`); });
   const title = x && x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t);
   let acts = "";
@@ -495,9 +496,9 @@ function merkRow(){
   return `<div class="mrk"><label><input type="checkbox" data-m="tv"${MV.tv ? " checked" : ""}> Vis «Uten TVmaze»</label><label><input type="checkbox" data-m="ny"${MV.ny ? " checked" : ""}> Vis ny sesong</label><span>· gjelder alle seriefanene</span></div>`;
 }
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
-let shut = new Set(["w-conf","w-unconf","w-wait"]);
+let shut = new Set(["w-conf","w-unconf"]);
 // Lists inside a part that a tile or graph bar does not open unless it names them itself
-const TILE_SHUT = new Set(["w-unconf","w-wait"]);
+const TILE_SHUT = new Set(["w-unconf"]);
 // Åpne alle / Lukk alle for the tab that is shown: at the right end of the checkbox line when the tab has one, else in its own row right above the first part; hidden when the tab has fewer than two parts
 const allRow = $("allRow"), alleBtn = $("alleBtn");
 function syncAll(){
@@ -528,7 +529,7 @@ function vSerier(){
     ${resetBtn(["q","tj","st"])}</div>` + merkRow();
   if(edit) h += `<div class="acts" style="margin-bottom:4px"><button class="btn pri" data-a="ny">Legg til serie</button></div>`;
   h += sect("now", "Ser nå", now.length, now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`, 2);
-  const groups = [["date","Bekreftet, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"],["wait","Sjekkes …"]];
+  const groups = [["date","Bekreftet, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"]];
   const by = {}; wait.forEach(w => { const k = info(w[0]).k; (by[k] = by[k] || []).push(w); });
   let body = "";
   groups.forEach(([k,label]) => { const g = by[k]; if(!g) return;
@@ -541,7 +542,7 @@ function vSerier(){
   return h;
 }
 
-const STGO = {"Ser nå":"serier:now", "Venter, bekreftet":"serier:wait,w-date,w-conf", "Venter, ikke bekreftet":"serier:wait,w-unconf,w-wait", "Serier sett":"ferdig:fe-liste", "Topp serier sett":"toppserier:tp-liste"};
+const STGO = {"Ser nå":"serier:now", "Venter, bekreftet":"serier:wait,w-date,w-conf", "Venter, ikke bekreftet":"serier:wait,w-unconf", "Serier sett":"ferdig:fe-liste", "Topp serier sett":"toppserier:tp-liste"};
 function vOversikt(){
   const S = data.serier, nå = S.filter(s => s.nå), vent = S.filter(s => !s.nå), inf = vent.map(info);
   const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
@@ -557,7 +558,7 @@ function vOversikt(){
   const ny = newSeasons().sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
   const nyS = ny.filter(x => x[1] === "sett").length, nyT = ny.length - nyS;
   h += sect("ov-ny", "Ny sesong på serier du har sett", ny.length ? `${ny.length} – ${nyS} fra Serier sett og ${nyT} fra Topp serier sett` : 0, ny.length ? `<div class="list">${ny.map(([e,k,ns]) => `<div class="row d"><span class="n">${k === "topp" ? "Topp" : "Sett"}</span><div><div class="tt">${esc(e.t)}</div><div class="sub">Sett ${esc(e.n != null ? "S1" + (e.s > 1 ? "-" + e.s : "") : e.s)} · ${esc(ns.txt)}</div>${edit ? `<div class="acts"><button class="btn pri" data-a="tilvent" data-k="${k}" data-t="${esc(e.t)}">Til Venter på</button><button class="btn" data-a="endresett" data-k="${k}" data-t="${esc(e.t)}">Endre</button></div>` : ""}</div></div>`).join("")}</div>` : `<div class="empty">Ingen nye sesonger funnet.</div>`, 2);
-  const st = {"Ser nå":nå.length, "Venter, bekreftet":inf.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":inf.filter(n => n.k === "unconf" || n.k === "wait").length, "Serier sett":data.ferdig.length, "Topp serier sett":data.toppserier.length};
+  const st = {"Ser nå":nå.length, "Venter, bekreftet":inf.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":inf.filter(n => n.k === "unconf").length, "Serier sett":data.ferdig.length, "Topp serier sett":data.toppserier.length};
   const tj = {}; S.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); const k = t ? t[0] : "Andre"; tj[k] = (tj[k]||0) + 1; });
   const sc = count(data.ferdig, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
   h += sect("ov-graf", "Fordeling", 4, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 10, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", count(data.toppserier, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
