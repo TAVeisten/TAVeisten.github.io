@@ -47,6 +47,9 @@ button,select,input{font:inherit;color:inherit}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
 .refresh[disabled]{opacity:.6;cursor:default}
 .status{color:var(--band-sub);font-size:.82rem}
+/* Statusen har alltid tre linjer, hver på én linje, så innholdet under ikke flytter seg når TVmaze-sjekken starter eller er ferdig */
+#status{display:block;line-height:1.4;min-height:4.2em}
+#status .sl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tot{margin:8px 0 0;color:var(--band-sub);font-size:.85rem;line-height:1.45;display:flex;flex-wrap:wrap;column-gap:6px}
 .tot span{white-space:nowrap}
 .tot .dot{margin:0 2px;opacity:.8}
@@ -244,7 +247,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203011500";
+const BUILD = "20261203013800";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -272,9 +275,10 @@ function stamp(d){
 }
 function showStatus(){
   if(!data) return;
-  let s = "Oppdatert " + stamp(new Date(data.updated)) + "<br>Siden lastet kl. <b>" + hms(loadedAt) + "</b>";
-  if(checking) s += "<br>" + esc(checkMsg);
-  else if(tvmCheckedAt) s += "<br>Status sjekket " + stamp(new Date(tvmCheckedAt));
+  const line = t => `<span class="sl">${t}</span>`;
+  let s = line("Oppdatert " + stamp(new Date(data.updated))) + line("Siden lastet kl. <b>" + hms(loadedAt) + "</b>");
+  if(checking) s += line(esc(checkMsg));
+  else if(tvmCheckedAt) s += line("Status sjekket " + stamp(new Date(tvmCheckedAt)));
   $("status").innerHTML = s;
 }
 const dShort = iso => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"});
@@ -352,7 +356,7 @@ async function checkTVmaze(all){
   checking = true; let done = 0, fails = 0;
   const startAt = Date.now();
   for(const id of todo){
-    checkMsg = `Sjekker seriestatus hos TVmaze … ${done}/${todo.length}`; showStatus();
+    checkMsg = `Sjekker TVmaze … ${done}/${todo.length}`; showStatus();
     try{ const x = await tvGet(id); if(x) tvm[id] = x; else fails++; }catch(e){ fails++; }
     done++;
     if(done % 10 === 0 || done === todo.length){ store.set("mfs-tvm", tvm); if(["serier","oversikt","ferdig","toppserier"].includes(view)) render(); }
