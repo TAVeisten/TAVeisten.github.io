@@ -49,6 +49,8 @@ button,select,input{font:inherit;color:inherit}
 .refresh[disabled]{opacity:.6;cursor:default}
 .status{color:var(--salong-sub);font-size:.82rem}
 .status b{color:var(--salong-ink);font-weight:600}
+/* Hver linje i status står på én linje; fitStatus() gjør skriften litt mindre hvis datoen og klokkeslettet ikke får plass */
+.status .sl{display:block;white-space:nowrap}
 /* «Oppdater nå» til venstre for status: dato med årstall og klokkeslett får plass på én linje, også på smale mobiler */
 .meta{gap:10px!important}
 .meta .refresh{padding:6px 8px;font-size:.85rem}
@@ -538,14 +540,21 @@ function togEl(el){ const o = el.classList.toggle("open"), b = el.querySelector(
 addEventListener("resize", markCut);
 
 /* Klokkeslett med sekunder når tidsstempelet har sekunder (eldre data har bare minutter) */
+function fitStatus(){
+  const st = $("status"); st.style.fontSize = "";
+  let f = parseFloat(getComputedStyle(st).fontSize);
+  while(f > 9 && [...st.querySelectorAll(".sl")].some(x => x.scrollWidth > st.clientWidth)){ f -= .25; st.style.fontSize = f + "px"; }
+}
+window.addEventListener("resize", () => { if(document.querySelector("#status .sl")) fitStatus(); });
 function hms(d, sec){ return d.toLocaleTimeString("nb-NO", sec ? {hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"} : {hour:"2-digit",minute:"2-digit",timeZone:"Europe/Oslo"}); }
 let loadedAt = null;
 function showUpdated(){
   if(!data) return;
   const d = new Date(data.updated), t = hms(d, /T\d\d:\d\d:\d\d/.test(data.updated));
   /* Bare dato og klokkeslett i fet skrift, dato som 02.12.2026 (likt på alle de dynamiske sidene) */
-  $("status").innerHTML = "Oppdatert <b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + t + "</b>"
-    + (loadedAt ? "<br>Siden lastet kl. <b>" + hms(loadedAt, true) + "</b>" : "");
+  $("status").innerHTML = "<span class=\"sl\">Oppdatert <b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + t + "</b></span>"
+    + (loadedAt ? "<span class=\"sl\">Siden lastet kl. <b>" + hms(loadedAt, true) + "</b></span>" : "");
+  fitStatus();
 }
 function when(iso){
   if(!iso) return "";
