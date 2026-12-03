@@ -169,8 +169,24 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .editbar.on{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
 .editbar[hidden],.editbar [hidden]{display:none}
 #alleBtn{margin-right:auto}
-.keybox,.dlg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
-.keybox p{margin:0 0 8px;font-size:.88rem}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.band{position:relative}
+.btop{display:flex;align-items:flex-start;gap:10px}.btop h1{flex:1 1 auto}
+.gear{flex:none;position:relative;height:34px;min-width:34px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:var(--band-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px 0 9px;font:inherit;font-size:.85rem;font-weight:600}
+.gear:hover,.gear:focus-visible,.gear[aria-expanded="true"]{background:rgba(255,255,255,.26);outline:none}
+.gear svg{width:20px;height:20px;flex:none}
+@media (max-width:399px){.gear{padding:0 7px}.gear .gl{display:none}}
+.gear.dot::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#7FB2F0;box-shadow:0 0 0 2px var(--band)}
+.gearpanel{position:absolute;top:54px;right:12px;z-index:30;width:min(360px,calc(100vw - 32px));max-height:75vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:14px;display:grid;gap:10px;text-align:left}
+.gearpanel[hidden]{display:none}
+.gearpanel h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gearpanel .gs{display:grid;gap:8px}.gearpanel .gs+.gs{border-top:1px solid var(--line);padding-top:12px}
+.band .gearpanel p{margin:0;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.band .gearpanel p b{color:var(--ink)}
+.band .gearpanel p.err{color:var(--err-ink)}.band .gearpanel p.err:empty{display:none}
+.band .gearpanel p.ok{color:var(--ink)}
+.gearpanel .btn{justify-self:start}
+.linkbtn{background:none;border:0;padding:0;color:var(--hl-ink);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;justify-self:start}
 .kr{display:flex;gap:8px;flex-wrap:wrap}.kr .ctl{flex:1 1 220px}
 .err{color:var(--err-ink);font-size:.85rem}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
@@ -204,12 +220,30 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 <body>
 <div class="wrap">
   <header class="band">
-    <h1>Musikk, film & serier</h1>
+    <div class="btop"><h1>Musikk, film & serier</h1>
+      <button id="gear" class="gear" type="button" aria-label="Innstillinger" aria-haspopup="true" aria-expanded="false" title="Innstillinger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="gl">Innstillinger</span></button></div>
     <p>Seriene jeg følger, det jeg har sett og favorittene</p>
     <p class="tot" id="tot"></p>
     <div class="meta">
       <button class="refresh" id="refresh" type="button">Oppdater nå</button>
       <span class="status" id="status" role="status">Henter listene …</span>
+    </div>
+    <div class="gearpanel" id="gearPanel" hidden>
+      <h2>Innstillinger</h2>
+      <div class="gs">
+        <p><b>Endre listene</b> – bare for meg, krever GitHub-nøkkel. Endringene lagres på GitHub med en gang.</p>
+        <button class="btn" type="button" id="editTgl">Endre seriene</button>
+      </div>
+      <div class="gs">
+        <h2>GitHub-nøkkel</h2>
+        <p id="keyStat"></p>
+        <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Lim inn nøkkelen (github_pat_…)" aria-label="GitHub-nøkkel"><button class="btn pri" type="button" id="keySave">Lagre</button></div>
+        <p class="err" id="keyErr" role="status"></p>
+        <p id="keyHelp">For å endre listene trengs en GitHub-nøkkel med tilgangen <b>Contents: Read and write</b> på repoet <b>TAVeisten.github.io</b>.
+      Enklest er å <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">redigere nøkkelen du bruker i konsertkalenderen og kinoprogrammet</a>
+      og legge til tilgangen <b>Contents</b>. Da virker den samme nøkkelen her.</p>
+        <button class="linkbtn" type="button" id="keyRm">Fjern nøkkelen fra denne enheten</button>
+      </div>
     </div>
   </header>
 
@@ -225,16 +259,8 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 
   <div class="editbar">
     <button class="btn" type="button" id="alleBtn" hidden>Åpne alle</button>
-    <button class="btn" type="button" id="editTgl">Endre seriene</button>
-    <span id="editInfo">Bare for meg: krever GitHub-nøkkel.</span>
-  </div>
-  <div class="keybox" id="keybox" hidden>
-    <p>For å endre listene trengs en GitHub-nøkkel med tilgangen <b>Contents: Read and write</b> på repoet <b>TAVeisten.github.io</b>.
-      Enklest er å <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">redigere nøkkelen du bruker i konsertkalenderen og kinoprogrammet</a>
-      og legge til tilgangen <b>Contents</b>. Da virker den samme nøkkelen her.</p>
-    <p>Eller lim inn en egen nøkkel:</p>
-    <div class="kr"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub-nøkkel"><button class="btn pri" type="button" id="keySave">Lagre</button></div>
-    <p class="err" id="keyErr"></p>
+    <span id="editInfo" hidden>Endringene lagres på GitHub med en gang.</span>
+    <button class="btn" type="button" id="editDone" hidden>Ferdig med å endre</button>
   </div>
 
 
@@ -247,7 +273,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203013800";
+const BUILD = "20261203014146";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -319,7 +345,17 @@ async function save(msg, change){
   }
   data = JSON.parse(before); render(); toast("Lagring feilet. Prøv igjen.", true); return false;
 }
-function askKey(msg){ $("keybox").hidden = false; $("keyErr").textContent = msg || ""; $("keybox").scrollIntoView({behavior:"smooth",block:"center"}); }
+let keyBad = false;
+function keyUi(){
+  const own = store.get("mfs-ghtoken"), other = !own && (store.get("kino-ghtoken") ? "kinoprogrammet" : store.get("kk-ghtoken") ? "konsertkalenderen" : "");
+  const need = keyBad || !token();
+  $("keyStat").className = need ? "" : "ok";
+  $("keyStat").textContent = keyBad ? "Nøkkelen på denne enheten virker ikke her. Lim inn en ny." : own ? "✓ Nøkkelen er lagt inn på denne enheten." : other ? "✓ Bruker nøkkelen fra " + other + " på denne enheten." : "Ingen nøkkel på denne enheten.";
+  $("keyRow").hidden = $("keyHelp").hidden = !need; $("keyRm").hidden = !own;
+  $("gear").classList.toggle("dot", edit || keyBad);
+}
+function gearOpen(on){ $("gearPanel").hidden = !on; $("gear").setAttribute("aria-expanded", String(on)); if(on) keyUi(); }
+function askKey(msg){ keyBad = !!msg; $("keyErr").textContent = msg || ""; gearOpen(true); window.scrollTo({top:0, behavior:"smooth"}); setTimeout(() => $("keyIn").focus({preventScroll:true}), 300); }
 let toastT = null;
 function toast(msg, bad){ let t = document.querySelector(".toast"); if(!t){ t = document.createElement("div"); document.body.appendChild(t); }
   t.className = "toast" + (bad ? " err" : ""); t.textContent = msg; t.setAttribute("role","status");
@@ -444,12 +480,12 @@ function merkRow(){
 /* Seksjoner som kan lukkes; siden husker hva som er lukket */
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
 let shut = new Set(["w-conf","w-unconf","w-wait"]);
-// Åpne alle / Lukk alle for the tab that is shown, at the left of the «Endre seriene» row; syncAll() sets the text and hides it when the tab has fewer than two parts
+// Åpne alle / Lukk alle for the tab that is shown, at the left of the bar that also holds «Ferdig med å endre»; syncAll() sets the text and hides it when the tab has fewer than two parts
 function syncAll(){
   const b = $("alleBtn"), secs = [...view$.querySelectorAll(".sec")];
   b.textContent = secs.every(x => x.classList.contains("open")) ? "Lukk alle" : "Åpne alle";
   b.hidden = secs.length < 2;
-  b.parentElement.hidden = b.hidden && $("editTgl").hidden;
+  b.parentElement.hidden = b.hidden && !edit;
 }
 function sect(id, title, n, body, lvl){
   const open = !shut.has(id), H = lvl === 3 ? "h3" : "h2";
@@ -574,7 +610,6 @@ function render(){
     + `<i class="nl"></i><span class="sm">Topp filmer <i class="dot">·</i></span><span class="sm">Topp ${data.album.length} album <i class="dot">·</i></span><span class="sm">Topp ${data.ballader.length} power ballads</span>`;
   const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
   v.innerHTML = view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view);
-  const ed = ["serier","oversikt"].includes(view); $("editTgl").hidden = !ed; $("editInfo").hidden = !ed;
   syncAll();
   if(focusK){ const el = v.querySelector(`[data-k="${focusK}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
 }
@@ -774,17 +809,33 @@ $("refresh").addEventListener("click", async () => { const b = $("refresh"); b.d
 $("alleBtn").addEventListener("click", () => { const secs = [...view$.querySelectorAll(".sec")], close = secs.every(x => x.classList.contains("open"));
   secs.forEach(x => close ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); render();
   const first = view$.querySelector(".sec"); if(close && first && first.getBoundingClientRect().top < 0) first.scrollIntoView({block:"start"}); });
-$("editTgl").addEventListener("click", () => {
-  if(!token()){ askKey(""); return; }
-  edit = !edit; $("editTgl").textContent = edit ? "Ferdig med å endre" : "Endre seriene"; $("editTgl").parentElement.classList.toggle("on", edit);
-  $("editInfo").textContent = edit ? "Endringene lagres på GitHub med en gang." : "Bare for meg: krever GitHub-nøkkel.";
+function setEdit(on){
+  edit = on; $("editTgl").textContent = on ? "Ferdig med å endre" : "Endre seriene";
+  $("editDone").parentElement.classList.toggle("on", on); $("editDone").hidden = $("editInfo").hidden = !on; keyUi();
+  if(on && !["serier","oversikt"].includes(view)) document.querySelector('.tab[data-v="serier"]').click();
   if(edit && !sha){ data = null; load(); } else render();
+}
+$("editTgl").addEventListener("click", () => { if(!token()){ askKey(""); return; } gearOpen(false); setEdit(!edit); });
+$("editDone").addEventListener("click", () => setEdit(false));
+$("keySave").addEventListener("click", async () => {
+  const tk = $("keyIn").value.trim(), err = $("keyErr"), go = $("keySave"); if(!tk) return;
+  if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)){ err.textContent = "Det ser ikke ut som en GitHub-nøkkel. Den begynner med github_pat_."; return; }
+  go.disabled = true; err.textContent = "Sjekker nøkkelen …";
+  try{
+    const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + FILE + "?ref=main", {cache:"no-store", headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + tk}});
+    if(!r.ok){ err.textContent = r.status === 401 ? "GitHub godtok ikke nøkkelen. Sjekk at du kopierte hele." : "Nøkkelen har ikke tilgang til repoet TAVeisten.github.io."; return; }
+    store.set("mfs-ghtoken", tk); $("keyIn").value = ""; err.textContent = ""; keyBad = false; gearOpen(false); setEdit(true);
+  }catch(e){ err.textContent = "Fikk ikke kontakt med GitHub. Prøv igjen."; }
+  finally{ go.disabled = false; }
 });
-$("keySave").addEventListener("click", () => {
-  const tk = $("keyIn").value.trim();
-  if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)){ $("keyErr").textContent = "Det ser ikke ut som en GitHub-nøkkel. Den begynner med github_pat_."; return; }
-  store.set("mfs-ghtoken", tk); $("keyIn").value = ""; $("keybox").hidden = true; edit = true; $("editTgl").textContent = "Ferdig med å endre"; $("editTgl").parentElement.classList.add("on"); data = null; load();
-});
+$("keyIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); $("keySave").click(); } });
+$("keyRm").addEventListener("click", () => { try{ localStorage.removeItem("mfs-ghtoken"); }catch(e){} keyBad = false; $("keyErr").textContent = ""; if(edit) setEdit(false); keyUi(); });
+/* tannhjulet: åpnes og lukkes med knappen; lukkes ved trykk utenfor, på Esc og ved trykk inne i panelet (ikke på knapper, lenker og felt) */
+$("gear").addEventListener("click", e => { e.stopPropagation(); gearOpen($("gearPanel").hidden); });
+$("gearPanel").addEventListener("click", e => { if(!e.target.closest("button,a,input,select,label,textarea")) gearOpen(false); });
+document.addEventListener("pointerdown", e => { if(!$("gearPanel").hidden && !$("gearPanel").contains(e.target) && !$("gear").contains(e.target)) gearOpen(false); }, true);
+document.addEventListener("keydown", e => { if(e.key === "Escape") gearOpen(false); });
+keyUi();
 
 const h0 = location.hash.slice(1); if(["oversikt","serier","ferdig","toppserier","filmer","album","ballader"].includes(h0)) view = h0;
 load();
