@@ -148,7 +148,14 @@ h3.sh.sub{font-weight:800;font-size:clamp(1.2rem,4vw,1.4rem);line-height:1.15;ma
 .row .n{color:var(--faint);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .row .tt{font-weight:600}
 .row[data-go]{cursor:pointer}
-.bdg{font-size:.62em;font-weight:700;border-radius:999px;padding:2px 9px;align-self:center;white-space:nowrap}
+.nybox{background:var(--card);border:2px solid var(--band);border-radius:10px;margin:0 0 12px;box-shadow:0 2px 10px rgb(0 0 0 / .06)}
+.nybox>.sh{font-size:1.05rem;font-weight:700;letter-spacing:0;margin:0;padding:10px 12px;align-items:center}
+.nybox>.sb{padding:0 10px 10px}
+.nybox .list{border-radius:8px}
+.nybox .row.d{grid-template-columns:3.6em minmax(0,1fr)}
+.nybox .row.f{grid-template-columns:minmax(0,1fr)}
+.nyh small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.bdg{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 9px;align-self:center;white-space:nowrap}
 .bdg.ny{background:var(--hl);color:var(--hl-ink)}
 .bdg.feil{background:var(--err);color:var(--err-ink)}
 .nyh{font-size:.85rem;font-weight:700;color:var(--muted);margin:10px 0 6px}
@@ -460,10 +467,11 @@ function nyttBox(){
   const badges = (nye ? `<span class="bdg ny">${nye} nye</span>` : "") + (feil.length ? `<span class="bdg feil">${feil.length} feil</span>` : "");
   const dd = iso => new Date(iso).toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",timeZone:"Europe/Oslo"});
   let b = "";
-  if(feil.length) b += `<div class="nyh feil">Blir ikke sjekket mot TVmaze – rett det med «Endre» → «Finn i TVmaze»</div><div class="list">${feil.map(([s,why]) => `<div class="row d" data-go="serier:now,wait?q=${encodeURIComponent(s.t)}" role="button" tabindex="0"><span class="n">${s.nå ? "Ser nå" : "Venter på"}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${why}</div></div></div>`).join("")}</div>`;
+  if(feil.length) b += `<div class="nyh feil">Blir ikke sjekket mot TVmaze<small>Rett det med «Endre» → «Finn i TVmaze»</small></div><div class="list">${feil.map(([s,why]) => `<div class="row f" data-go="serier:now,wait?q=${encodeURIComponent(s.t)}" role="button" tabindex="0"><div><div class="tt">${esc(s.t)}</div><div class="sub">${s.nå ? "Ser nå" : "Venter på"} · ${why}</div></div></div>`).join("")}</div>`;
   if(feil.length) b += `<div class="nyh">Nytt</div>`;
   b += items.length ? `<div class="list">${items.map(i => `<div class="row d${i.t > seen ? " no" : ""}" data-go="${esc(i.go)}" role="button" tabindex="0"><span class="n">${dd(i.t)}</span><div><div class="tt">${esc(i.tt)}</div><div class="sub">${esc(i.txt)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ikke noe nytt de siste 30 dagene.</div>`;
-  return sect("nytt", "Nytt siden sist", items.length, b, 2, badges);
+  const open = !shut.has("nytt");
+  return `<section class="sec nybox${open ? " open" : ""}" data-sec="nytt"><h2 class="sh" role="button" tabindex="0" aria-expanded="${open}">Nytt siden sist${badges}</h2><div class="sb">${b}</div></section>`;
 }
 /* Merket forsvinner på alle enheter når boksen åpnes */
 function nyttSeen(){
@@ -608,9 +616,9 @@ function syncAll(){
   if(mrk) mrk.append(allRow); else if(secs.length) secs[0].before(allRow);
   $("editDone").parentElement.hidden = !edit;
 }
-function sect(id, title, n, body, lvl, extra){
+function sect(id, title, n, body, lvl){
   const open = !shut.has(id), H = lvl === 3 ? "h3" : "h2";
-  return `<section class="sec${open ? " open" : ""}" data-sec="${id}"><${H} class="sh${lvl === 3 ? " sub" : ""}" role="button" tabindex="0" aria-expanded="${open}">${title} <small>(${n})</small>${extra || ""}</${H}><div class="sb">${body}</div></section>`;
+  return `<section class="sec${open ? " open" : ""}" data-sec="${id}"><${H} class="sh${lvl === 3 ? " sub" : ""}" role="button" tabindex="0" aria-expanded="${open}">${title} <small>(${n})</small></${H}><div class="sb">${body}</div></section>`;
 }
 function vSerier(){
   const all = data.serier.map((s,i) => [s,i]);
