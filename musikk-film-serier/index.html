@@ -173,8 +173,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .editbar{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin:0 0 8px;color:var(--muted);font-size:.85rem;text-align:right}
 .editbar.on{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
 .editbar[hidden],.editbar [hidden]{display:none}
-/* Åpne alle / Lukk alle: egen linje rett over første seksjon som åpnes og lukkes, til høyre (likt på alle sidene) */
+/* Åpne alle / Lukk alle: til høyre på linjen med avkrysningene når fanen har dem, ellers egen linje rett over første seksjon */
 .allrow{display:flex;justify-content:flex-end;margin:0 0 6px}
+.mrk .allrow{margin:0 0 0 auto}
 .dlg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
 .band{position:relative}
 .btop{display:flex;align-items:flex-start;gap:10px}.btop h1{flex:1 1 auto}
@@ -486,13 +487,14 @@ function merkRow(){
 /* Seksjoner som kan lukkes; siden husker hva som er lukket */
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
 let shut = new Set(["w-conf","w-unconf","w-wait"]);
-// Åpne alle / Lukk alle for the tab that is shown, in its own row right above the first part that opens and closes; hidden when the tab has fewer than two parts
+// Åpne alle / Lukk alle for the tab that is shown: at the right end of the checkbox line when the tab has one, else in its own row right above the first part; hidden when the tab has fewer than two parts
 const allRow = $("allRow"), alleBtn = $("alleBtn");
 function syncAll(){
   const secs = [...view$.querySelectorAll(".sec")];
   alleBtn.textContent = secs.every(x => x.classList.contains("open")) ? "Lukk alle" : "Åpne alle";
   allRow.hidden = secs.length < 2;
-  if(secs.length) secs[0].before(allRow);
+  const mrk = view$.querySelector(".mrk");
+  if(mrk) mrk.append(allRow); else if(secs.length) secs[0].before(allRow);
   $("editDone").parentElement.hidden = !edit;
 }
 function sect(id, title, n, body, lvl){
