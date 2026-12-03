@@ -107,6 +107,7 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sh::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.8em;transition:transform .15s}
 .sec:not(.open)>.sh::after{transform:rotate(-90deg)}
 .sec:not(.open)>.sb{display:none}
+.sec{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
 h3.sh.sub{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px;color:var(--ink)}
 .sh:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px;border-radius:4px}
 
@@ -393,9 +394,6 @@ function render(){
      <div class="legend">${TYPER.map(t => `<span><i class="sw t-${t}"></i>${TYPETXT[t]} (${cType[t] || 0})</span>`).join("")}</div>
      <p class="maptip" id="maptip">${valgt && data.land.find(l => l.navn === valgt) ? tipFor(data.land.find(l => l.navn === valgt)) : "Knip eller + og − for å zoome · trykk på et land"}</p>`);
 
-  /* Fordeling */
-  h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
-
   /* Liste */
   const q = F.q.trim().toLowerCase();
   const hits = L.filter(x => (!F.del || x.del === F.del) && (!F.type || x.type === F.type) && (!q || x.navn.toLowerCase().includes(q) || x.excel.toLowerCase().includes(q)));
@@ -413,6 +411,9 @@ function render(){
   else if(F.so === "navn") lb += `<div class="list">${hits.slice().sort(sortNavn).map(row).join("")}</div>`;
   else DELER.forEach(d => { const g = hits.filter(x => x.del === d).sort(sortNavn); if(g.length) lb += `<h3 class="grp">${d} <small>(${g.length})</small></h3><div class="list">${g.map(row).join("")}</div>`; });
   h += sec("liste", "Alle land", hits.length === L.length ? L.length : hits.length + " av " + L.length, lb);
+
+  /* Fordeling */
+  h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
 
   const y = window.scrollY, act = document.activeElement, ak = act && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
   $("view").innerHTML = h;
@@ -447,8 +448,12 @@ const view$ = $("view");
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
 view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("land-sort", F.so); render(); } });
 view$.addEventListener("click", e => {
-  const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render();
-    if(k === "del"){ /* verdensdel: kartet zoomer dit uten at siden flytter seg, og tilbake til hele kartet når den velges bort */
+  const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v;
+    /* Filteret settes: «Alle land» åpnes og siden ruller dit */
+    if(F[k] && shut.has("liste")){ shut.delete("liste"); store.set("land-lukket", [...shut]); }
+    render();
+    if(F[k]) view$.querySelector('[data-sec="liste"]').scrollIntoView({block:"start"});
+    if(k === "del"){ /* verdensdel: kartet zoomer dit, og tilbake til hele kartet når den velges bort */
       if(map){ if(F.del) map.fitBounds(CONTB[F.del]); else home(); }
       }
     return; }

@@ -586,7 +586,7 @@ function info(s){
 const tjOk = s => !F.tj || (F.tj === "Andre" ? !TJ.some(t => t[1].test(s.tj)) : TJ.find(t => t[0] === F.tj)[1].test(s.tj));
 const qOk = (txt, q) => !q || txt.toLowerCase().includes(q.toLowerCase());
 function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
-/* Stolpediagram. key: trykk på en stolpe filtrerer lista; go(k): trykk går til lista stolpen gjelder (se goTo); ingen av dem: bare visning.
+/* Stolpediagram. key: trykk på en stolpe filtrerer lista og åpner den (se FLIST); go(k): trykk går til lista stolpen gjelder (se goTo); ingen av dem: bare visning.
    En graf du kan trykke i (act) lukker aldri seksjonen sin */
 function bars(title, counts, key, cur, max, go){
   const list = Object.entries(counts).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],"nb")).slice(0, max || 8);
@@ -720,8 +720,8 @@ function vTopp(){
     <select class="ctl${F.tl ? " on" : ""}" data-k="tl" aria-label="Land">${opt("","Alle land",F.tl)}${Object.keys(count(T, s => lands(s.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.tl)).join("")}</select>
     <select class="ctl${F.tv2 ? " on" : ""}" data-k="tv2" aria-label="Status">${opt("","Alle statuser",F.tv2)}${opt("ny","Med ny sesong",F.tv2)}${opt("notv","Uten TVmaze",F.tv2)}</select>
     ${resetBtn(["tq","tl","tg","tv2"])}</div>` + merkRow();
-  h += sect("tp-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`, 2);
   h += sect("tp-liste", "Serier", list.length, list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${T.indexOf(s) + 1}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div>${(ns => ns && MV.ny ? `<div class="tags" style="margin-top:3px"><span class="tag hl">${esc(ns.txt)}</span></div>` : "")(newSeason(s))}${s.tv || !MV.tv ? "" : `<div class="tags" style="margin-top:3px"><span class="tag">Uten TVmaze</span></div>`}</div><span class="r">S1${s.s > 1 ? "-" + s.s : ""} · ${s.ep} ep.<br>${esc(s.tid)}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
+  h += sect("tp-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`, 2);
   return h;
 }
 
@@ -733,8 +733,8 @@ function vFilmer(){
   h += `<div class="controls"><input class="ctl${F.mq ? " on" : ""}" type="search" data-k="mq" value="${esc(F.mq)}" placeholder="Søk film eller sjanger" aria-label="Søk">
     <select class="ctl${F.ml ? " on" : ""}" data-k="ml" aria-label="Land">${opt("","Alle land",F.ml)}${Object.keys(count(M, f => lands(f.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.ml)).join("")}</select>
     ${resetBtn(["mq","ml","md"])}</div>`;
-  h += sect("fi-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(M.filter(f => fq(f) && fd(f)), f => lands(f.l)), "ml", F.ml, 8)}${bars("Tiår", count(M.filter(f => fq(f) && fl(f)), f => decade(yr(f))), "md", F.md, 8)}</div>`, 2);
   h += sect("fi-liste", "Filmer", list.length, list.length ? `<div class="list">${list.map(f => `<div class="row"><span class="n">${f.n}</span><div><div class="tt">${esc(f.t)}</div><div class="sub">${esc(f.g)} · ${esc(f.l)}</div>${f.f.length ? `<details class="seq"><summary>${f.f.length} oppfølger${f.f.length > 1 ? "e" : ""}</summary><ul>${f.f.map(x => `<li>${esc(x.t)} (${esc(String(x.d).slice(0,4))})</li>`).join("")}</ul></details>` : ""}</div><span class="r">${esc(String(f.d).slice(0,4))}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
+  h += sect("fi-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(M.filter(f => fq(f) && fd(f)), f => lands(f.l)), "ml", F.ml, 8)}${bars("Tiår", count(M.filter(f => fq(f) && fl(f)), f => decade(yr(f))), "md", F.md, 8)}</div>`, 2);
   return h;
 }
 
@@ -743,9 +743,9 @@ function vMusikk(kind){
   const fl = x => !F.bl || x.l === F.bl, fd = x => !F.bd || decade(x.y) === F.bd;
   const list = A.filter(x => fl(x) && fd(x));
   let h = `<div class="sum"><div data-go="${kind}-liste"><b>${A.length}</b><span>${bal ? "Låter" : "Album"}</span></div><div data-go="${kind}-liste"><b>${Object.keys(count(A, x => x.a)).length}</b><span>Artister</span></div></div>`;
-  h += sect(kind + "-graf", "Fordeling", bal ? 3 : 2, `<div class="charts">${bars("Land", count(A.filter(fd), x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A.filter(fl), x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
   if(F.bl || F.bd) h += `<div class="acts" style="margin-bottom:8px">${resetBtn(["bl","bd"])}</div>`;
   h += sect(kind + "-liste", bal ? "Låter" : "Album", list.length, `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span></div>`).join("")}</div>`, 2);
+  h += sect(kind + "-graf", "Fordeling", bal ? 3 : 2, `<div class="charts">${bars("Land", count(A.filter(fd), x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A.filter(fl), x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
   return h;
 }
 function resetBtn(keys){ return keys.some(k => F[k]) ? `<button class="btn" data-a="nullstill" data-keys="${keys.join(",")}">Nullstill filtre</button>` : ""; }
@@ -937,11 +937,17 @@ view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[
 /* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første.
    Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, til samme sted. Bytter du fane i stedet, fjernes filteret hoppet satte */
 let back = null;
+/* Lista en filterstolpe gjelder; åpnes og rulles til når filteret settes. bl og bd (album og ballader) gjelder lista på fanen de står på */
+const FLIST = {tj:["now","wait"], fs:["fe-liste"], tl:["tp-liste"], tg:["tp-liste"], ml:["fi-liste"], md:["fi-liste"]};
 function goTo(spec){
   const [path, q] = spec.split("?"), [v, list] = path.includes(":") ? path.split(":") : [view, path], ids = list.split(",");
   if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back.ids = ids; } else back = {view, shut:[...shut], F:{...F}, ids, y:scrollY};
   if(q){ const [k, val] = q.split("="); F[k] = decodeURIComponent(val); }
   if(v !== view){ view = v; history.replaceState(null, "", "#" + view); }
+  openSecs(ids);
+}
+/* Åpner seksjonene (med underseksjoner, om ingen av dem er nevnt) og ruller til den første, med overskriften synlig */
+function openSecs(ids){
   render();
   ids.forEach(id => { shut.delete(id); const inner = [...view$.querySelectorAll(`[data-sec="${id}"] .sec`)];
     if(!inner.some(x => ids.includes(x.dataset.sec))) inner.forEach(x => shut.delete(x.dataset.sec)); });
@@ -954,7 +960,7 @@ function goTo(spec){
 }
 view$.addEventListener("click", e => {
   const go = e.target.closest(".sum>[data-go],.br[data-go],.row[data-go]"); if(go){ goTo(go.dataset.go); return; }
-  const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; render(); return; }
+  const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; if(F[k]) openSecs(FLIST[k] || [view + "-liste"]); else render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
     if(a.dataset.a === "nullstill"){ a.dataset.keys.split(",").forEach(k => F[k] = ""); render(); }
