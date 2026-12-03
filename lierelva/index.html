@@ -825,6 +825,14 @@ document.addEventListener("click", function(e){
   var t = e.target.closest("#toppStor, #toppFlest");
   if (t) { var l = t.id === "toppStor" ? "stor" : "flest"; if (state[l] > 10) { state[l] = 10; renderTopp(); t.closest(".box").scrollIntoView(); } }
 });
+// En åpen seksjon lukkes når du trykker inni den – ikke på lenker, knapper, valg, felt, grafer eller tabeller
+document.addEventListener("click", function(e){
+  if (!e.target.closest) return;
+  var sec = e.target.closest("section.fold:not(.shut)"); if (!sec || e.target.closest("section.fold>h2")) return;
+  if (e.target.closest("a,button,input,select,textarea,label,summary,details,canvas,svg,table,.chart,.tip,[role=button]")) return;
+  if (window.getSelection && String(window.getSelection())) return;
+  toggleSec(sec);
+});
 document.addEventListener("keydown", function(e){ var sh = e.target.closest && e.target.closest("section.fold>h2"); if (sh && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleSec(sh.parentNode); } });
 document.getElementById("sesongAar").addEventListener("change", function(e){ state.sesong = e.target.value; renderSesong(); });
 document.addEventListener("input", function(e){ if (e.target.closest(".sw")) syncX(); });
