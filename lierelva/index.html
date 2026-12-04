@@ -44,9 +44,12 @@ header.top .lead b{color:#fff;font-weight:600}
 header.top{position:relative}
 .btop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .btop h1{flex:1 1 auto;min-width:0}
-header.top .meta{display:flex;align-items:center;gap:12px;margin:0 0 4px}
-header.top .meta .lead{flex:1 1 auto;min-width:0;line-height:1.4}
-.refresh{flex:none;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:6px 10px;font:600 .85rem var(--body);cursor:pointer;color:#fff}
+/* «Oppdater nå» til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
+header.top .meta{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+header.top .meta .lead{flex:1 1 auto;min-width:0;font-size:.8rem;line-height:1.4}
+header.top .meta .lead .sl{display:block}
+header.top .meta .lead .nw{white-space:nowrap}
+.refresh{flex:none;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:4px 7px;font:600 .75rem var(--body);cursor:pointer;color:#fff}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
 .refresh[disabled]{opacity:.6;cursor:default}
 .gear{flex:none;position:relative;height:34px;min-width:34px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px 0 9px;font:600 .85rem var(--body)}
@@ -68,11 +71,6 @@ header.top .gearpanel p.ok{color:var(--ink)}
 .gearpanel .kr button{border:0;background:#1F4433;color:#fff;border-radius:8px;padding:8px 14px;font:600 .9rem var(--body);cursor:pointer}
 .gearpanel .kr button[disabled]{opacity:.6;cursor:default}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:.85rem var(--body);justify-self:start}
-/* «Oppdater nå» til venstre for status: dato med årstall og klokkeslett får plass på én linje, også på smale mobiler */
-.meta{gap:10px!important}
-.meta .refresh{padding:6px 8px;font-size:.85rem}
-.meta .status,.meta .lead{font-size:.8rem}
-@media (max-width:389px){.meta .status,.meta .lead{font-size:.75rem}.meta .refresh{font-size:.8rem;padding:6px 7px}}
 @media (prefers-color-scheme: dark){header.top{background:#1B3A2C;border-top-color:#4A9E70}}
 @media (min-width:760px){header.top{margin:-22px -28px 14px;padding:20px 28px 16px;border-radius:17px 17px 0 0}}
 @media (max-width:520px){header.top{margin:-10px -12px 12px;padding:14px 12px 12px}}
@@ -923,11 +921,11 @@ fetch("data.json", {cache:"no-store"}).then(function(r){ if (!r.ok) throw new Er
   function stamp(dt, sec){ var now = new Date(), t = hms(dt, sec);
     return dt.toLocaleDateString("nb-NO",{timeZone:"Europe/Oslo"}) === now.toLocaleDateString("nb-NO",{timeZone:"Europe/Oslo"}) ? "i dag kl. " + t : dt.toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:dt.getFullYear() === now.getFullYear() ? undefined : "numeric",timeZone:"Europe/Oslo"}) + " kl. " + t; }
   /* Bare dato og klokkeslett i fet skrift, dato som 02.12.2026 (likt på alle de dynamiske sidene) */
-  function stampB(dt, sec){ return "<b>" + dt.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(dt, sec) + "</b>"; }
+  function stampB(dt, sec){ return "<span class=\"nw\"><b>" + dt.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(dt, sec) + "</b></span>"; }
   /* Hentingen går 15. mai–31. oktober (fiskesesongen er 15. mai–15. september) */
   var nd = new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Oslo"})), mnd = nd.getMonth() + 1, iSesong = (mnd > 5 && mnd <= 10) || (mnd === 5 && nd.getDate() >= 15);
   window.LAST_CHECKED = d.checked || "";
-  document.getElementById("lead").innerHTML = (chk ? "Oppdatert " + stampB(chk, /T\d\d:\d\d:\d\d/.test(d.checked)) + "<br>" : "") + "Siden lastet kl. <b>" + hms(new Date(), true) + "</b>";
+  document.getElementById("lead").innerHTML = (chk ? '<span class="sl">Oppdatert ' + stampB(chk, /T\d\d:\d\d:\d\d/.test(d.checked)) + "</span>" : "") + '<span class="sl">Siden lastet ' + stampB(new Date(), true) + "</span>";
   document.getElementById("fangst").innerHTML = (wy ? "Siste fangst <b>" + dato(web[wy].sist) + "</b>" : "") + (iSesong ? "" : (wy ? " · n" : "N") + "este henting 15. mai");
   // Nytt siden sist
   var nyt = d.nytt;

@@ -40,16 +40,16 @@ button,select,input{font:inherit;color:inherit}
 .band{background:var(--band);color:var(--band-ink);border-radius:14px;padding:16px;margin-bottom:12px}
 .band h1{font-size:1.65rem;line-height:1.15;margin:0;letter-spacing:-.01em;font-weight:800}
 .band p{margin:4px 0 0;color:var(--band-sub);font-size:.85rem}
-.meta{display:flex;align-items:center;gap:12px;margin-top:10px}
-.meta .status{flex:1 1 auto;min-width:0}
-.meta .refresh{flex:none;padding:6px 10px;font-size:.85rem}
+/* «Oppdater nå» til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
+.meta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.meta .status{flex:1 1 auto;min-width:0;font-size:.8rem;line-height:1.4}
+.meta .refresh{flex:none;padding:4px 7px;font-size:.75rem}
 .refresh{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--band-ink)}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
 .refresh[disabled]{opacity:.6;cursor:default}
-.status{color:var(--band-sub);font-size:.82rem}
-/* Statusen har alltid tre linjer, hver på én linje, så innholdet under ikke flytter seg når TVmaze-sjekken starter eller er ferdig */
-#status{display:block;line-height:1.4;min-height:4.2em}
-#status .sl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{color:var(--band-sub)}
+.status .sl{display:block}
+.status .nw{white-space:nowrap}
 .tot{margin:8px 0 0;color:var(--band-sub);font-size:.85rem;line-height:1.45;display:flex;flex-wrap:wrap;column-gap:6px}
 .tot span{white-space:nowrap}
 .tot .dot{margin:0 2px;opacity:.8}
@@ -58,11 +58,6 @@ button,select,input{font:inherit;color:inherit}
 .tot .sm{font-size:.78rem;font-weight:700;color:var(--band-ink)}
 .tot i{font-style:normal}
 .status b{color:var(--band-ink);font-weight:600}
-/* «Oppdater nå» til venstre for status: dato med årstall og klokkeslett får plass på én linje, også på smale mobiler */
-.meta{gap:10px!important}
-.meta .refresh{padding:6px 8px;font-size:.85rem}
-.meta .status,.meta .lead{font-size:.8rem}
-@media (max-width:389px){.meta .status,.meta .lead{font-size:.75rem}.meta .refresh{font-size:.8rem;padding:6px 7px}}
 
 /* Faner */
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:6px;scrollbar-width:none}
@@ -320,7 +315,7 @@ let data = null, sha = null, view = "serier", edit = false, loadedAt = new Date(
 let tvm = store.get("mfs-tvm") || {};          // TVmaze-svar per serie-ID
 let tvmCheckedAt = store.get("mfs-tvm-at") || 0;
 const MV = Object.assign({tv:true, ny:true}, store.get("mfs-merker") || {});   // hvilke merker som vises i de tre seriefanene
-let checking = false, checkMsg = "";
+let checking = false;
 // TVmaze ids that did not answer in the latest check; their series get the tag «Kunne ikke sjekkes»
 const tvFail = new Set();
 // TVmaze ids that TVmaze does not know (wrong or removed link)
@@ -334,14 +329,11 @@ const F = { so:store.get("mfs-sort") || "", fv:"", tv2:"", q:"", tj:"", st:"", f
 const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
 /* Dato som 02.12.2026, likt på alle sidene med «Oppdater nå» */
-function stamp(d){ return "<b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(d) + "</b>"; }
+function stamp(d){ return "<span class=\"nw\"><b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(d) + "</b></span>"; }
 function showStatus(){
   if(!data) return;
   const line = t => `<span class="sl">${t}</span>`;
-  let s = line("Oppdatert " + stamp(new Date(data.updated))) + line("Siden lastet kl. <b>" + hms(loadedAt) + "</b>");
-  if(checking) s += line(esc(checkMsg));
-  else if(tvmCheckedAt) s += line("Status sjekket " + stamp(new Date(tvmCheckedAt)));
-  $("status").innerHTML = s;
+  $("status").innerHTML = line("Oppdatert " + stamp(new Date(data.updated))) + line("Siden lastet " + stamp(loadedAt));
 }
 const dShort = iso => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"});
 const dLong = iso => new Date(iso + "T12:00:00").toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Oslo"});
@@ -531,7 +523,6 @@ async function checkTVmaze(all){
   checking = true; let done = 0, fails = 0; todo.forEach(id => { tvFail.delete(id); tvGone.delete(id); });
   const startAt = Date.now();
   for(const id of todo){
-    checkMsg = `Sjekker TVmaze … ${done}/${todo.length}`; showStatus();
     try{ const x = await tvGet(id); if(x) tvm[id] = x; else if(x === false){ delete tvm[id]; tvGone.add(id); } else { fails++; tvFail.add(id); } }catch(e){ fails++; tvFail.add(id); }
     done++;
     if(done % 10 === 0 || done === todo.length){ store.set("mfs-tvm", tvm); if(["serier","oversikt","ferdig","toppserier"].includes(view)) render(); }

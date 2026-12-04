@@ -41,21 +41,17 @@ button,select,input{font:inherit;color:inherit}
 .screen{background:var(--salong);color:var(--salong-ink);border-radius:14px 14px 40% 40% / 14px 14px 18px 18px;padding:16px 16px 20px;margin-bottom:14px}
 .screen h1{font-size:1.65rem;line-height:1.15;margin:0;letter-spacing:-.01em;font-weight:800}
 .screen p{margin:4px 0 0;color:var(--salong-sub);font-size:.85rem}
-.screen .meta{display:flex;align-items:center;gap:12px;margin-top:10px}
-.meta .refresh{flex:none;padding:6px 10px;font-size:.85rem}
-.meta .status{flex:1 1 auto;min-width:0;line-height:1.4}
+/* «Oppdater nå» til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
+.screen .meta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.meta .refresh{flex:none;padding:4px 7px;font-size:.75rem}
+.meta .status{flex:1 1 auto;min-width:0;font-size:.8rem;line-height:1.4}
 .refresh{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--salong-ink)}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
 .refresh[disabled]{opacity:.6;cursor:default}
-.status{color:var(--salong-sub);font-size:.82rem}
+.status{color:var(--salong-sub)}
 .status b{color:var(--salong-ink);font-weight:600}
-/* Hver linje i status står på én linje; fitStatus() gjør skriften litt mindre hvis datoen og klokkeslettet ikke får plass */
-.status .sl{display:block;white-space:nowrap}
-/* «Oppdater nå» til venstre for status: dato med årstall og klokkeslett får plass på én linje, også på smale mobiler */
-.meta{gap:10px!important}
-.meta .refresh{padding:6px 8px;font-size:.85rem}
-.meta .status,.meta .lead{font-size:.8rem}
-@media (max-width:389px){.meta .status,.meta .lead{font-size:.75rem}.meta .refresh{font-size:.8rem;padding:6px 7px}}
+.status .sl{display:block}
+.status .nw{white-space:nowrap}
 
 /* Dager */
 .days{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
@@ -540,21 +536,15 @@ function togEl(el){ const o = el.classList.toggle("open"), b = el.querySelector(
 addEventListener("resize", markCut);
 
 /* Klokkeslett med sekunder når tidsstempelet har sekunder (eldre data har bare minutter) */
-function fitStatus(){
-  const st = $("status"); st.style.fontSize = "";
-  let f = parseFloat(getComputedStyle(st).fontSize);
-  while(f > 9 && [...st.querySelectorAll(".sl")].some(x => x.scrollWidth > st.clientWidth)){ f -= .25; st.style.fontSize = f + "px"; }
-}
-window.addEventListener("resize", () => { if(document.querySelector("#status .sl")) fitStatus(); });
 function hms(d, sec){ return d.toLocaleTimeString("nb-NO", sec ? {hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"} : {hour:"2-digit",minute:"2-digit",timeZone:"Europe/Oslo"}); }
 let loadedAt = null;
 function showUpdated(){
   if(!data) return;
   const d = new Date(data.updated), t = hms(d, /T\d\d:\d\d:\d\d/.test(data.updated));
   /* Bare dato og klokkeslett i fet skrift, dato som 02.12.2026 (likt på alle de dynamiske sidene) */
-  $("status").innerHTML = "<span class=\"sl\">Oppdatert <b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + t + "</b></span>"
-    + (loadedAt ? "<span class=\"sl\">Siden lastet kl. <b>" + hms(loadedAt, true) + "</b></span>" : "");
-  fitStatus();
+  const stamp = (x, tt) => "<span class=\"nw\"><b>" + x.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + tt + "</b></span>";
+  $("status").innerHTML = "<span class=\"sl\">Oppdatert " + stamp(d, t) + "</span>"
+    + (loadedAt ? "<span class=\"sl\">Siden lastet " + stamp(loadedAt, hms(loadedAt, true)) + "</span>" : "");
 }
 function when(iso){
   if(!iso) return "";
