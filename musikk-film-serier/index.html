@@ -509,7 +509,7 @@ async function tvGet(id){
     if(r.status === 404) return false;
     if(!r.ok) return null;
     const s = await r.json(), e = s._embedded || {};
-    const ep = x => x ? {s:x.season, e:x.number, a:x.airstamp || x.airdate} : null;
+    const ep = x => x ? {s:x.season, e:x.number, a:x.airstamp || x.airdate, d:x.airdate} : null;
     return {t:Date.now(), u:s.updated, st:s.status, name:s.name, url:s.url,
       ss:(e.seasons||[]).filter(x => x.number).map(x => ({n:x.number, p:x.premiereDate, e:x.endDate, c:x.episodeOrder})),
       nx:ep(e.nextepisode), pv:ep(e.previousepisode)};
@@ -570,12 +570,17 @@ function info(s){
   const x = s.tv ? tvm[s.tv] : null;
   if(s.nå){
     const cur = Math.max(...s.sn), tags = [];
+    const sz = x && x.ss.find(z => z.n === cur), last = sz && sz.c;
+    let done = false;
     if(x && x.nx && x.nx.s === cur){
-      const d = x.nx.a; tags.push([`Neste: E${x.nx.e} ${dShort(d)}`,""]);
+      const d = x.nx.a, day = (x.nx.d || d.slice(0,10)) === (sz && sz.e);
+      tags.push([x.nx.e === last ? `Siste episode: E${last} ${dShort(d)}` : last && day ? `Siste episoder: E${x.nx.e}–E${last} ${dShort(d)}` : `Neste: E${x.nx.e} ${dShort(d)}`,""]);
       if(s.dag && d.length > 10 && dayName(d) !== s.dag) tags.push([`Originalt ${dayName(d).toLowerCase()}`,""]);
+    } else if(s.dag && x && ((x.pv && (x.pv.s > cur || (x.pv.s === cur && last && x.pv.e >= last))) || (sz && sz.e && sz.e < osloDate(new Date())))){
+      done = true; tags.push(["Alle episodene er ute",""]);
     }
     if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1).tag, "ny"]);
-    return {k:"now", tags};
+    return {k:"now", tags, dag: done ? null : s.dag};
   }
   /* I Venter på står status i gruppeoverskriften, så merket viser bare datoen */
   const n = nextInfo(s, x, Math.min(...s.sn));
@@ -612,7 +617,7 @@ function card(s, i){
   const title = x && x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t);
   let acts = "";
   if(edit) acts = `<div class="acts">${s.nå ? `<button class="btn pri" data-a="sett" data-i="${i}">Sett</button>` : `<button class="btn" data-a="start" data-i="${i}">Ser nå</button>`}<button class="btn" data-a="endre" data-i="${i}">Endre</button></div>`;
-  return `<div class="sc"><div class="top"><div class="tt">${title}</div>${s.dag ? `<span class="day">${s.dag}</span>` : ""}</div>
+  return `<div class="sc"><div class="top"><div class="tt">${title}</div>${n.dag ? `<span class="day">${n.dag}</span>` : ""}</div>
     <div class="sub">${esc(se)} · ${esc(s.tj)}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}${acts}</div>`;
 }
 
@@ -640,7 +645,7 @@ function vSerier(){
   const all = data.serier.map((s,i) => [s,i]);
   const ok = ([s]) => qOk(s.t + " " + s.tj, F.q) && tjOk(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st));
   const now = all.filter(([s]) => s.nå).filter(ok), wait = all.filter(([s]) => !s.nå).filter(ok);
-  const dagN = s => s.dag ? DAGER.indexOf(s.dag) : 7;
+  const dagN = s => { const d = info(s).dag; return d ? DAGER.indexOf(d) : 7; };
   now.sort((a,b) => dagN(a[0]) - dagN(b[0]) || a[0].t.localeCompare(b[0].t,"nb"));
   const infos = data.serier.filter(s => !s.nå).map(info);
   const cConf = infos.filter(n => n.k === "date" || n.k === "conf").length, cUn = infos.filter(n => n.k === "unconf").length;
