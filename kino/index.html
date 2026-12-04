@@ -41,9 +41,9 @@ button,select,input{font:inherit;color:inherit}
 .screen{background:var(--salong);color:var(--salong-ink);border-radius:14px 14px 40% 40% / 14px 14px 18px 18px;padding:16px 16px 20px;margin-bottom:14px}
 .screen h1{font-size:1.65rem;line-height:1.15;margin:0;letter-spacing:-.01em;font-weight:800}
 .screen p{margin:4px 0 0;color:var(--salong-sub);font-size:.85rem}
-/* «Oppdater nå» til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
+/* ↻-knappen til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
 .screen .meta{display:flex;align-items:center;gap:8px;margin-top:10px}
-.meta .refresh{flex:none;padding:4px 7px;font-size:.75rem}
+.meta .refresh{flex:none;padding:2px 9px;font-size:1.15rem;line-height:1.3}
 .meta .status{flex:1 1 auto;min-width:0;font-size:.8rem;line-height:1.4}
 .refresh{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--salong-ink)}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
@@ -199,7 +199,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .foot{color:var(--muted);font-size:.8rem;margin:22px 4px 0}
 .foot p{margin:0 0 6px}
 
-/* Nøkkelpanel for «Oppdater nå» */
+/* Nøkkelpanel for ↻-knappen */
 .screen{position:relative}
 .btop{display:flex;align-items:flex-start;gap:10px}.btop h1{flex:1 1 auto}
 .gear{flex:none;position:relative;height:34px;min-width:34px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:var(--salong-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px 0 9px;font-size:.85rem;font-weight:600}
@@ -284,7 +284,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
       <button id="gear" class="gear" type="button" aria-label="Innstillinger" aria-haspopup="true" aria-expanded="false" title="Innstillinger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="gl">Innstillinger</span></button></div>
     <p>Drammen kino, med score fra IMDb og Rotten Tomatoes</p>
     <div class="meta">
-      <button class="refresh" id="refresh" type="button">Oppdater nå</button>
+      <button class="refresh" id="refresh" type="button" aria-label="Oppdater nå" title="Oppdater nå">↻</button>
       <span class="status" id="status" role="status">Henter programmet …</span>
     </div>
     <div class="gearpanel" id="gearPanel" hidden>
@@ -294,7 +294,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
         <p id="keyStat"></p>
         <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Lim inn nøkkelen (github_pat_…)" aria-label="GitHub-nøkkel"><button type="button" id="keySave">Lagre og oppdater</button></div>
         <p class="err" id="keyErr" role="status"></p>
-        <p id="keyHelp">«Oppdater nå» trenger en GitHub-nøkkel. Én nøkkel gjelder alle sidene dine. Lag eller rediger den på <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com</a>: velg repoene <b>konsertkalender</b> og <b>TAVeisten.github.io</b> og tilgangene <b>Contents: Read and write</b> og <b>Actions: Read and write</b>.</p>
+        <p id="keyHelp">↻-knappen trenger en GitHub-nøkkel. Én nøkkel gjelder alle sidene dine. Lag eller rediger den på <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com</a>: velg repoene <b>konsertkalender</b> og <b>TAVeisten.github.io</b> og tilgangene <b>Contents: Read and write</b> og <b>Actions: Read and write</b>.</p>
         <p id="keyManual">Du kan også starte oppdateringen selv: <a href="https://github.com/TAVeisten/TAVeisten.github.io/actions/workflows/kino.yml" target="_blank" rel="noopener">åpne den på GitHub</a> og trykk «Run workflow».</p>
         <button class="linkbtn" type="button" id="keyRm">Fjern nøkkelen fra denne enheten (alle sidene)</button>
       </div>
@@ -609,7 +609,7 @@ function use(j){ data = j; loadedAt = new Date(); renderDays(); renderGenres(); 
 
 function load(){
   return fetch("data.json?v=" + Date.now(), {cache:"no-store"}).then(r => { if(!r.ok) throw 0; return r.json(); })
-    .then(use).catch(() => { $("status").textContent = "Fant ikke programmet. Trykk «Oppdater nå» for å hente det."; });
+    .then(use).catch(() => { $("status").textContent = "Fant ikke programmet. Trykk ↻-knappen for å hente det."; });
 }
 
 /* ---------- Oppdater nå ---------- */
@@ -650,7 +650,7 @@ let keyBad = false;
 function keyUi(){
   const need = keyBad || !token();
   $("keyStat").className = need ? "" : "ok";
-  $("keyStat").textContent = keyBad ? "Nøkkelen virker ikke her. Rediger den på github.com som beskrevet under, eller lim inn en ny." : token() ? "✓ Nøkkelen er lagt inn på denne enheten. Den gjelder alle sidene dine." : "Ingen nøkkel på denne enheten. «Oppdater nå» trenger en.";
+  $("keyStat").textContent = keyBad ? "Nøkkelen virker ikke her. Rediger den på github.com som beskrevet under, eller lim inn en ny." : token() ? "✓ Nøkkelen er lagt inn på denne enheten. Den gjelder alle sidene dine." : "Ingen nøkkel på denne enheten. ↻-knappen trenger en.";
   $("keyRow").hidden = $("keyHelp").hidden = $("keyManual").hidden = !need; $("keyRm").hidden = !token();
   $("gear").classList.toggle("dot", keyBad);
 }

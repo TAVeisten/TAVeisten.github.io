@@ -40,10 +40,10 @@ button,select,input{font:inherit;color:inherit}
 .band{background:var(--band);color:var(--band-ink);border-radius:14px;padding:16px;margin-bottom:12px}
 .band h1{font-size:1.65rem;line-height:1.15;margin:0;letter-spacing:-.01em;font-weight:800}
 .band p{margin:4px 0 0;color:var(--band-sub);font-size:.85rem}
-/* «Oppdater nå» til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
+/* ↻-knappen til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
 .meta{display:flex;align-items:center;gap:8px;margin-top:10px}
 .meta .status{flex:1 1 auto;min-width:0;font-size:.8rem;line-height:1.4}
-.meta .refresh{flex:none;padding:4px 7px;font-size:.75rem}
+.meta .refresh{flex:none;padding:2px 9px;font-size:1.15rem;line-height:1.3}
 .refresh{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--band-ink)}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
 .refresh[disabled]{opacity:.6;cursor:default}
@@ -250,7 +250,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
     <p>Seriene jeg følger, det jeg har sett og favorittene</p>
     <p class="tot" id="tot"></p>
     <div class="meta">
-      <button class="refresh" id="refresh" type="button">Oppdater nå</button>
+      <button class="refresh" id="refresh" type="button" aria-label="Oppdater nå" title="Oppdater nå">↻</button>
       <span class="status" id="status" role="status">Henter listene …</span>
     </div>
     <div class="gearpanel" id="gearPanel" hidden>
@@ -328,7 +328,7 @@ const F = { so:store.get("mfs-sort") || "", fv:"", tv2:"", q:"", tj:"", st:"", f
 /* ---------- tid ---------- */
 const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
-/* Dato som 02.12.2026, likt på alle sidene med «Oppdater nå» */
+/* Dato som 02.12.2026, likt på alle sidene med ↻-knappen */
 function stamp(d){ return "<span class=\"nw\"><b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(d) + "</b></span>"; }
 function showStatus(){
   if(!data) return;
