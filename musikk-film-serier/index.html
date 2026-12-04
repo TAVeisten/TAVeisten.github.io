@@ -570,13 +570,14 @@ function info(s){
   const x = s.tv ? tvm[s.tv] : null;
   if(s.nå){
     const cur = Math.max(...s.sn), tags = [];
-    const sz = x && x.ss.find(z => z.n === cur), last = sz && sz.c;
+    /* Antall episoder du har lagt inn går foran TVmaze når det er høyere; da teller ikke sluttdatoen hos TVmaze */
+    const sz = x && x.ss.find(z => z.n === cur), tvOk = !s.ep || !!(sz && sz.c && s.ep <= sz.c), last = Math.max(sz && sz.c || 0, s.ep || 0) || null;
     let done = false;
     if(x && x.nx && x.nx.s === cur){
-      const d = x.nx.a, day = (x.nx.d || d.slice(0,10)) === (sz && sz.e);
+      const d = x.nx.a, day = tvOk && (x.nx.d || d.slice(0,10)) === (sz && sz.e);
       tags.push([x.nx.e === last ? `Siste episode: E${last} ${dShort(d)}` : last && day ? `Siste episoder: E${x.nx.e}–E${last} ${dShort(d)}` : `Neste: E${x.nx.e} ${dShort(d)}`,""]);
       if(s.dag && d.length > 10 && dayName(d) !== s.dag) tags.push([`Originalt ${dayName(d).toLowerCase()}`,""]);
-    } else if(s.dag && x && ((x.pv && (x.pv.s > cur || (x.pv.s === cur && last && x.pv.e >= last))) || (sz && sz.e && sz.e < osloDate(new Date())))){
+    } else if(s.dag && x && ((x.pv && (x.pv.s > cur || (x.pv.s === cur && last && x.pv.e >= last))) || (tvOk && sz && sz.e && sz.e < osloDate(new Date())))){
       done = true; tags.push(["Alle episodene er ute",""]);
     }
     if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1).tag, "ny"]);
