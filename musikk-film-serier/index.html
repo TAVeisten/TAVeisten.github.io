@@ -46,7 +46,10 @@ button,select,input{font:inherit;color:inherit}
 .meta .refresh{flex:none;padding:2px 9px;font-size:1.15rem;line-height:1.3}
 .refresh{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--band-ink)}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
-.refresh[disabled]{opacity:.6;cursor:default}
+/* Mens ↻ jobber, er knappen låst og symbolet snurrer */
+.refresh[disabled]{cursor:default}
+.refresh .ri{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.refresh[disabled] .ri{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
 .status{color:var(--band-sub)}
 .status .sl{display:block}
 .status .nw{white-space:nowrap}
@@ -250,7 +253,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
     <p>Seriene jeg følger, det jeg har sett og favorittene</p>
     <p class="tot" id="tot"></p>
     <div class="meta">
-      <button class="refresh" id="refresh" type="button" aria-label="Oppdater nå" title="Oppdater nå">↻</button>
+      <button class="refresh" id="refresh" type="button" aria-label="Oppdater nå" title="Oppdater nå"><span class="ri" aria-hidden="true">↻</span></button>
       <span class="status" id="status" role="status">Henter listene …</span>
     </div>
     <div class="gearpanel" id="gearPanel" hidden>
@@ -358,7 +361,7 @@ async function load(){
     if(!data){ const r = await fetch("data.json?v=" + Date.now(), {cache:"no-store"}); data = await r.json(); }
   }catch(e){ $("status").textContent = "Fikk ikke hentet listene. Dra ned for å prøve igjen."; return; }
   await nyttLoad();
-  showStatus(); render(); checkTVmaze(false);
+  showStatus(); render(); return checkTVmaze();
 }
 
 async function save(msg, change){
@@ -372,7 +375,7 @@ async function save(msg, change){
     data.updated = new Date().toISOString().replace(/\.\d+Z$/,"Z");
     const body = JSON.stringify(data, null, 0);
     const r = await gh(`/contents/${FILE}`, {method:"PUT", body:JSON.stringify({message:msg, content:b64(body), sha, branch:"main"})});
-    if(r.ok){ sha = (await r.json()).content.sha; render(); showStatus(); toast(msg + " – lagret"); checkTVmaze(false); return true; }
+    if(r.ok){ sha = (await r.json()).content.sha; render(); showStatus(); toast(msg + " – lagret"); checkTVmaze(); return true; }
     if(r.status === 401 || r.status === 403){ data = JSON.parse(before); askKey("Nøkkelen har ikke lov til å endre filer. Den trenger tilgangen Contents: Read and write."); render(); return false; }
     if(r.status !== 409 && r.status !== 422){ data = JSON.parse(before); render(); toast("Lagring feilet (" + r.status + "). Ingenting er endret.", true); return false; }
   }
@@ -508,11 +511,11 @@ async function tvGet(id){
   }
   return null;
 }
-async function checkTVmaze(all){
+async function checkTVmaze(){
   if(checking || !data) return;
   const ids = [...new Set([...data.serier, ...data.ferdig, ...data.toppserier].map(s => s.tv).filter(Boolean))];
   let todo;
-  if(all || !tvmCheckedAt || Date.now() - tvmCheckedAt > 6*864e5) todo = ids;
+  if(!tvmCheckedAt || Date.now() - tvmCheckedAt > 6*864e5) todo = ids;
   else {
     let upd = {};
     try{ const r = await fetch(`${TVM}/updates/shows?since=${Date.now() - tvmCheckedAt < 864e5 ? "day" : "week"}`); if(r.ok) upd = await r.json(); }catch(e){}
@@ -994,7 +997,12 @@ function toggleSec(sec){
   if(!open && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({block:"start"});
 }
 view$.addEventListener("keydown", e => { const sh = e.target.closest(".sh"); if(sh && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleSec(sh.parentElement); return; } const br = e.target.closest(".br[data-f],.br[data-go],.row[data-go]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
-$("refresh").addEventListener("click", async () => { const b = $("refresh"); b.disabled = true; loadedAt = new Date(); data = null; await load(); await checkTVmaze(true); b.disabled = false; });
+/* ↻ henter lista på nytt og sjekker seriene TVmaze har endret (som når siden åpnes); venter også på en sjekk som allerede pågår */
+$("refresh").addEventListener("click", async () => {
+  const b = $("refresh"); if(b.disabled) return; b.disabled = true;
+  try{ loadedAt = new Date(); data = null; await load(); while(checking) await sleep(300); }
+  finally{ b.disabled = false; }
+});
 alleBtn.addEventListener("click", () => { back = null; const secs = [...view$.querySelectorAll(".sec")], close = secs.every(x => x.classList.contains("open"));
   secs.forEach(x => close ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); render();
   const first = view$.querySelector(".sec"); if(close && first && first.getBoundingClientRect().top < 0) first.scrollIntoView({block:"start"}); });

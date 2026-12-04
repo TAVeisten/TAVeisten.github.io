@@ -47,7 +47,10 @@ button,select,input{font:inherit;color:inherit}
 .meta .status{flex:1 1 auto;min-width:0;font-size:.8rem;line-height:1.4}
 .refresh{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--salong-ink)}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
-.refresh[disabled]{opacity:.6;cursor:default}
+/* Mens ↻ jobber, er knappen låst og symbolet snurrer */
+.refresh[disabled]{cursor:default}
+.refresh .ri{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.refresh[disabled] .ri{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
 .status{color:var(--salong-sub)}
 .status b{color:var(--salong-ink);font-weight:600}
 .status .sl{display:block}
@@ -253,7 +256,6 @@ input.ctl{-webkit-appearance:none;appearance:none}
   html.top .wrap{padding-top:24px}
 }
 @media (min-width:760px) and (prefers-color-scheme:dark){body{background:#080B10}}
-@media (prefers-reduced-motion:no-preference){.screen.busy .refresh{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}}
 
 /* Overskriftsraden: egen ramme som filmkortene; alle kolonnenavn på samme linje nederst,
    «Rotten Tomatoes» som felles overskrift over Kritikere og Publikum */
@@ -284,7 +286,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
       <button id="gear" class="gear" type="button" aria-label="Innstillinger" aria-haspopup="true" aria-expanded="false" title="Innstillinger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="gl">Innstillinger</span></button></div>
     <p>Drammen kino, med score fra IMDb og Rotten Tomatoes</p>
     <div class="meta">
-      <button class="refresh" id="refresh" type="button" aria-label="Oppdater nå" title="Oppdater nå">↻</button>
+      <button class="refresh" id="refresh" type="button" aria-label="Oppdater nå" title="Oppdater nå"><span class="ri" aria-hidden="true">↻</span></button>
       <span class="status" id="status" role="status">Henter programmet …</span>
     </div>
     <div class="gearpanel" id="gearPanel" hidden>
@@ -620,9 +622,9 @@ function load(){
 function token(){ return store.get("tav-ghtoken") || ""; }
 function gh(path, opt){ return fetch("https://api.github.com/repos/" + REPO + path, Object.assign({cache:"no-store"}, opt, {headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer " + token()}, (opt&&opt.headers)||{})})); }
 async function refresh(){
-  const btn = $("refresh"), st = $("status"), scr = $("screen");
+  const btn = $("refresh"), st = $("status");
   if(!token()){ askKey(""); return; }
-  btn.disabled = true; scr.classList.add("busy"); st.textContent = "Starter oppdateringen …";
+  btn.disabled = true; st.textContent = "Starter oppdateringen …";
   const before = data ? data.updated : "";
   try{
     const r = await gh(`/actions/workflows/${WF}/dispatches`, {method:"POST", body:JSON.stringify({ref:"main"})});
@@ -642,7 +644,7 @@ async function refresh(){
     }
     st.textContent = "Oppdateringen tar lengre tid enn vanlig. Last siden på nytt om litt.";
   }catch(e){ st.textContent = "Fikk ikke kontakt med GitHub. Prøv igjen."; }
-  finally{ btn.disabled = false; scr.classList.remove("busy"); }
+  finally{ btn.disabled = false; }
 }
 $("refresh").addEventListener("click", refresh);
 $("resetf").addEventListener("click", resetFilters);
