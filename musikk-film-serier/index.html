@@ -325,10 +325,17 @@ const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",ye
 const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
 /* Dato som 02.12.2026, likt på alle sidene med ↻-knappen */
 function stamp(d){ return "<span class=\"nw\"><b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(d) + "</b></span>"; }
+/* «Oppdatert» = siste lagring av lista på GitHub, uansett hvem som lagret; uten svar fra GitHub brukes tiden i lista */
+let savedAt = null;
+async function loadSavedAt(){
+  try{ const r = await fetch(`https://api.github.com/repos/${REPO}/commits?path=${FILE}&per_page=1`, {cache:"no-store"});
+    if(r.ok){ const j = await r.json(); if(j[0]) savedAt = new Date(j[0].commit.committer.date); } }catch(e){}
+  showStatus();
+}
 function showStatus(){
   if(!data) return;
   const line = t => `<span class="sl">${t}</span>`;
-  $("status").innerHTML = line("Oppdatert " + stamp(new Date(data.updated))) + line("Siden lastet " + stamp(loadedAt));
+  $("status").innerHTML = line("Oppdatert " + stamp(savedAt || new Date(data.updated))) + line("Siden lastet " + stamp(loadedAt));
 }
 const dShort = iso => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"});
 const dLong = iso => new Date(iso + "T12:00:00").toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Oslo"});
@@ -367,7 +374,7 @@ async function save(msg, change){
     data.updated = new Date().toISOString().replace(/\.\d+Z$/,"Z");
     const body = JSON.stringify(data, null, 0);
     const r = await gh(`/contents/${FILE}`, {method:"PUT", body:JSON.stringify({message:msg, content:b64(body), sha, branch:"main"})});
-    if(r.ok){ sha = (await r.json()).content.sha; render(); showStatus(); toast(msg + " – lagret"); checkTVmaze(); return true; }
+    if(r.ok){ sha = (await r.json()).content.sha; savedAt = new Date(data.updated); render(); showStatus(); toast(msg + " – lagret"); checkTVmaze(); return true; }
     if(r.status === 401 || r.status === 403){ data = JSON.parse(before); askKey("Nøkkelen har ikke lov til å endre filer. Den trenger tilgangen Contents: Read and write."); render(); return false; }
     if(r.status !== 409 && r.status !== 422){ data = JSON.parse(before); render(); toast("Lagring feilet (" + r.status + "). Ingenting er endret.", true); return false; }
   }
@@ -1021,7 +1028,7 @@ document.addEventListener("keydown", e => { if(e.key === "Escape") gearOpen(fals
 keyUi();
 
 const h0 = location.hash.slice(1); if(["oversikt","serier","ferdig","toppserier","filmer","album","ballader"].includes(h0)) view = h0;
-load();
+load(); loadSavedAt();
 setInterval(showStatus, 30e3);
 })();
 </script>
