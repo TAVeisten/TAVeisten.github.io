@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:14:47+01:00",
+ "updated": "2026-12-04T16:29:58+01:00",
  "cinema": "Drammen kino",
  "source": "https://www.nfkino.no/kino/drammen-kino?city=drammen",
  "changes": {
@@ -77,7 +77,8 @@
    }
   ],
   "gone": [],
-  "ended": []
+  "ended": [],
+  "quietSince": "2026-12-04T16:29:58+01:00"
  },
  "films": [
   {
@@ -2615,9 +2616,9 @@
      "tags": [
       "Eng. tale",
       "Norsk tekst",
+      "Kinoklubb",
       "Førpremiere",
-      "Kinofest",
-      "Kinoklubb"
+      "Kinofest"
      ],
      "url": "https://www.nfkino.no/screening/2605/df437d65-c330-45b5-8d6b-7e1c3b79c345",
      "avail": "many"
@@ -2831,7 +2832,7 @@
    "rt": {
     "url": "https://www.rottentomatoes.com/m/hope_2026",
     "critics": 79,
-    "criticsCount": 192,
+    "criticsCount": 193,
     "audience": 77,
     "audienceCount": "1,000+ Verified Ratings"
    }
