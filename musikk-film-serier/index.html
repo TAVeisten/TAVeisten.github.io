@@ -682,20 +682,22 @@ function vOversikt(){
     <div data-go="ferdig:fe-liste"><b>${data.ferdig.length}</b><span>Serier sett</span><small>${tall(data.ferdig.reduce((t,f) => t + nS(f), 0))} sesonger</small></div>
     <div data-go="toppserier:tp-liste"><b>${T.length}</b><span>Topp serier sett</span><small>${tall(T.reduce((t,s) => t + s.s, 0))} sesonger · ${tall(T.reduce((t,s) => t + (s.ep || 0), 0))} episoder</small></div></div>`;
   h += `<div class="controls">${sok("oq", "Søk i alle serier")}${resetBtn(["oq"])}</div>`;
-  /* Søket går i alle seriene (Serier nå, Serier sett, Topp serier sett); trykk på et treff går til serien på fanen den står på */
+  /* Søket går i alle seriene (Serier nå, Serier sett, Topp serier sett); trykk på et treff går til serien på fanen den står på.
+     Mens du søker, vises bare treffene; resten av fanen kommer tilbake når søket tømmes */
   if(F.oq){
     const hits = [...S.filter(s => qOk(s.t + " " + s.tj, F.oq)).map(s => [s, "Serier nå", `${s.nå ? "Ser nå" : "Venter på"} · ${s.s} · ${s.tj}`]),
       ...data.ferdig.filter(f => qOk(f.t, F.oq)).map(f => [f, "Serier sett", f.s || ""]),
       ...T.filter(s => qOk(s.t + " " + s.g, F.oq)).map(s => [s, "Topp serier sett", `plass ${T.indexOf(s) + 1} · S1${s.s > 1 ? "-" + s.s : ""} · ${s.g}`])]
       .sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
     h += sect("ov-sok", "Treff i alle serier", hits.length, hits.length ? `<div class="list">${hits.map(([s,fane,sub]) => `<div class="row f" data-go="${goOf(s, fane)}" role="button" tabindex="0"><div><div class="tt">${esc(s.t)}</div><div class="sub">${fane}${sub ? " · " + esc(sub) : ""}</div></div></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
+    return h;
   }
   const today = osloDate(new Date());
-  const soon = vent.map((s,i) => [s, inf[i]]).filter(([s,n]) => n.k === "date" && n.d >= today && qOk(s.t + " " + s.tj, F.oq)).sort((a,b) => a[1].d.localeCompare(b[1].d)).slice(0, 10);
-  h += sect("ov-snart", "Kommer snart", soon.length, soon.length ? `<div class="list">${soon.map(([s,n]) => `<div class="row d${s.pd ? " no" : ""}"><span class="n"><span class="where">${s.pd ? "Release Norge" : "Int. release"}</span>${esc(dShort(n.d))}</span><div><div class="tt">${esc(s.t)} ${esc(s.s)}</div><div class="sub">${s.pd ? "Premiere i Norge" : "Internasjonal premiere – dato i Norge ukjent"} · ${esc(s.tj)}</div></div></div>`).join("")}</div>` : `<div class="empty">${F.oq ? "Ingen treff." : "Ingen kjente premieredatoer."}</div>`, 2);
-  const ny = newSeasons().filter(([e]) => qOk(e.t + " " + (e.tj || ""), F.oq)).sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
+  const soon = vent.map((s,i) => [s, inf[i]]).filter(([s,n]) => n.k === "date" && n.d >= today).sort((a,b) => a[1].d.localeCompare(b[1].d)).slice(0, 10);
+  h += sect("ov-snart", "Kommer snart", soon.length, soon.length ? `<div class="list">${soon.map(([s,n]) => `<div class="row d${s.pd ? " no" : ""}"><span class="n"><span class="where">${s.pd ? "Release Norge" : "Int. release"}</span>${esc(dShort(n.d))}</span><div><div class="tt">${esc(s.t)} ${esc(s.s)}</div><div class="sub">${s.pd ? "Premiere i Norge" : "Internasjonal premiere – dato i Norge ukjent"} · ${esc(s.tj)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ingen kjente premieredatoer.</div>`, 2);
+  const ny = newSeasons().sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
   const nyS = ny.filter(x => x[1] === "sett").length, nyT = ny.length - nyS;
-  h += sect("ov-ny", "Ny sesong på serier du har sett", ny.length ? `${ny.length} – ${nyS} fra Serier sett og ${nyT} fra Topp serier sett` : 0, ny.length ? `<div class="list">${ny.map(([e,k,ns]) => `<div class="row d"><span class="n">${k === "topp" ? "Topp" : "Sett"}</span><div><div class="tt">${esc(e.t)}</div><div class="sub">Sett ${esc(e.n != null ? "S1" + (e.s > 1 ? "-" + e.s : "") : e.s)} · ${esc(ns.txt)}</div>${edit ? `<div class="acts"><button class="btn pri" data-a="tilvent" data-k="${k}" data-t="${esc(e.t)}">Til Venter på</button><button class="btn" data-a="endresett" data-k="${k}" data-t="${esc(e.t)}">Endre</button></div>` : ""}</div></div>`).join("")}</div>` : `<div class="empty">${F.oq ? "Ingen treff." : "Ingen nye sesonger funnet."}</div>`, 2);
+  h += sect("ov-ny", "Ny sesong på serier du har sett", ny.length ? `${ny.length} – ${nyS} fra Serier sett og ${nyT} fra Topp serier sett` : 0, ny.length ? `<div class="list">${ny.map(([e,k,ns]) => `<div class="row d"><span class="n">${k === "topp" ? "Topp" : "Sett"}</span><div><div class="tt">${esc(e.t)}</div><div class="sub">Sett ${esc(e.n != null ? "S1" + (e.s > 1 ? "-" + e.s : "") : e.s)} · ${esc(ns.txt)}</div>${edit ? `<div class="acts"><button class="btn pri" data-a="tilvent" data-k="${k}" data-t="${esc(e.t)}">Til Venter på</button><button class="btn" data-a="endresett" data-k="${k}" data-t="${esc(e.t)}">Endre</button></div>` : ""}</div></div>`).join("")}</div>` : `<div class="empty">Ingen nye sesonger funnet.</div>`, 2);
   const st = {"Ser nå":nå.length, "Venter, bekreftet":inf.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":inf.filter(n => n.k === "unconf").length, "Serier sett":data.ferdig.length, "Topp serier sett":data.toppserier.length};
   const tj = {}; S.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); const k = t ? t[0] : "Andre"; tj[k] = (tj[k]||0) + 1; });
   const sc = count(data.ferdig, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
