@@ -149,7 +149,7 @@ h3.sh.sub{font-weight:800;font-size:clamp(1.2rem,4vw,1.4rem);line-height:1.15;ma
 .nybox>.sb{padding:0 10px 10px}
 .nybox .list{border-radius:8px}
 .nybox .row.d{grid-template-columns:3.6em minmax(0,1fr)}
-.nybox .row.f{grid-template-columns:minmax(0,1fr)}
+.row.f{grid-template-columns:minmax(0,1fr);cursor:pointer}
 .nyh small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
 .bdg{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 9px;align-self:center;white-space:nowrap}
 .bdg.ny{background:var(--hl);color:var(--hl-ink)}
@@ -479,7 +479,6 @@ function nyttBox(){
   const gone = all.filter(([s]) => s.tv && tvGone.has(s.tv)), fail = all.filter(([s]) => s.tv && tvFail.has(s.tv));
   const badges = (nye ? `<span class="bdg ny">${nye} nye</span>` : "") + (uten.length ? `<span class="bdg feil">${uten.length} uten TVmaze</span>` : "") + (gone.length ? `<span class="bdg feil">${gone.length} ikke funnet</span>` : "") + (fail.length ? `<span class="bdg warn">${fail.length} kunne ikke sjekkes</span>` : "");
   const dd = iso => new Date(iso).toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",timeZone:"Europe/Oslo"});
-  const goOf = (s, fane) => fane === "Serier nå" ? `serier:now,wait?q=${encodeURIComponent(s.t)}` : fane === "Serier sett" ? `ferdig:fe-liste?fq=${encodeURIComponent(s.t)}` : `toppserier:tp-liste?tq=${encodeURIComponent(s.t)}`;
   const rows = (list, why) => `<div class="list">${list.map(([s,fane]) => `<div class="row f" data-go="${goOf(s, fane)}" role="button" tabindex="0"><div><div class="tt">${esc(s.t)}</div><div class="sub">${fane}${why ? " · " + why(s) : ""}</div>${edit ? `<div class="acts">${fane === "Serier nå" ? `<button class="btn" data-a="endre" data-i="${data.serier.indexOf(s)}">Endre</button>` : `<button class="btn" data-a="endresett" data-k="${fane === "Serier sett" ? "sett" : "topp"}" data-t="${esc(s.t)}">Endre</button>`}</div>` : ""}</div></div>`).join("")}</div>`;
   let b = "";
   if(uten.length || gone.length) b += `<div class="nyh feil">Blir ikke sjekket mot TVmaze<small>Koble med «Endre» → «Finn i TVmaze», eller legg inn opplysningene selv og lagre</small></div>` + rows([...uten, ...gone], s => s.tv ? "Ikke funnet i TVmaze" : "Uten TVmaze");
@@ -588,6 +587,8 @@ function info(s){
 /* ---------- visning ---------- */
 const tjOk = s => !F.tj || (F.tj === "Andre" ? !TJ.some(t => t[1].test(s.tj)) : TJ.find(t => t[0] === F.tj)[1].test(s.tj));
 const qOk = (txt, q) => !q || txt.toLowerCase().includes(q.toLowerCase());
+/* Hopp til en serie på fanen den står på, med navnet i søket der */
+const goOf = (s, fane) => fane === "Serier nå" ? `serier:now,wait?q=${encodeURIComponent(s.t)}` : fane === "Serier sett" ? `ferdig:fe-liste?fq=${encodeURIComponent(s.t)}` : `toppserier:tp-liste?tq=${encodeURIComponent(s.t)}`;
 /* Søkefelt med egen ×, som vises bare når det står noe i feltet; × tømmer søket */
 function sok(k, ph){ return `<span class="sw"><input class="ctl${F[k] ? " on" : ""}" type="search" data-k="${k}" value="${esc(F[k])}" placeholder="${esc(ph)}" aria-label="Søk" autocomplete="off"><button type="button" class="sx" data-a="tomsok" data-k="${k}" aria-label="Tøm søket"${F[k] ? "" : " hidden"}>×</button></span>`; }
 function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
@@ -680,7 +681,15 @@ function vOversikt(){
     <div data-go="serier:now,wait"><b>${S.length}</b><span>Pågående</span><small>${nå.length} ser nå · ${vent.length} venter på</small></div>
     <div data-go="ferdig:fe-liste"><b>${data.ferdig.length}</b><span>Serier sett</span><small>${tall(data.ferdig.reduce((t,f) => t + nS(f), 0))} sesonger</small></div>
     <div data-go="toppserier:tp-liste"><b>${T.length}</b><span>Topp serier sett</span><small>${tall(T.reduce((t,s) => t + s.s, 0))} sesonger · ${tall(T.reduce((t,s) => t + (s.ep || 0), 0))} episoder</small></div></div>`;
-  h += `<div class="controls">${sok("oq", "Søk serie eller tjeneste")}${resetBtn(["oq"])}</div>`;
+  h += `<div class="controls">${sok("oq", "Søk i alle serier")}${resetBtn(["oq"])}</div>`;
+  /* Søket går i alle seriene (Serier nå, Serier sett, Topp serier sett); trykk på et treff går til serien på fanen den står på */
+  if(F.oq){
+    const hits = [...S.filter(s => qOk(s.t + " " + s.tj, F.oq)).map(s => [s, "Serier nå", `${s.nå ? "Ser nå" : "Venter på"} · ${s.s} · ${s.tj}`]),
+      ...data.ferdig.filter(f => qOk(f.t, F.oq)).map(f => [f, "Serier sett", f.s || ""]),
+      ...T.filter(s => qOk(s.t + " " + s.g, F.oq)).map(s => [s, "Topp serier sett", `plass ${T.indexOf(s) + 1} · S1${s.s > 1 ? "-" + s.s : ""} · ${s.g}`])]
+      .sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
+    h += sect("ov-sok", "Treff i alle serier", hits.length, hits.length ? `<div class="list">${hits.map(([s,fane,sub]) => `<div class="row f" data-go="${goOf(s, fane)}" role="button" tabindex="0"><div><div class="tt">${esc(s.t)}</div><div class="sub">${fane}${sub ? " · " + esc(sub) : ""}</div></div></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
+  }
   const today = osloDate(new Date());
   const soon = vent.map((s,i) => [s, inf[i]]).filter(([s,n]) => n.k === "date" && n.d >= today && qOk(s.t + " " + s.tj, F.oq)).sort((a,b) => a[1].d.localeCompare(b[1].d)).slice(0, 10);
   h += sect("ov-snart", "Kommer snart", soon.length, soon.length ? `<div class="list">${soon.map(([s,n]) => `<div class="row d${s.pd ? " no" : ""}"><span class="n"><span class="where">${s.pd ? "Release Norge" : "Int. release"}</span>${esc(dShort(n.d))}</span><div><div class="tt">${esc(s.t)} ${esc(s.s)}</div><div class="sub">${s.pd ? "Premiere i Norge" : "Internasjonal premiere – dato i Norge ukjent"} · ${esc(s.tj)}</div></div></div>`).join("")}</div>` : `<div class="empty">${F.oq ? "Ingen treff." : "Ingen kjente premieredatoer."}</div>`, 2);
