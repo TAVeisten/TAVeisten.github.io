@@ -75,6 +75,7 @@ button,select,input{font:inherit;color:inherit}
 /* Kontroller */
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
 .nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
+.nullrow[hidden]{display:none}
 .treffh{font-size:1.25rem;margin:6px 0 4px}
 .treffh small{font-weight:400;color:var(--muted);font-size:.8em}
 .ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
@@ -653,7 +654,7 @@ function treffVis(){
   ].filter(g => g[2].length);
   const n = groups.reduce((t,g) => t + g[2].length, 0);
   const body = groups.map(([v, name, rows]) => sect("hit-" + v, name, rows.length, `<div class="list">${rows.map(([t, sub, secs]) => `<div class="row f" data-go="${esc(v + ":" + secs)}" role="button" tabindex="0"><div><div class="tt">${esc(t)}</div><div class="sub">${esc(sub)}</div></div></div>`).join("")}</div>`, 2)).join("");
-  return resetBtn(["tj","st","so","fv","fs","tl","tg","tv2","ml","md","bl","bd"]) + `<h2 class="treffh">Treff i alle faner <small>(${n})</small></h2>` + (body || `<div class="empty">Ingen treff.</div>`);
+  return resetBtn([]) + `<h2 class="treffh">Treff i alle faner <small>(${n})</small></h2>` + (body || `<div class="empty">Ingen treff.</div>`);
 }
 function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
 /* Stolpediagram. key: trykk på en stolpe filtrerer lista og åpner den (se FLIST); go(k): trykk går til lista stolpen gjelder (se goTo); ingen av dem: bare visning.
@@ -691,7 +692,8 @@ function merkRow(){
   return `<div class="mrk"><label><input type="checkbox" data-m="tv"${MV.tv ? " checked" : ""}> Vis «Uten TVmaze»</label><label><input type="checkbox" data-m="ny"${MV.ny ? " checked" : ""}> Vis ny sesong</label><span>· gjelder alle seriefanene</span></div>`;
 }
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
-let shut = new Set(["nytt","w-conf","w-unconf"]);
+const SHUT0 = new Set(["nytt","w-conf","w-unconf"]);
+let shut = new Set(SHUT0);
 // Åpne alle / Lukk alle for the tab that is shown: at the right end of the checkbox line when the tab has one, else in its own row right above the first part; hidden when the tab has fewer than two parts
 const allRow = $("allRow"), alleBtn = $("alleBtn");
 function syncAll(){
@@ -701,6 +703,7 @@ function syncAll(){
   const mrk = view$.querySelector(".mrk");
   if(mrk) mrk.append(allRow); else if(secs.length) secs[0].before(allRow);
   $("editDone").parentElement.hidden = !edit;
+  syncNull();
 }
 function sect(id, title, n, body, lvl){
   const open = !shut.has(id), H = lvl === 3 ? "h3" : "h2";
@@ -718,7 +721,7 @@ function vSerier(){
     <div class="hl" data-go="oversikt:ov-ny"><b>${newSeasons().length}</b><span>Ny sesong på serier du har sett</span></div></div>`;
   h += `<div class="controls"><select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
     <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select>
-    </div>${resetBtn(["tj","st","so"])}` + merkRow();
+    </div>${resetBtn(["tj","st","so"], true)}` + merkRow();
   if(edit) h += `<div class="acts" style="margin-bottom:4px"><button class="btn pri" data-a="ny">Legg til serie</button></div>`;
   h += sect("now", "Ser nå", now.length, now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`, 2);
   const groups = [["date","Bekreftet, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"]];
@@ -768,7 +771,7 @@ function vFerdig(){
   const seasons = data.ferdig.reduce((t,f) => t + nS(f), 0);
   let h = `<div class="sum"><div class="hl" data-go="fe-liste"><b>${data.ferdig.length}</b><span>Serier sett</span></div><div data-go="fe-liste"><b>${seasons}</b><span>Sesonger</span></div></div>`;
   h += `<div class="controls"><select class="ctl${F.fv ? " on" : ""}" data-k="fv" aria-label="Status">${opt("","Alle statuser",F.fv)}${opt("ny","Med ny sesong",F.fv)}${opt("notv","Uten TVmaze",F.fv)}</select>
-    </div>${resetBtn(["fv","fs"])}` + merkRow();
+    </div>${resetBtn(["fv","fs"], true)}` + merkRow();
   if(!list.length) return h + `<div class="empty">Ingen treff.</div>`;
   let last = "", body = "";
   list.forEach(f => { const L = /^[0-9]/.test(f.t) ? "0–9" : f.t.charAt(0).toUpperCase();
@@ -789,7 +792,7 @@ function vTopp(){
   if(away.length) h += `<p class="note" style="margin:0 0 10px">Står i Serier nå til alle sesongene er sett, og kommer da tilbake hit: ${away.map(s => `${esc(s.t)} (plass ${s.topp.n})`).join(", ")}.</p>`;
   h += `<div class="controls"><select class="ctl${F.tl ? " on" : ""}" data-k="tl" aria-label="Land">${opt("","Alle land",F.tl)}${Object.keys(count(T, s => lands(s.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.tl)).join("")}</select>
     <select class="ctl${F.tv2 ? " on" : ""}" data-k="tv2" aria-label="Status">${opt("","Alle statuser",F.tv2)}${opt("ny","Med ny sesong",F.tv2)}${opt("notv","Uten TVmaze",F.tv2)}</select>
-    </div>${resetBtn(["tl","tg","tv2"])}` + merkRow();
+    </div>${resetBtn(["tl","tg","tv2"], true)}` + merkRow();
   h += sect("tp-liste", "Serier", list.length, list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${T.indexOf(s) + 1}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div>${(ns => ns && MV.ny ? `<div class="tags" style="margin-top:3px"><span class="tag hl">${esc(ns.txt)}</span></div>` : "")(newSeason(s))}${s.tv || !MV.tv ? "" : `<div class="tags" style="margin-top:3px"><span class="tag">Uten TVmaze</span></div>`}</div><span class="r">S1${s.s > 1 ? "-" + s.s : ""} · ${s.ep} ep.<br>${esc(s.tid)}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
   if(list.length) h += sect("tp-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`, 2);
   return h;
@@ -819,7 +822,14 @@ function vMusikk(kind){
   return h;
 }
 /* «Nullstill filtre» tømmer også søket */
-function resetBtn(keys){ keys = [...keys, "gq"]; return keys.some(k => F[k]) ? `<div class="nullrow"><button class="btn" data-a="nullstill" data-keys="${keys.join(",")}">Nullstill filtre</button></div>` : ""; }
+/* «Nullstill alt» gjelder bare fanen den står i: søket, fanens filtre og sortering, avkrysningene (seriefanene) og seksjonene på fanen,
+   tilbake slik de var da siden åpnet. Knappen vises når noe av dette er endret (syncNull) */
+function resetBtn(keys, mv){ return `<div class="nullrow" id="nullRow" data-keys="${[...keys, "gq"].join(",")}"${mv ? " data-mv" : ""} hidden><button class="btn" data-a="nullstill">Nullstill alt</button></div>`; }
+const tabSecs = () => [...view$.querySelectorAll(".sec[data-sec]")].map(x => x.dataset.sec);
+function syncNull(){
+  const r = $("nullRow"); if(!r) return;
+  r.hidden = !(r.dataset.keys.split(",").some(k => F[k]) || ("mv" in r.dataset && !(MV.tv && MV.ny)) || tabSecs().some(id => shut.has(id) !== SHUT0.has(id)));
+}
 
 /* Fanelinja ruller sidelengs på telefon: valgt fane rulles inn så den alltid synes */
 function showTab(){
@@ -1047,7 +1057,10 @@ view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; if(F[k]) openSecs(FLIST[k] || [view + "-liste"]); else render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
-    if(a.dataset.a === "nullstill"){ const ks = a.dataset.keys.split(","); ks.forEach(k => F[k] = ""); if(ks.includes("so")) store.set("mfs-sort", ""); render(); }
+    if(a.dataset.a === "nullstill"){ const r = $("nullRow"), ks = r.dataset.keys.split(","); ks.forEach(k => F[k] = ""); if(ks.includes("so")) store.set("mfs-sort", "");
+      if("mv" in r.dataset){ MV.tv = MV.ny = true; store.set("mfs-merker", MV); }
+      back = null; sokVis = false; render();   /* first the filters, so every section of the tab is drawn, then the sections */
+      tabSecs().forEach(id => SHUT0.has(id) ? shut.add(id) : shut.delete(id)); render(); }
     else if(a.dataset.a === "tilvent") doTilVent(a.dataset.k, a.dataset.t);
     else if(a.dataset.a === "endresett") doEndreSett(a.dataset.k, a.dataset.t);
     else if(a.dataset.a === "sett") doSett(i); else if(a.dataset.a === "start") doStart(i); else if(a.dataset.a === "endre") doEndre(i); else if(a.dataset.a === "ny") doEndre(null);

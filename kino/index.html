@@ -76,7 +76,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 #q:focus{border-color:var(--chip-ink);outline:none}
 .checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 2px 12px;font-size:.88rem;color:var(--muted)}
 .checks label{display:flex;align-items:center;gap:6px;cursor:pointer}
-/* «Nullstill filtre» vises når minst ett filter er i bruk */
+/* «Nullstill alt» vises når noe er endret fra slik siden åpnes: søk, filtre, sortering, dag eller åpen «Nytt siden sist» */
 .nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .nullrow[hidden]{display:none}
 .resetf{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:600 .88rem var(--body)}
@@ -345,7 +345,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
     <label><input type="checkbox" id="hideSpecial"> Skjul seniorkino og babykino</label>
     <label><input type="checkbox" id="scored"> Bare filmer med score</label>
   </div>
-  <div class="nullrow" id="resetRow" hidden><button type="button" class="resetf" id="resetf">Nullstill filtre</button></div>
+  <div class="nullrow" id="resetRow" hidden><button type="button" class="resetf" id="resetf">Nullstill alt</button></div>
 
   <p class="count" id="count"></p>
   <div class="thead" id="thead">
@@ -386,7 +386,7 @@ const REPO = "TAVeisten/TAVeisten.github.io", WF = "kino.yml", FILE = "kino/data
 const $ = id => document.getElementById(id);
 const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
                 set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
-let data = null, day = null, dir = 1;
+let data = null, day = null, dir = 1, firstDay = null;
 const DEFDIR = {imdb:-1, crit:-1, aud:-1};
 const SPECIAL = /seniorkino|babykino/i;
 
@@ -416,7 +416,8 @@ function renderDays(){
   const today = osloNow().date, set = new Set();
   data.films.forEach(f => f.shows.forEach(s => { if(s.d >= today) set.add(s.d); }));
   const list = [...set].sort();
-  if(!day || !set.has(day)) day = list[0] || today;
+  firstDay = list[0] || today;
+  if(!day || !set.has(day)) day = firstDay;
   const first = list.slice(0, 7), rest = list.slice(7);
   $("days").innerHTML = first.map(d => { const [a,b] = dayLabel(d, today); return `<button type="button" class="day" data-d="${d}" aria-pressed="${d===day}"><b>${esc(a)}</b> ${esc(b)}</button>`; }).join("")
     + (rest.length ? `<select class="day more" id="more" aria-label="Flere dager"><option value="">Flere dager</option>${rest.map(d => { const [a,b] = dayLabel(d, today); return `<option value="${d}">${esc(a)} ${esc(b)}</option>`; }).join("")}</select>` : "");
@@ -447,8 +448,9 @@ function short(n){ if(n == null || n === "") return ""; let plus = "";
 
 /* Standard for filtrene: søk tomt, alle sjangre, alle filmer, hele dagen, «Skjul visninger som har startet» på, de to andre av */
 function filtersOn(){ return $("q").value.trim() !== "" || $("genre").value !== "" || $("age").value !== "99" || $("when").value !== ""
-  || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked || $("sort").value !== "time" || dir !== 1; }
-function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; $("sort").value="time"; dir=1; saveCtl(); render(); }
+  || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked || $("sort").value !== "time" || dir !== 1 || day !== firstDay || $("news").classList.contains("open"); }
+function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; $("sort").value="time"; dir=1; day=firstDay; renderDays(); saveCtl();
+  const nb = $("news"); nb.querySelectorAll("details[open]").forEach(d => d.open = false); if(nb.classList.contains("open")) togNews(); render(); }
 
 function render(){
   if(!data) return;
@@ -488,7 +490,7 @@ function render(){
 
   $("count").textContent = rows.length ? `${rows.length} ${rows.length===1?"film":"filmer"}` : "";
   if(!rows.length){
-    $("list").innerHTML = `<div class="empty">Ingen filmer passer med søket og filtrene for denne dagen.<br><button type="button" id="reset">Nullstill søk og filtre</button></div>`;
+    $("list").innerHTML = `<div class="empty">Ingen filmer passer med søket og filtrene for denne dagen.<br><button type="button" id="reset">Nullstill alt</button></div>`;
     $("reset").onclick = resetFilters;
     return;
   }
@@ -603,7 +605,7 @@ function renderNews(){
 function fitNews(){ const box = $("news"), body = $("newsBody"), more = $("newsMore");
   if(box.classList.contains("open")){ more.hidden = false; return; }
   more.hidden = !(body.querySelector(".ns,.nw-when") || body.scrollHeight > body.clientHeight + 1); }
-function togNews(){ const box = $("news"), o = box.classList.toggle("open"); box.setAttribute("aria-expanded", String(o)); $("newsMore").textContent = o ? "Vis mindre" : "Vis alt"; fitNews(); }
+function togNews(){ const box = $("news"), o = box.classList.toggle("open"); box.setAttribute("aria-expanded", String(o)); $("newsMore").textContent = o ? "Vis mindre" : "Vis alt"; fitNews(); $("resetRow").hidden = !filtersOn(); }
 // Collapsed to two lines by default; a tap in the open box closes it, a tap inside an open dropdown closes only that dropdown
 $("news").addEventListener("click", e => { const box = $("news"); if(box.classList.contains("open") && !e.target.closest(".nm") && (!__tapShut(e.target) || e.target.closest(".nx details[open]"))) return; togNews(); if(!box.classList.contains("open")) __shutView(box); });
 $("news").addEventListener("keydown", e => { if(e.target !== $("news")) return; if(e.key === "Enter" || e.key === " "){ e.preventDefault(); togNews(); } });

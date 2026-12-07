@@ -747,7 +747,7 @@ function renderAar(){
   document.getElementById("aarTab").innerHTML = h;
 }
 function renderTopp(){
-  document.getElementById("tNull").innerHTML = state.toppQ || state.toppAar !== "alle" || state.toppArt !== "B" || state.sortStor !== "r+" || state.sortFlest !== "r+" ? '<button type="button" id="tReset">Nullstill filtre</button>' : '';
+  document.getElementById("tNull").innerHTML = state.toppQ || state.toppAar !== "alle" || state.toppArt !== "B" || state.sortStor !== "r+" || state.sortFlest !== "r+" || state.stor !== 10 || state.flest !== 10 ? '<button type="button" id="tReset">Nullstill alt</button>' : '';
   var f = state.toppArt, y = state.toppAar, rows = rowsOf(y).filter(function(r){ return f === "B" || r[1] === f; });
   var stor = rows.filter(function(r){ return !IGN[key(r)]; }).sort(function(a,b){ return b[2]-a[2] || (a[0] < b[0] ? -1 : 1); }).map(function(r,i){ return [r, i+1]; });
   // Navnesøk: filtrerer hele rangeringen, men beholder plassnummeret
@@ -828,7 +828,7 @@ function renderFangster(){
   document.getElementById("fSum").innerHTML = '<span class="l1"><b>' + nf0.format(ok.length) + '</b> fisk<span class="wd"> (' + nf0.format(nl) + ' laks, ' + nf0.format(ns) + ' sjøørret)</span> · <b>' + nf0.format(kg) + '</b> kg' +
     (ok.length ? ' · snitt <b>' + nf2.format(kg / ok.length) + '</b>' : '') + '</span>' +
     (ut ? '<span>' + ut + ' tatt ut (overstreket)</span>' : '');
-  document.getElementById("fNull").innerHTML = fState.q || fState.aar || fState.art || fState.red || fState.sort !== "d-" ? '<button type="button" id="fReset">Nullstill filtre</button>' : '';
+  document.getElementById("fNull").innerHTML = fState.q || fState.aar || fState.art || fState.red || fState.sort !== "d-" || fState.vis !== 10 ? '<button type="button" id="fReset">Nullstill alt</button>' : '';
   function th(k, label, cls){ var on = fState.sort[0] === k; return '<th class="s ' + (cls||"") + (on ? " on" : "") + '" data-s="' + k + '">' + label + (on ? (fState.sort[1] === "+" ? " ▲" : " ▼") : '<span class="sa"> ⇅</span>') + '</th>'; }
   var h = '<tr>' + th("d","Dato","d") + th("n","Navn","nm") + th("f","Art","wide") + th("r","Redskap","wide") + th("k","Kg") + '</tr>';
   rows.slice(0, fState.vis).forEach(function(o){ var r = o.r;
@@ -864,7 +864,7 @@ document.addEventListener("click", function(e){
     if (!pn.closest("#fTab")) { openSec("fangster"); document.getElementById("fangster").scrollIntoView(); } return; }
   var fm = e.target.closest(".more[data-f]");
   if (fm) { fState.vis = +fm.dataset.n; renderFangster(); if (fState.vis === 10) document.getElementById("fangster").scrollIntoView(); return; }
-  if (e.target.id === "tReset") { document.getElementById("toppQ").value = ""; document.getElementById("toppAar").value = "alle"; state.toppQ = ""; state.toppAar = "alle"; state.toppArt = "B"; state.sortStor = state.sortFlest = "r+"; segs(); syncX(); renderTopp(); return; }
+  if (e.target.id === "tReset") { document.getElementById("toppQ").value = ""; document.getElementById("toppAar").value = "alle"; state.toppQ = ""; state.toppAar = "alle"; state.toppArt = "B"; state.sortStor = state.sortFlest = "r+"; state.stor = state.flest = 10; segs(); syncX(); renderTopp(); return; }
   if (e.target.id === "fReset") { ["fQ","fAar","fArt","fRed"].forEach(function(id){ document.getElementById(id).value = ""; }); fState.q = fState.aar = fState.art = fState.red = ""; fState.sort = "d-"; document.getElementById("fSort").value = "d-"; setF("vis", 10); return; }
   // En utvidet fangstliste lukkes igjen (tilbake til 10) når du trykker i den
   if (e.target.closest("#fTab td") && fState.vis > 10) { fState.vis = 10; renderFangster(); document.getElementById("fangster").scrollIntoView(); return; }

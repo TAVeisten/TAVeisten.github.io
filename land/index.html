@@ -405,7 +405,7 @@ function render(){
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>
       <select class="ctl" data-k="so" aria-label="Sortering"><option value="del"${F.so === "del" ? " selected" : ""}>Per verdensdel</option><option value="navn"${F.so === "navn" ? " selected" : ""}>Alfabetisk</option></select>
     </div>`;
-  if(F.q || F.del || F.type || F.so !== "del") lb += `<div class="nullrow"><button class="btn" type="button" data-a="nullstill">Nullstill filtre</button></div>`;
+  lb += `<div class="nullrow" id="nullRow" hidden><button class="btn" type="button" data-a="nullstill">Nullstill alt</button></div>`;
   lb += `<p class="listhint">Trykk på et land for å se det på kartet.</p>`;
   const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${F.so === "navn" ? `<span class="ld">${esc(x.del)}</span>` : ""}${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
   if(!hits.length) lb += `<p class="empty">Ingen land passer til filteret.</p>`;
@@ -424,6 +424,13 @@ function render(){
   markMap();
   if(ak){ const el = $("view").querySelector(`[data-k="${ak}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
   window.scrollTo(0, y);
+  syncNull();
+}
+/* «Nullstill alt»: søk, filtre, sortering, seksjonene, valgt land og kartzoom tilbake slik siden er første gang den åpnes.
+   Knappen vises når noe av dette er endret */
+function syncNull(){
+  const r = $("nullRow"); if(!r) return;
+  r.hidden = !(F.q || F.del || F.type || F.so !== "del" || shut.size || valgt || (map && map.getZoom() > homeZ + .05));
 }
 const tipFor = x => `<b>${esc(x.navn)}</b> · ${esc(x.del)} · ${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}`;
 /* Trykk på et land i lista: kartet åpnes, zoomer til landet og markerer det */
@@ -460,7 +467,7 @@ view$.addEventListener("click", e => {
     return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
-    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; F.so = "del"; store.set("land-sort", "del"); render(); }
+    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; F.so = "del"; store.set("land-sort", "del"); shut.clear(); store.set("land-lukket", []); valgt = ""; render(); home(); syncNull(); }
     else if(a.dataset.a === "ny") dialog(null);
     else if(a.dataset.a === "endre") dialog(a.dataset.k);
     return; }
@@ -475,7 +482,7 @@ function toggleSec(s){
   const id = s.dataset.sec, open = !s.classList.contains("open");
   s.classList.toggle("open", open); s.firstElementChild.setAttribute("aria-expanded", String(open));
   if(open) shut.delete(id); else shut.add(id);
-  store.set("land-lukket", [...shut]);
+  store.set("land-lukket", [...shut]); syncNull();
   if(open && id === "kart" && map){ map.invalidateSize(); if(map.getZoom() <= homeZ + .05) home(); }
   $("alleBtn").textContent = shut.size ? "Åpne alle" : "Lukk alle";
   if(!open && s.getBoundingClientRect().top < 0) s.scrollIntoView({block:"start"});
@@ -519,6 +526,7 @@ function mapBox(){
 function home(){ if(!map) return; map.invalidateSize(); homeZ = map.getBoundsZoom(HOME); map.setMinZoom(homeZ); map.fitBounds(HOME, {animate:false}); }
 function onZoom(){
   if(!map) return;
+  syncNull();
   const zoomed = map.getZoom() > homeZ + .05;
   /* Med hele verden synlig ruller siden med én finger; når kartet er forstørret flytter én finger kartet */
   if(zoomed) map.dragging.enable(); else map.dragging.disable();
