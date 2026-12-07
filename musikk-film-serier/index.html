@@ -104,18 +104,23 @@ input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appea
 .sum>[data-go]{cursor:pointer}
 .sum>[data-go]:hover{filter:brightness(.97)}
 .sum b{display:block;font-size:1.6rem;line-height:1.1;font-weight:800}
-.sum span{display:block;color:var(--ink);font-size:17px;font-weight:600;line-height:1.25;margin-top:2px}
+.sum span{display:block;color:var(--ink);font-size:var(--lab);font-weight:600;line-height:1.25;margin-top:2px}
 .sum small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
 .sum .hl{background:var(--hl);border-color:var(--hl-line)}
 .sum .hl b,.sum .hl span,.sum .hl small{color:var(--hl-ink)}
 
-h2{font-weight:800;font-size:16px;line-height:1.1;letter-spacing:-.01em;margin:26px 0 10px}
+/* Boksoverskriftene er så store som de kan bli på én linje på mobil, og listeoverskriftene på samme fane er mindre */
+:root{--lab:22px}
+#view[data-v="oversikt"],#view[data-v="toppserier"]{--lab:20.5px}
+#view[data-v="filmer"]{--lab:17px}
+#view[data-v="serier"]{--lab:19px}
+h2{font-weight:800;font-size:calc(var(--lab) - 1px);line-height:1.1;letter-spacing:-.01em;margin:26px 0 10px}
 h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sh{cursor:pointer;display:flex;align-items:baseline;gap:6px;user-select:none;-webkit-user-select:none}
 .sh::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.8em;transition:transform .15s}
 .sec:not(.open)>.sh::after{transform:rotate(-90deg)}
 .sec:not(.open)>.sb{display:none}
-h3.sh.sub{font-weight:800;font-size:15px;line-height:1.15;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);color:var(--ink)}
+h3.sh.sub{font-weight:800;font-size:calc(var(--lab) - 2px);line-height:1.15;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);color:var(--ink)}
 .sh:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px;border-radius:4px}
 
 /* Seriekort */
@@ -860,6 +865,7 @@ function render(){
   const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
   const gq = $("gq"); if(gq.value !== F.gq) gq.value = F.gq;
   gq.classList.toggle("on", !!F.gq); $("gqX").hidden = !F.gq;
+  v.dataset.v = sokNå() ? "sok" : view;
   v.innerHTML = sokNå() ? treffVis() : (view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view));
   $("nyttTop").innerHTML = nyttBox();
   syncAll(); showTab();
@@ -1083,8 +1089,8 @@ view$.addEventListener("click", e => {
     else if(a.dataset.a === "sett") doSett(i); else if(a.dataset.a === "start") doStart(i); else if(a.dataset.a === "endre") doEndre(i); else if(a.dataset.a === "ny") doEndre(null);
     return; }
   /* En åpen nedtrekksboks eller seksjon lukkes når du trykker inni den, også i lister og grafer som bare viser tall (ikke på lenker, knapper, felt eller i grafer du kan trykke i) */
-  if(e.target.closest("a,button,input,select,label,.chart.act")) return;
-  const d = e.target.closest("details[open]"); if(d && !e.target.closest("summary")){ d.open = false; return; }
+  if(e.target.closest("a,button,input,select,label,summary,.chart.act")) return;
+  const d = e.target.closest("details[open]"); if(d){ d.open = false; return; }
   const sec = e.target.closest(".sec.open"); if(sec) toggleSec(sec);
 });
 /* «Nytt siden sist» står over fanene: samme trykk som i lista under */
