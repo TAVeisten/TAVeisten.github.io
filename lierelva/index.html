@@ -193,7 +193,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .sum b{color:var(--ink)}
 .nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .nullrow:empty{display:none}
-#fReset{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:600 .88rem var(--body)}
+#fReset,#tReset{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:600 .88rem var(--body)}
 #fTab th.s,#topp th.s{cursor:pointer;user-select:none;white-space:nowrap}
 #fTab th.s.on,#topp th.s.on{color:var(--accent)}
 /* Alle kolonner kan sorteres: grå ⇅ viser det, valgt kolonne får blå ▲/▼ (som Kinoprogram Drammen) */
@@ -328,6 +328,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
     <h2>Topplister</h2>
     <p class="sub">Største fisk og fiskerne med flest fisk.</p>
     <div class="controls"><span class="sw tq"><input type="search" id="toppQ" placeholder="Søk etter navn …" autocomplete="off" aria-label="Søk etter navn i topplistene"><button type="button" class="sx" aria-label="Tøm søket" hidden>×</button></span><select id="toppAar" aria-label="Velg år"></select><div class="seg" data-key="toppArt"></div></div>
+    <div class="nullrow" id="tNull"></div>
     <div class="grid2">
       <div class="box"><h3 class="th3">Største fisk<span class="resetTop" data-list="stor"></span></h3><p class="hits" id="hitStor" hidden></p><table id="toppStor"></table><div class="moreRow" data-list="stor"></div></div>
       <div class="box"><h3 class="th3">Flest fisk<span class="resetTop" data-list="flest"></span></h3><p class="hits" id="hitFlest" hidden></p><table id="toppFlest"></table><div class="moreRow" data-list="flest"></div></div>
@@ -746,6 +747,7 @@ function renderAar(){
   document.getElementById("aarTab").innerHTML = h;
 }
 function renderTopp(){
+  document.getElementById("tNull").innerHTML = state.toppQ || state.toppAar !== "alle" || state.toppArt !== "B" ? '<button type="button" id="tReset">Nullstill filtre</button>' : '';
   var f = state.toppArt, y = state.toppAar, rows = rowsOf(y).filter(function(r){ return f === "B" || r[1] === f; });
   var stor = rows.filter(function(r){ return !IGN[key(r)]; }).sort(function(a,b){ return b[2]-a[2] || (a[0] < b[0] ? -1 : 1); }).map(function(r,i){ return [r, i+1]; });
   // Navnesøk: filtrerer hele rangeringen, men beholder plassnummeret
@@ -862,6 +864,7 @@ document.addEventListener("click", function(e){
     if (!pn.closest("#fTab")) { openSec("fangster"); document.getElementById("fangster").scrollIntoView(); } return; }
   var fm = e.target.closest(".more[data-f]");
   if (fm) { fState.vis = +fm.dataset.n; renderFangster(); if (fState.vis === 10) document.getElementById("fangster").scrollIntoView(); return; }
+  if (e.target.id === "tReset") { document.getElementById("toppQ").value = ""; document.getElementById("toppAar").value = "alle"; state.toppQ = ""; state.toppAar = "alle"; state.toppArt = "B"; segs(); syncX(); renderTopp(); return; }
   if (e.target.id === "fReset") { ["fQ","fAar","fArt","fRed"].forEach(function(id){ document.getElementById(id).value = ""; }); fState.q = fState.aar = fState.art = fState.red = ""; setF("vis", 10); return; }
   // En utvidet fangstliste lukkes igjen (tilbake til 10) når du trykker i den
   if (e.target.closest("#fTab td") && fState.vis > 10) { fState.vis = 10; renderFangster(); document.getElementById("fangster").scrollIntoView(); return; }
