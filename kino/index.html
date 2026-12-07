@@ -106,7 +106,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .sortwrap{display:flex;gap:6px;min-width:0;grid-column:span 2}
 .sortwrap select{flex:1;min-width:0}
 .dir{flex:none;width:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;font-size:1rem}
-/* Nytt siden sist: samme boks som «Nytt i dag» i Konsertkalender Norge – to linjer lukket, trykk for å åpne;
+/* Nytt siden sist: to linjer lukket (overskrift + én linje), trykk for å åpne;
    de to første delene vises i sin helhet, resten er egne nedtrekkslister med én felles «Åpne alle»-knapp */
 .news{background:var(--card);border:1px solid var(--line);padding:10px 12px 10px 14px;border-radius:8px;font-size:14px;line-height:1.4;cursor:pointer;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 12px}
 .news[hidden]{display:none}
@@ -115,7 +115,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .news.open .nl{margin-bottom:4px}
 .news:hover{border-color:var(--muted)}
 .news:focus-visible{outline:2px solid var(--chip-ink);outline-offset:2px}
-.news:not(.open) .nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.news:not(.open) .nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden}
 .news:not(.open) .ns,.news:not(.open) .nw-when{display:none}
 .news .nh{font-weight:600}
 .news.open{display:block;cursor:default}
@@ -598,7 +598,7 @@ function renderNews(){
     ds.forEach(d => d.addEventListener("toggle", sync)); sync(); }
   fitNews();
 }
-// «Vis alt» shows when there is more than the two-line headline
+// «Vis alt» shows when there is more than the one-line headline
 function fitNews(){ const box = $("news"), body = $("newsBody"), more = $("newsMore");
   if(box.classList.contains("open")){ more.hidden = false; return; }
   more.hidden = !(body.querySelector(".ns,.nw-when") || body.scrollHeight > body.clientHeight + 1); }
