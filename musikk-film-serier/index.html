@@ -637,7 +637,7 @@ function info(s){
   }
   /* I Venter på står status i gruppeoverskriften, så merket viser bare datoen */
   const n = nextInfo(s, x, Math.min(...s.sn));
-  return {k:n.k, d:n.d, tags: n.k === "date" ? [[n.tag[0].replace(" bekreftet · ", " "), n.tag[1], "ny"]] : []};
+  return {k:n.k, d:n.d, tags: n.k === "date" ? [[n.tag[0].replace(" bekreftet · ", " "), n.tag[1]]] : []};
 }
 
 /* ---------- visning ---------- */
