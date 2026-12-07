@@ -1,23 +1,206 @@
 {
- "updated": "2026-12-06T15:43:12+01:00",
+ "updated": "2026-12-07T18:35:15+01:00",
  "cinema": "Drammen kino",
  "source": "https://www.nfkino.no/kino/drammen-kino?city=drammen",
  "changes": {
-  "at": "2026-12-06T15:43:12+01:00",
-  "since": "2026-12-05T15:44:03+01:00",
+  "at": "2026-12-07T18:35:15+01:00",
+  "since": "2026-12-06T15:43:12+01:00",
   "newFilms": [
    {
-    "title": "The Holiday (2006)",
-    "first": "2026-12-20 18:00",
+    "title": "Mysteriepakken",
+    "first": "2026-12-11 15:30",
+    "n": 5
+   },
+   {
+    "title": "I Play Rocky",
+    "first": "2026-12-11 20:50",
+    "n": 2
+   },
+   {
+    "title": "Sangen fra skogene",
+    "first": "2026-12-15 11:30",
+    "n": 1
+   },
+   {
+    "title": "Wicker",
+    "first": "2026-12-20 17:50",
     "n": 1
    }
   ],
   "newShows": [
    {
+    "title": "You Can See Everything",
+    "n": 7,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15"
+    ]
+   },
+   {
+    "title": "2 Aile Arasinda",
+    "n": 2,
+    "days": [
+     "2026-12-10",
+     "2026-12-12"
+    ]
+   },
+   {
+    "title": "Focker In-Law",
+    "n": 6,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15"
+    ]
+   },
+   {
+    "title": "Paper Tiger",
+    "n": 1,
+    "days": [
+     "2026-12-12"
+    ]
+   },
+   {
+    "title": "Violent Night 2",
+    "n": 6,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-17",
+     "2026-12-21"
+    ]
+   },
+   {
+    "title": "Wild Horse Nine",
+    "n": 10,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-20"
+    ]
+   },
+   {
+    "title": "Markens grøde",
+    "n": 1,
+    "days": [
+     "2026-12-15"
+    ]
+   },
+   {
+    "title": "Pensjonskuppet",
+    "n": 5,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14"
+    ]
+   },
+   {
+    "title": "Velkommen til familien",
+    "n": 4,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-16"
+    ]
+   },
+   {
+    "title": "Asterix: Kongeriket Nubia",
+    "n": 5,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15"
+    ]
+   },
+   {
     "title": "Julenissens verksted",
+    "n": 16,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-17",
+     "2026-12-20",
+     "2026-12-21"
+    ]
+   },
+   {
+    "title": "Hexe: det magiske riket",
+    "n": 7,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15"
+    ]
+   },
+   {
+    "title": "The Hunger Games: Sunrise on the Reaping",
+    "n": 9,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16"
+    ]
+   },
+   {
+    "title": "Ebenezer",
+    "n": 8,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-17",
+     "2026-12-20"
+    ]
+   },
+   {
+    "title": "Katten med hatten",
+    "n": 5,
+    "days": [
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-20"
+    ]
+   },
+   {
+    "title": "Reisen til Julestjernen",
     "n": 1,
     "days": [
      "2026-12-20"
+    ]
+   },
+   {
+    "title": "The Fix",
+    "n": 1,
+    "days": [
+     "2026-12-14"
     ]
    },
    {
@@ -28,24 +211,27 @@
     ]
    },
    {
-    "title": "Dune: Part Three",
-    "n": 4,
+    "title": "Kalėdų nelaukiant",
+    "n": 1,
     "days": [
-     "2026-12-20"
+     "2026-12-14"
+    ]
+   },
+   {
+    "title": "Dune: Part Three",
+    "n": 7,
+    "days": [
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-21"
     ]
    },
    {
     "title": "Avengers: Doomsday",
-    "n": 7,
+    "n": 8,
     "days": [
-     "2026-12-20"
-    ]
-   },
-   {
-    "title": "Jul med Astrid Lindgren",
-    "n": 1,
-    "days": [
-     "2026-12-20"
+     "2026-12-16",
+     "2026-12-21"
     ]
    }
   ],
@@ -55,8 +241,23 @@
     "diffs": [
      [
       "IMDb",
-      4.9,
-      6.2
+      6.2,
+      6.5
+     ]
+    ]
+   },
+   {
+    "title": "Focker In-Law",
+    "diffs": [
+     [
+      "IMDb",
+      6.3,
+      6.4
+     ],
+     [
+      "Kritikere",
+      38,
+      37
      ]
     ]
    },
@@ -64,29 +265,9 @@
     "title": "Violent Night 2",
     "diffs": [
      [
-      "IMDb",
-      6.2,
-      6.4
-     ],
-     [
-      "Kritikere",
-      41,
-      43
-     ],
-     [
       "Publikum",
-      73,
-      79
-     ]
-    ]
-   },
-   {
-    "title": "Hexe: det magiske riket",
-    "diffs": [
-     [
-      "Publikum",
-      89,
-      90
+      79,
+      81
      ]
     ]
    },
@@ -95,8 +276,18 @@
     "diffs": [
      [
       "IMDb",
-      6.8,
-      6.4
+      6.4,
+      6.5
+     ]
+    ]
+   },
+   {
+    "title": "Hexe: det magiske riket",
+    "diffs": [
+     [
+      "Publikum",
+      90,
+      89
      ]
     ]
    },
@@ -105,8 +296,18 @@
     "diffs": [
      [
       "IMDb",
-      null,
-      9.4
+      9.4,
+      9.2
+     ]
+    ]
+   },
+   {
+    "title": "Kalėdų nelaukiant",
+    "diffs": [
+     [
+      "IMDb",
+      5.0,
+      5.6
      ]
     ]
    },
@@ -115,678 +316,21 @@
     "diffs": [
      [
       "IMDb",
-      null,
-      7.8
+      7.8,
+      8.7
      ]
     ]
    }
   ],
-  "gone": [
-   {
-    "title": "I Play Rocky"
-   },
-   {
-    "title": "Mysteriepakken"
-   }
-  ],
+  "gone": [],
   "ended": [
    {
-    "title": "A talent for murder",
-    "last": "2026-12-05"
-   },
-   {
-    "title": "Dr. Seuss' How The Grinch Stole Christmas (2000)",
-    "last": "2026-12-05"
+    "title": "Home Alone",
+    "last": "2026-12-06"
    }
   ]
  },
  "films": [
-  {
-   "id": "ebenezer",
-   "title": "Ebenezer",
-   "url": "https://www.nfkino.no/film/ebenezer?city=drammen",
-   "len": 115,
-   "age": "12 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002085-1000034652.jpg?itok=0aJSEiwv",
-   "shows": [
-    {
-     "d": "2026-12-06",
-     "t": "17:20",
-     "room": "Sal 6",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/929c260c-92c9-4dd8-943c-e4ef87f8cd5f",
-     "avail": null
-    },
-    {
-     "d": "2026-12-06",
-     "t": "20:30",
-     "room": "Sal 3",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/51a98f76-118c-411a-954c-096439439fa2",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "17:50",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/3ca8e087-05ff-457d-a4a5-f811ca544606",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-08",
-     "t": "18:00",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/138eea6b-97bc-4af5-ab16-990ee739144b",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-09",
-     "t": "18:00",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/3d4085f7-9e30-4c10-b246-714caf0d122d",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "12:00",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Babykino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/90e26b03-4552-4b7f-b77a-386854c61e6b",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "18:00",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/1af56ef6-0360-4a68-ae46-6be9fe4f6ea9",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-10",
-   "endsSoon": null,
-   "genre": [
-    "Drama",
-    "Sort komedie",
-    "Fantasy"
-   ],
-   "orig": "Ebenezer",
-   "director": "Ti West",
-   "actors": [
-    "Andrea Riseborough",
-    "Johnny Depp",
-    "Daisy Ridley",
-    "Tramell Tillman",
-    "Rubert Grint",
-    "Ian McKellen"
-   ],
-   "lang": "EN",
-   "about": "En tolkning av Charles Dickens' klassiske eventyr",
-   "plot": "En spennende spøkelseshistorie basert på Charles Dickens' klassiske julefortelling om Ebenezer Scrooge. Johnny Depp gjør comeback i rollen som den sure og gniene Scrooge, hvis uskikkelige atferd blir konfrontert av tre spøkelser som representerer hans fortid, nåtid og fremtid.",
-   "premiere": "13 november",
-   "imdb": {
-    "id": "tt38773219",
-    "rating": 7.2,
-    "votes": 19930
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/ebenezer_2026",
-    "critics": 55,
-    "criticsCount": 173,
-    "audience": 90,
-    "audienceCount": "2,500+ Verified Ratings"
-   }
-  },
-  {
-   "id": "wild-horse-nine",
-   "title": "Wild Horse Nine",
-   "url": "https://www.nfkino.no/film/wild-horse-nine?city=drammen",
-   "len": 116,
-   "age": "15 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2026-10/gmnt-e9ae32721e-176680-vst-6adb411219e8f.jpeg?itok=97jh9K3u",
-   "shows": [
-    {
-     "d": "2026-12-06",
-     "t": "17:20",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tekst",
-      "Kinoklubb",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/04990111-c605-4262-99e0-a322e671e8e6",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "11:30",
-     "room": "Sal 6",
-     "tags": [
-      "Norsk tekst",
-      "Seniorkino",
-      "Kinoklubb"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/987564c1-db86-4587-8597-249f8d0282b1",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "21:00",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tekst",
-      "Kinoklubb"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/7ea75c8b-0c13-43a6-888b-8fb02cfe1c97",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-08",
-     "t": "11:30",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tekst",
-      "Kinoklubb",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/2cfe13ed-46a4-4b81-975b-6153fae8ac11",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-08",
-     "t": "18:20",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tekst",
-      "Kinoklubb"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/5392cfae-eb33-4474-b739-c57b3139d8f1",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-09",
-     "t": "20:40",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tekst",
-      "Kinoklubb"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/85769b4a-586a-4f36-b538-2af825ca8b64",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "20:40",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tekst",
-      "Kinoklubb"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/0c19b798-75c8-443b-bacf-2e068e22216e",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-11",
-     "t": "11:30",
-     "room": "Sal 6",
-     "tags": [
-      "Norsk tekst",
-      "Seniorkino",
-      "Kinoklubb"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/6a969543-f271-4c89-864e-2fc34ab854bd",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-11",
-   "endsSoon": null,
-   "genre": [
-    "Drama",
-    "Sort komedie"
-   ],
-   "orig": "Wild Horse Nine",
-   "director": "Martin McDonagh",
-   "actors": [
-    "John Malkovich",
-    "Sam Rockwell",
-    "Tom Waits",
-    "Parker Posey",
-    "Steve Buscemi",
-    "Ailín Salas"
-   ],
-   "lang": null,
-   "about": "Wild Horse Nine er en film av Oscar-vinner Martin McDonagh (The Banshees of Inisherin, Three Billboards Outside Ebbing, Missouri).",
-   "plot": "Kort tid før statskuppet i Chile i 1973 blir CIA-agentene Chris (Malkovich) og Lee (Rockwell) sendt fra Santiago til Påskeøya. De mangeårige partnerne terger hverandre både med sine mørke fortider og med nye konspirasjonsteorier, mens Chris knytter bekjentskap med et par opprørske studenter (di Giralamo og Salas), noe som kan snu hele turen på hodet.",
-   "premiere": "4 desember",
-   "imdb": {
-    "id": "tt15799564",
-    "rating": 8.1,
-    "votes": 32989
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/wild_horse_nine",
-    "critics": 93,
-    "criticsCount": 280,
-    "audience": 92,
-    "audienceCount": "1,000+ Verified Ratings"
-   }
-  },
-  {
-   "id": "hunger-games-sunrise-reaping",
-   "title": "The Hunger Games: Sunrise on the Reaping",
-   "url": "https://www.nfkino.no/film/hunger-games-sunrise-reaping?city=drammen",
-   "len": 158,
-   "age": "12 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001535-1000036416.jpg?itok=_YPJs-6E",
-   "shows": [
-    {
-     "d": "2026-12-06",
-     "t": "17:40",
-     "room": "Sal 1",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/0dae9a7f-1b96-40d3-a0ed-13cea9fea626",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-06",
-     "t": "20:00",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/8da95fa8-4fc8-4b3e-8f24-1232313768de",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "17:40",
-     "room": "Sal 1",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/72af344e-b7e7-4de2-b7ec-9d5531cd8675",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-08",
-     "t": "17:40",
-     "room": "Sal 1",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/dfc49d22-9423-4842-a45e-6a9f71d4f191",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-09",
-     "t": "17:40",
-     "room": "Sal 1",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/be09450f-e0d2-4074-9cf9-1325e08e2022",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "12:00",
-     "room": "Sal 2",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Babykino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/df327f4c-ea9f-4dbc-9608-3e7c1ac198d8",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "17:40",
-     "room": "Sal 1",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/df37e4ab-55a5-4342-8c06-b54ac141340a",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-13",
-     "t": "11:30",
-     "room": "Sal 6",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/d609c4e3-2cd2-4cb8-ab1e-afca6775e2f5",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-13",
-   "endsSoon": null,
-   "genre": [
-    "Action",
-    "Adventure"
-   ],
-   "orig": "The Hunger Games: Sunrise on the Reaping",
-   "director": "Francis Lawrence",
-   "actors": [
-    "Kieran Culkin",
-    "Ralph Fiennes",
-    "Elle Fanning",
-    "Glenn Close",
-    "Ben Wang",
-    "Mckenna Grace"
-   ],
-   "lang": "EN",
-   "about": "HUNGER GAMES er tilbake på arenaen, der den unge Haymitch er valgt ut som Distrikt 12s deltaker til den andre Quarter Quell.",
-   "plot": "SUNRISE ON THE REAPING er den nyeste forhistorien i Hunger Games-sagaen, og utspiller seg 24 år før hendelsene i Katniss Everdeens originale trilogi, noe som plasserer den omtrent fire tiår etter den siste fortellingen The Hunger Games: The Ballad of Songbirds & Snakes. Historien dreier seg om det skjebnesvangre året da Haymitch Abernathy, Katniss' og Peetas fremtidige mentor, blir valgt ut til å delta i den andre Quarter Quell, en begivenhet som drastisk endrer spillereglene for dødslekene. I motsetning til de vanlige to tributtene per distrikt skal hvert distrikt i stedet sende fire, noe som resulterer i 48 deltakere i arenaen – det største antallet i Panems historie, dobbelt så mange ofre og en enda lavere sjanse for overlevelse.",
-   "premiere": "18 november",
-   "imdb": {
-    "id": "tt32558705",
-    "rating": 7.4,
-    "votes": 56116
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/the_hunger_games_sunrise_on_the_reaping",
-    "critics": 67,
-    "criticsCount": 229,
-    "audience": 94,
-    "audienceCount": "5,000+ Verified Ratings"
-   }
-  },
-  {
-   "id": "focker-law",
-   "title": "Focker In-Law",
-   "url": "https://www.nfkino.no/film/focker-law?city=drammen",
-   "len": 105,
-   "age": "Alle",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001367-1000033786.jpg?itok=MXgy4bVW",
-   "shows": [
-    {
-     "d": "2026-12-06",
-     "t": "17:50",
-     "room": "Sal 3",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/e6638b47-db35-44b2-ab22-b682ed2bb7ee",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-06",
-     "t": "21:00",
-     "room": "Sal 1",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/ed074248-854d-49f4-80bd-fb00c49869ef",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "20:30",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/24af8dc3-d4b2-45a9-85aa-2ef6dbfd169b",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-08",
-     "t": "20:40",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/55e665e6-ad78-4dd0-b2dc-bc0d6c4591e1",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-09",
-     "t": "11:30",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/71c8a31f-6844-4daf-b12f-983d3e7fa5a9",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-09",
-     "t": "18:00",
-     "room": "Sal 3",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Strikkekino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/3a4cddc9-9214-4124-8137-86d6c3c186f5",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-09",
-     "t": "21:10",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/2c8618a8-d124-4762-a3e3-a27c8c7152fc",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "11:30",
-     "room": "Sal 3",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/14b78d58-8a5f-4463-9e9b-80a56c4b89ce",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "18:35",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/25e3ba62-e11f-4026-aaf1-a0e5c32af70a",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "21:00",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/ea835ab9-5ee2-40c3-b46a-cd911e97e142",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-10",
-   "endsSoon": null,
-   "genre": [
-    "Komedie"
-   ],
-   "orig": "Focker In-Law",
-   "director": "John Hamburg",
-   "actors": [
-    "Ariana Grande",
-    "Robert De Niro",
-    "Skyler Gisondo",
-    "Owen Wilson",
-    "Beanie Feldstein",
-    "Teri Polo"
-   ],
-   "lang": "EN",
-   "about": "Focker-familien er tilbake!",
-   "plot": "For 26 år siden forsøkte Greg Focker (Ben Stiller) iherdig å bli akseptert inn i familien av den strenge svigerfaren, Jack (Robert De Niro), i Meet the Parents. Familien har vokst siden da, og nå er det Gregs sønn som ønsker å innvie et nytt familiemedlem. Han vil fri til beintøffe Olivia (Ariana Grande), som setter skepsisen igang: en ny runde i familiens løgndetektor står på trappene.",
-   "premiere": "27 november",
-   "imdb": {
-    "id": "tt34966140",
-    "rating": 6.3,
-    "votes": 7243
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/focker_in_law",
-    "critics": 38,
-    "criticsCount": 149,
-    "audience": 86,
-    "audienceCount": "1,000+ Verified Ratings"
-   }
-  },
-  {
-   "id": "2-aile-arasinda",
-   "title": "2 Aile Arasinda",
-   "url": "https://www.nfkino.no/film/2-aile-arasinda?city=drammen",
-   "len": 138,
-   "age": "12 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2026-10/gmnt-aca766f037-19959-vst-6adf3e344f1fb.jpeg?itok=STF3U8Te",
-   "shows": [
-    {
-     "d": "2026-12-06",
-     "t": "18:00",
-     "room": "Sal 2",
-     "tags": [
-      "Org. tale",
-      "Eng. tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/58488605-63cd-410b-a15a-cf0eadeab931",
-     "avail": null
-    },
-    {
-     "d": "2026-12-07",
-     "t": "20:15",
-     "room": "Sal 2",
-     "tags": [
-      "Org. tale",
-      "Eng. tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/086a84bd-a2df-43f5-a47b-3ace60fdee40",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-07",
-   "endsSoon": "2026-12-07",
-   "genre": [],
-   "orig": "2 Aile Arasinda",
-   "director": "Ozan Açıktan",
-   "actors": [
-    "Devin Özgür Çınar",
-    "Devrim Yakut",
-    "Gülse Birsel",
-    "Derya Karadaş",
-    "Demet Evgar",
-    "Şevket Çoruh"
-   ],
-   "lang": null,
-   "about": null,
-   "plot": "In the first film, Fikret (Engin Günaydın) and Solmaz (Demet Evgar) attempted to marry off Emirhan by inventing a traditional, family-oriented background for him, triggering a series of chaotic events in the process. Since then, they have genuinely become a family themselves. However, their newfound peace does not last long. A new and even bigger secret plunges this unconventional family into trouble once again. Caught between two different cultures, lies and far-reaching misunderstandings, Fikret tries to keep the situation under control while battling his own neurotic anxieties. As a result, he once again plunges everyone involved into wonderfully absurd chaos. Featuring the much-loved cast, the unmistakable humour of Gülse Birsel and the proven directorial talent of Ozan Açıktan, “2 Aile Arasında” promises first-class entertainment and a thoroughly enjoyable cinema experience for a broad audience.",
-   "premiere": "4 desember",
-   "imdb": {
-    "id": "tt43350807",
-    "rating": 6.2,
-    "votes": 631
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/in_the_family_2017",
-    "critics": null,
-    "criticsCount": 0,
-    "audience": null,
-    "audienceCount": "Fewer than 50 Ratings"
-   }
-  },
-  {
-   "id": "home-alone-0",
-   "title": "Home Alone",
-   "url": "https://www.nfkino.no/film/home-alone-0?city=drammen",
-   "len": 103,
-   "age": "9 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2025-06/gmnt-cbbd60e4f7-11157-vst-683ffa2269a12.jpeg?itok=uvF0HcDX",
-   "shows": [
-    {
-     "d": "2026-12-06",
-     "t": "18:00",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Kinostalgi",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/c5850aa0-cac1-4818-9b05-467ef61c5041",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-06",
-   "endsSoon": "2026-12-06",
-   "genre": [
-    "Children's Movie"
-   ],
-   "orig": "Home Alone",
-   "director": "Chris Columbus",
-   "actors": [
-    "Macaulay CulkinJoe PesciDaniel Stern"
-   ],
-   "lang": null,
-   "about": null,
-   "plot": "Kevin og hans familie skal til Frankrike i jule ferien. Men når dagen kommer så klarer de å forsove seg og stresser veldig, i alt dette styret blir Kevin glemt igjen hjemme alene. Noe han synes er kjempe fint de første dagene. Intill at to skurker prøver å bryte seg inn i huset hans. Nå er det opp til Kevin å beskytte hjemmet fra de to skurkene. NB! Engelsk tale, utekstet. Lansert i 1990 - vises nå som del av vårt Kinostalgi-program. Les mer om Kinostalgi HER!",
-   "premiere": "7 desember",
-   "imdb": null,
-   "rt": null
-  },
   {
    "id": "you-can-see-everything",
    "title": "You Can See Everything",
@@ -795,29 +339,6 @@
    "age": "Alle",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100003489-1000036510.jpg?itok=TYNnM_Q0",
    "shows": [
-    {
-     "d": "2026-12-06",
-     "t": "20:00",
-     "room": "Sal 6",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/714cc76d-467c-41bc-941d-0f50bdfc02d1",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "16:20",
-     "room": "Sal 6",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/e29437af-f846-4f1a-98f9-785781358c63",
-     "avail": "many"
-    },
     {
      "d": "2026-12-07",
      "t": "20:00",
@@ -908,9 +429,87 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/6fbba908-39b4-40b1-a490-c84dc5db14b6",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "20:00",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6b35c241-2c8a-49dd-b8c3-fe81c4d0b57e",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "20:00",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/f85cf14f-731b-462b-8883-acc65ac946fa",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "16:35",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/940b7a0d-662a-48a7-84c7-0ee81c9d4aff",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "11:30",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/684a400b-2642-479e-86c2-aa86be302ee5",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "16:00",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/e7d82863-1043-4323-a39d-91aee612e04e",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "19:40",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/7e4648a3-4e81-46a6-b830-7fa98d99d06c",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "16:20",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/84b25f48-169f-4da6-aa23-d7517039bdd1",
+     "avail": "many"
     }
    ],
-   "lastAny": "2026-12-10",
+   "lastAny": "2026-12-15",
    "endsSoon": null,
    "genre": [
     "Biografi",
@@ -930,7 +529,7 @@
    "imdb": {
     "id": "tt45368240",
     "rating": 8.7,
-    "votes": 73962
+    "votes": 76777
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/you_can_see_everything",
@@ -941,6 +540,352 @@
    }
   },
   {
+   "id": "2-aile-arasinda",
+   "title": "2 Aile Arasinda",
+   "url": "https://www.nfkino.no/film/2-aile-arasinda?city=drammen",
+   "len": 138,
+   "age": "12 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2026-10/gmnt-aca766f037-19959-vst-6adf3e344f1fb.jpeg?itok=STF3U8Te",
+   "shows": [
+    {
+     "d": "2026-12-07",
+     "t": "20:15",
+     "room": "Sal 2",
+     "tags": [
+      "Org. tale",
+      "Eng. tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/086a84bd-a2df-43f5-a47b-3ace60fdee40",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "20:30",
+     "room": "Sal 3",
+     "tags": [
+      "Org. tale",
+      "Eng. tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/7ff0bde3-875b-4768-88ef-6e8fc8cfa058",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "20:40",
+     "room": "Sal 3",
+     "tags": [
+      "Org. tale",
+      "Eng. tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/71dcfb5a-3503-4ed9-bdc8-caac78d2b191",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-12",
+   "endsSoon": null,
+   "genre": [],
+   "orig": "2 Aile Arasinda",
+   "director": "Ozan Açıktan",
+   "actors": [
+    "Devin Özgür Çınar",
+    "Devrim Yakut",
+    "Gülse Birsel",
+    "Derya Karadaş",
+    "Demet Evgar",
+    "Şevket Çoruh"
+   ],
+   "lang": null,
+   "about": null,
+   "plot": "In the first film, Fikret (Engin Günaydın) and Solmaz (Demet Evgar) attempted to marry off Emirhan by inventing a traditional, family-oriented background for him, triggering a series of chaotic events in the process. Since then, they have genuinely become a family themselves. However, their newfound peace does not last long. A new and even bigger secret plunges this unconventional family into trouble once again. Caught between two different cultures, lies and far-reaching misunderstandings, Fikret tries to keep the situation under control while battling his own neurotic anxieties. As a result, he once again plunges everyone involved into wonderfully absurd chaos. Featuring the much-loved cast, the unmistakable humour of Gülse Birsel and the proven directorial talent of Ozan Açıktan, “2 Aile Arasında” promises first-class entertainment and a thoroughly enjoyable cinema experience for a broad audience.",
+   "premiere": "4 desember",
+   "imdb": {
+    "id": "tt43350807",
+    "rating": 6.5,
+    "votes": 1016
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/in_the_family_2017",
+    "critics": null,
+    "criticsCount": 0,
+    "audience": null,
+    "audienceCount": "Fewer than 50 Ratings"
+   }
+  },
+  {
+   "id": "focker-law",
+   "title": "Focker In-Law",
+   "url": "https://www.nfkino.no/film/focker-law?city=drammen",
+   "len": 105,
+   "age": "Alle",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001367-1000033786.jpg?itok=MXgy4bVW",
+   "shows": [
+    {
+     "d": "2026-12-07",
+     "t": "20:30",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/24af8dc3-d4b2-45a9-85aa-2ef6dbfd169b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "20:40",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/55e665e6-ad78-4dd0-b2dc-bc0d6c4591e1",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/71c8a31f-6844-4daf-b12f-983d3e7fa5a9",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "18:00",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Strikkekino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/3a4cddc9-9214-4124-8137-86d6c3c186f5",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "21:10",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/2c8618a8-d124-4762-a3e3-a27c8c7152fc",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "11:30",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/14b78d58-8a5f-4463-9e9b-80a56c4b89ce",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "18:35",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/25e3ba62-e11f-4026-aaf1-a0e5c32af70a",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "21:00",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/ea835ab9-5ee2-40c3-b46a-cd911e97e142",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "18:00",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/610c2e9c-9650-4346-b2e6-3156a9019305",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "18:15",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/ab0e147e-3b4a-470f-8273-0ba85df6947e",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "14:10",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/4d304e6c-11b7-4b7e-91d9-60a8b38319c6",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "21:10",
+     "room": "Sal 2",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/0ee2bec3-6bfa-47b2-9792-5f1d511528c5",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "21:15",
+     "room": "Sal 2",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8033ebb7-4a4b-4ece-bf6d-2b3cca7c6c54",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "15:30",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/793e7766-efd2-4e4b-b444-f31aba5be62d",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-15",
+   "endsSoon": null,
+   "genre": [
+    "Komedie"
+   ],
+   "orig": "Focker In-Law",
+   "director": "John Hamburg",
+   "actors": [
+    "Ariana Grande",
+    "Robert De Niro",
+    "Skyler Gisondo",
+    "Owen Wilson",
+    "Beanie Feldstein",
+    "Teri Polo"
+   ],
+   "lang": "EN",
+   "about": "Focker-familien er tilbake!",
+   "plot": "For 26 år siden forsøkte Greg Focker (Ben Stiller) iherdig å bli akseptert inn i familien av den strenge svigerfaren, Jack (Robert De Niro), i Meet the Parents. Familien har vokst siden da, og nå er det Gregs sønn som ønsker å innvie et nytt familiemedlem. Han vil fri til beintøffe Olivia (Ariana Grande), som setter skepsisen igang: en ny runde i familiens løgndetektor står på trappene.",
+   "premiere": "27 november",
+   "imdb": {
+    "id": "tt34966140",
+    "rating": 6.4,
+    "votes": 7788
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/focker_in_law",
+    "critics": 37,
+    "criticsCount": 150,
+    "audience": 86,
+    "audienceCount": "1,000+ Verified Ratings"
+   }
+  },
+  {
+   "id": "paper-tiger",
+   "title": "Paper Tiger",
+   "url": "https://www.nfkino.no/film/paper-tiger?city=drammen",
+   "len": 115,
+   "age": "TBC",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002838-1000036868.jpg?itok=v8PPNMLK",
+   "shows": [
+    {
+     "d": "2026-12-07",
+     "t": "21:00",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/c3748568-a7fa-43c2-a014-22c4e4e8aeeb",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "21:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/f79798ac-1efe-4d17-9c6f-9de56a433c8d",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "20:30",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/09a99cf6-b372-4387-a58c-ebde3aa4e083",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "21:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/5b111bc1-7988-4a22-ac7f-37ca25c141c2",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-12",
+   "endsSoon": null,
+   "genre": [],
+   "orig": "Paper Tiger",
+   "director": "James Gray",
+   "actors": [
+    "Scarlett Johansson",
+    "Miles Teller",
+    "Adam Driver"
+   ],
+   "lang": "EN",
+   "about": "Adam Driver, Scarlett Johansson og Miles Teller i James Grays intense kriminaldrama om familie, lojalitet og den amerikanske drømmen på kollisjonskurs med mafiaen",
+   "plot": "To brødre jager den amerikanske drømmen, men blir trukket inn i et farlig spill med den russiske mafiaen. Når truslene mot familien eskalerer og tilliten settes på prøve, må de kjempe for å beskytte det som betyr mest – før lojalitet blir til svik. Paper Tiger hadde premiere i hovedkonkurransen i Cannes 2026 og befestet Grays posisjon som en av amerikansk films mest særpregede historiefortellere.",
+   "premiere": "30 november",
+   "imdb": {
+    "id": "tt34385689",
+    "rating": 7.0,
+    "votes": 5095
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/paper_tiger",
+    "critics": 87,
+    "criticsCount": 183,
+    "audience": 69,
+    "audienceCount": "250+ Verified Ratings"
+   }
+  },
+  {
    "id": "violent-night-2",
    "title": "Violent Night 2",
    "url": "https://www.nfkino.no/film/violent-night-2?city=drammen",
@@ -948,18 +893,6 @@
    "age": "15 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-1158545-1000032917.jpg?itok=6GTgDEME",
    "shows": [
-    {
-     "d": "2026-12-06",
-     "t": "20:30",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Kinofest"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/9d0df915-9174-4571-85ba-bc0cfa87ac94",
-     "avail": "many"
-    },
     {
      "d": "2026-12-07",
      "t": "21:00",
@@ -1003,6 +936,72 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/0357a20d-9457-4c85-9b5b-9e2f87325b16",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "21:00",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/5a7ab498-1cd0-46ec-ab1d-f05352482f9c",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "21:00",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/2219b2d0-41ee-4b49-9baa-93a24dbd627c",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "21:00",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/b80a1ac0-2d46-4ff3-9cce-2e3516667316",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "21:00",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/99712b72-d473-450c-9267-16b0b99b643b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "20:50",
+     "room": "Sal 2",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6a88ecfa-6d2f-400b-9d52-21742a036bdf",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "21:15",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/7dddbce5-8fc4-4736-8536-fa5126508dbf",
+     "avail": "many"
     }
    ],
    "lastAny": "2026-12-25",
@@ -1027,91 +1026,237 @@
    "imdb": {
     "id": "tt32432428",
     "rating": 6.4,
-    "votes": 1130
+    "votes": 1798
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/violent_night_2",
     "critics": 43,
-    "criticsCount": 74,
-    "audience": 79,
+    "criticsCount": 77,
+    "audience": 81,
     "audienceCount": "250+ Verified Ratings"
    }
   },
   {
-   "id": "przepis-na-swieta",
-   "title": "PRZEPIS NA SWIETA",
-   "url": "https://www.nfkino.no/film/przepis-na-swieta?city=drammen",
-   "len": 110,
-   "age": "12 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100003522-1000035484.jpg?itok=H99Gh6cw",
+   "id": "wild-horse-nine",
+   "title": "Wild Horse Nine",
+   "url": "https://www.nfkino.no/film/wild-horse-nine?city=drammen",
+   "len": 116,
+   "age": "15 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2026-10/gmnt-e9ae32721e-176680-vst-6adb411219e8f.jpeg?itok=97jh9K3u",
    "shows": [
     {
-     "d": "2026-12-06",
+     "d": "2026-12-07",
      "t": "21:00",
-     "room": "Sal 2",
+     "room": "Sal 5",
      "tags": [
-      "Org. tale",
-      "Eng. tekst",
-      "Kinofest"
+      "Norsk tekst",
+      "Kinoklubb"
      ],
-     "url": "https://www.nfkino.no/screening/2605/8bef2b55-b463-4a2a-9143-bf8758c2ad9b",
+     "url": "https://www.nfkino.no/screening/2605/7ea75c8b-0c13-43a6-888b-8fb02cfe1c97",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Seniorkino",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/2cfe13ed-46a4-4b81-975b-6153fae8ac11",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "18:20",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/5392cfae-eb33-4474-b739-c57b3139d8f1",
      "avail": "many"
     },
     {
      "d": "2026-12-09",
-     "t": "20:45",
-     "room": "Sal 2",
+     "t": "20:40",
+     "room": "Sal 4",
      "tags": [
-      "Org. tale",
-      "Eng. tekst"
+      "Norsk tekst",
+      "Kinoklubb"
      ],
-     "url": "https://www.nfkino.no/screening/2605/b26b4f62-9563-41d1-8a21-98452d319c95",
+     "url": "https://www.nfkino.no/screening/2605/85769b4a-586a-4f36-b538-2af825ca8b64",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "20:40",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/0c19b798-75c8-443b-bacf-2e068e22216e",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "11:30",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tekst",
+      "Seniorkino",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6a969543-f271-4c89-864e-2fc34ab854bd",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "18:15",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/930cb164-d565-424b-8a1d-7fd535935236",
      "avail": "many"
     },
     {
      "d": "2026-12-12",
-     "t": "16:00",
-     "room": "Sal 2",
+     "t": "11:25",
+     "room": "Sal 5",
      "tags": [
-      "Org. tale",
-      "Eng. tekst"
+      "Norsk tekst",
+      "Kinoklubb"
      ],
-     "url": "https://www.nfkino.no/screening/2605/f5c8f506-38fa-486b-8f1b-1b79b73223c7",
+     "url": "https://www.nfkino.no/screening/2605/b4e21435-4b9a-4f1d-8602-bd44635010dd",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "18:25",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/c5750841-f8b5-4058-b8ee-d6c907bfa985",
      "avail": "many"
     },
     {
      "d": "2026-12-13",
-     "t": "18:40",
-     "room": "Sal 2",
+     "t": "20:50",
+     "room": "Sal 4",
      "tags": [
-      "Org. tale",
-      "Eng. tekst"
+      "Norsk tekst",
+      "Kinoklubb"
      ],
-     "url": "https://www.nfkino.no/screening/2605/dd5aaad2-b1ba-42b7-954b-90000e1b02d7",
+     "url": "https://www.nfkino.no/screening/2605/8eeec5a4-3d9a-4442-944d-b20e986eb6c8",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Seniorkino",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/c7e57aee-c5d1-4f58-a700-d7ecdc3e05d9",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "21:00",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/c2152faa-b95e-4bbd-a677-cce7afc1bfbe",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Seniorkino",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/b680c7c0-1bb9-447e-bbf5-b5a9e1513b82",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "21:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/05d7478b-129c-4276-b047-698e440e221f",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "21:00",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/d3bd72e0-403f-4db7-aad0-d4a04192af13",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "21:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/21455896-de10-4e03-bb72-b43b8cbd101b",
      "avail": "many"
     }
    ],
-   "lastAny": "2026-12-13",
+   "lastAny": "2026-12-20",
    "endsSoon": null,
    "genre": [
-    "Familiefilm",
-    "Komedie"
+    "Drama",
+    "Sort komedie"
    ],
-   "orig": "PRZEPIS NA SWIETA",
-   "director": "Magdalena Niec",
+   "orig": "Wild Horse Nine",
+   "director": "Martin McDonagh",
    "actors": [
-    "Piotr Stramowski · Zofia Jastrzebska · Adam Woronowicz · Danuta Stenka · Sonia Mietielica · Wiktor Wieczorek"
+    "John Malkovich",
+    "Sam Rockwell",
+    "Tom Waits",
+    "Parker Posey",
+    "Steve Buscemi",
+    "Ailín Salas"
    ],
-   "lang": "PL",
-   "about": "Julen nærmer seg, og med den kommer kaker, småkaker og alle slags søte fristelser – noe Ida (Zofia Jastrzębska) virkelig brenner for. Den unge kvinnen elsker å bake og drømmer om å åpne sitt eget konditori. Når hun møter Piotr (Piotr Stramowski), en kjekk banksjef, aner hun ikke at dette møtet komme",
-   "plot": "Julen nærmer seg, og med den kommer kaker, småkaker og alle slags søte fristelser – noe Ida (Zofia Jastrzębska) virkelig brenner for. Den unge kvinnen elsker å bake og drømmer om å åpne sitt eget konditori. Når hun møter Piotr (Piotr Stramowski), en kjekk banksjef, aner hun ikke at dette møtet komme",
+   "lang": null,
+   "about": "Wild Horse Nine er en film av Oscar-vinner Martin McDonagh (The Banshees of Inisherin, Three Billboards Outside Ebbing, Missouri).",
+   "plot": "Kort tid før statskuppet i Chile i 1973 blir CIA-agentene Chris (Malkovich) og Lee (Rockwell) sendt fra Santiago til Påskeøya. De mangeårige partnerne terger hverandre både med sine mørke fortider og med nye konspirasjonsteorier, mens Chris knytter bekjentskap med et par opprørske studenter (di Giralamo og Salas), noe som kan snu hele turen på hodet.",
    "premiere": "4 desember",
    "imdb": {
-    "id": "tt52076144",
-    "rating": null,
-    "votes": null
+    "id": "tt15799564",
+    "rating": 8.1,
+    "votes": 33462
    },
-   "rt": null
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/wild_horse_nine",
+    "critics": 93,
+    "criticsCount": 281,
+    "audience": 92,
+    "audienceCount": "1,000+ Verified Ratings"
+   }
   },
   {
    "id": "markens-grode",
@@ -1121,31 +1266,6 @@
    "age": "12 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2026-12/gmnt-169f91a1d2-176680-vst-6b1277ed91cb3.jpeg?itok=-YqQkLgq",
    "shows": [
-    {
-     "d": "2026-12-07",
-     "t": "11:30",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Seniorkino",
-      "Kinoklubb"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/84ddf17a-19a4-41de-816f-c9ff41c7f308",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "17:45",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Kinoklubb"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/757c62ca-78b3-47a5-9e99-410863f70017",
-     "avail": "many"
-    },
     {
      "d": "2026-12-08",
      "t": "11:30",
@@ -1207,9 +1327,22 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/c61b2f6d-67d2-4d5f-a2b1-11f8945022a3",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "11:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Seniorkino",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/9310b7e4-69b2-490f-92b3-43166c4e8741",
+     "avail": "many"
     }
    ],
-   "lastAny": "2026-12-10",
+   "lastAny": "2026-12-15",
    "endsSoon": null,
    "genre": [
     "Drama"
@@ -1231,96 +1364,9 @@
    "imdb": {
     "id": "tt5782552",
     "rating": 7.5,
-    "votes": 375
+    "votes": 379
    },
    "rt": null
-  },
-  {
-   "id": "paper-tiger",
-   "title": "Paper Tiger",
-   "url": "https://www.nfkino.no/film/paper-tiger?city=drammen",
-   "len": 115,
-   "age": "TBC",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002838-1000036868.jpg?itok=v8PPNMLK",
-   "shows": [
-    {
-     "d": "2026-12-07",
-     "t": "11:30",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/c9c499e6-7976-4e04-a8ad-028a05887081",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "21:00",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/c3748568-a7fa-43c2-a014-22c4e4e8aeeb",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-08",
-     "t": "21:00",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/f79798ac-1efe-4d17-9c6f-9de56a433c8d",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-09",
-     "t": "20:30",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/09a99cf6-b372-4387-a58c-ebde3aa4e083",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "20:30",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/a0ba503d-d38c-4edb-94f0-043eb37364ff",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-10",
-   "endsSoon": null,
-   "genre": [],
-   "orig": "Paper Tiger",
-   "director": "James Gray",
-   "actors": [
-    "Scarlett Johansson",
-    "Miles Teller",
-    "Adam Driver"
-   ],
-   "lang": "EN",
-   "about": "Adam Driver, Scarlett Johansson og Miles Teller i James Grays intense kriminaldrama om familie, lojalitet og den amerikanske drømmen på kollisjonskurs med mafiaen",
-   "plot": "To brødre jager den amerikanske drømmen, men blir trukket inn i et farlig spill med den russiske mafiaen. Når truslene mot familien eskalerer og tilliten settes på prøve, må de kjempe for å beskytte det som betyr mest – før lojalitet blir til svik. Paper Tiger hadde premiere i hovedkonkurransen i Cannes 2026 og befestet Grays posisjon som en av amerikansk films mest særpregede historiefortellere.",
-   "premiere": "30 november",
-   "imdb": {
-    "id": "tt34385689",
-    "rating": 7.0,
-    "votes": 4945
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/paper_tiger",
-    "critics": 87,
-    "criticsCount": 182,
-    "audience": 69,
-    "audienceCount": "250+ Verified Ratings"
-   }
   },
   {
    "id": "pensjonskuppet",
@@ -1330,29 +1376,6 @@
    "age": "9 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100000896-1000035783.jpg?itok=oyM19_YM",
    "shows": [
-    {
-     "d": "2026-12-07",
-     "t": "11:30",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/71192933-5c14-4bac-8131-1483ef4a20f0",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-07",
-     "t": "18:30",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/14cf5fca-7edd-4cab-abea-04092cc39590",
-     "avail": "many"
-    },
     {
      "d": "2026-12-08",
      "t": "11:30",
@@ -1433,9 +1456,65 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/be02ce57-9322-4033-af5e-dfa1d6deff31",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "17:30",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/dd438c2c-6131-4834-aa97-9e682e0b8f35",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "16:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/b3357177-1adb-42d0-8af4-192be01c1b14",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "18:25",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8f0d186e-199d-40d6-a3e3-ff13c37295d1",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "11:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/5a67387d-7b4e-495e-b950-48ad40807e33",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "18:30",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/c2a71059-3344-4773-9bfb-9cc7713e23bf",
+     "avail": "many"
     }
    ],
-   "lastAny": "2026-12-11",
+   "lastAny": "2026-12-14",
    "endsSoon": null,
    "genre": [
     "Action",
@@ -1463,95 +1542,6 @@
    "rt": null
   },
   {
-   "id": "hexe-det-magiske-riket",
-   "title": "Hexe: det magiske riket",
-   "url": "https://www.nfkino.no/film/hexe-det-magiske-riket?city=drammen",
-   "len": 109,
-   "age": "6 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001702-1000036810.jpg?itok=OtJgkAKs",
-   "shows": [
-    {
-     "d": "2026-12-07",
-     "t": "15:30",
-     "room": "Sal 2",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Familiefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/a70a3041-6727-476f-a05b-7ddd7ad792c9",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-08",
-     "t": "15:50",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Familiefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/b6e600fe-34aa-4abd-aad2-7765b03e01e9",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-09",
-     "t": "15:40",
-     "room": "Sal 2",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Familiefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/63e972e9-46cf-4ef0-8682-d8cd19954f59",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-10",
-     "t": "15:30",
-     "room": "Sal 2",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Familiefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/21ce8eb9-ad2f-46de-b623-e020f5332f9d",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-10",
-   "endsSoon": null,
-   "genre": [
-    "Familiefilm",
-    "Animation",
-    "Adventure"
-   ],
-   "orig": "Hexed",
-   "director": "Jason Hand, Fawn Veerasunthorn",
-   "actors": [
-    "Hailee Steinfeld",
-    "Tracey Ullman",
-    "Rashida Jones",
-    "Stephen Fry"
-   ],
-   "lang": "EN",
-   "about": "En magisk oppveksthistorie fra Walt Disney Animation Studios",
-   "plot": "Billie er en impulsiv og ukonvensjonell tenåringsjente. En dag oppdager hun hemmelige magiske evner som kaster henne inn i en spektakulær reise til et enormt, magisk rike kalt Hexe.",
-   "premiere": "27 november",
-   "imdb": {
-    "id": "tt38077943",
-    "rating": 6.6,
-    "votes": 4385
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/hexed_2026",
-    "critics": 69,
-    "criticsCount": 122,
-    "audience": 90,
-    "audienceCount": "1,000+ Verified Ratings"
-   }
-  },
-  {
    "id": "velkommen-til-familien",
    "title": "Velkommen til familien",
    "url": "https://www.nfkino.no/film/velkommen-til-familien?city=drammen",
@@ -1559,17 +1549,6 @@
    "age": "9 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002109-1000036116.jpg?itok=6MQaU7b_",
    "shows": [
-    {
-     "d": "2026-12-07",
-     "t": "15:30",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/4efe1695-c997-4b30-9d2d-7ab8503acc63",
-     "avail": "many"
-    },
     {
      "d": "2026-12-08",
      "t": "11:30",
@@ -1627,9 +1606,54 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/860ad9a8-b82d-4721-9533-fbbb4313b4e4",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "16:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/87cb42b1-562c-43e2-8186-ac58624f406b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "14:50",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/551cbd60-35cb-4f32-a174-f6402b44ddf6",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "18:15",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/10df0780-7ee2-4453-bd59-4e5c2fb76145",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "11:30",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/43f91ebe-742c-457e-be3c-d8e5915c527f",
+     "avail": "many"
     }
    ],
-   "lastAny": "2026-12-10",
+   "lastAny": "2026-12-16",
    "endsSoon": null,
    "genre": [
     "Drama",
@@ -1660,17 +1684,6 @@
    "age": "TBC",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002810-1000030870.jpg?itok=k0Z9VKYr",
    "shows": [
-    {
-     "d": "2026-12-07",
-     "t": "15:40",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Barnefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/0c5787b8-efc7-43bf-bd0e-1715780452df",
-     "avail": "many"
-    },
     {
      "d": "2026-12-08",
      "t": "15:20",
@@ -1703,9 +1716,64 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/a5651bae-c27e-4fd9-a545-851a283bb475",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "15:25",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/da5c1af3-4c2e-45e7-af34-4825eea45b1a",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "11:25",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/79836b6d-d795-4b61-9122-4966050ff31b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "16:10",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/f3d8696b-35f1-450a-8198-5e13910c5eb3",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "16:20",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/16fa8169-fff7-4b55-81a1-f955c64955e5",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "15:30",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6a25f10a-a941-4703-aa5c-fa7e415cfa31",
+     "avail": "many"
     }
    ],
-   "lastAny": "2026-12-10",
+   "lastAny": "2026-12-15",
    "endsSoon": null,
    "genre": [
     "Animation",
@@ -1724,8 +1792,8 @@
    "premiere": "4 desember",
    "imdb": {
     "id": "tt32243339",
-    "rating": 6.4,
-    "votes": 118
+    "rating": 6.5,
+    "votes": 161
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/asterix_the_secret_of_the_magic_potion",
@@ -1743,18 +1811,6 @@
    "age": "Alle",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-1071483-1000036012.jpg?itok=vlAcyWmt",
    "shows": [
-    {
-     "d": "2026-12-07",
-     "t": "15:40",
-     "room": "Sal 1",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Barnefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/7fbb3851-2e77-4fd9-bba4-013f0fcd49f5",
-     "avail": "many"
-    },
     {
      "d": "2026-12-08",
      "t": "15:40",
@@ -1815,6 +1871,18 @@
      "avail": "many"
     },
     {
+     "d": "2026-12-11",
+     "t": "16:30",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/74622653-74f2-4fad-962e-7e79d1c1adfd",
+     "avail": "many"
+    },
+    {
      "d": "2026-12-12",
      "t": "11:30",
      "room": "Sal 1",
@@ -1837,6 +1905,30 @@
      "avail": "many"
     },
     {
+     "d": "2026-12-12",
+     "t": "15:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/939e258b-9dea-4213-8736-b45257e8f82a",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "16:15",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/c3b9a3b0-cc4f-4af3-b791-45235ab27456",
+     "avail": "many"
+    },
+    {
      "d": "2026-12-13",
      "t": "11:30",
      "room": "Sal 1",
@@ -1849,6 +1941,41 @@
     },
     {
      "d": "2026-12-13",
+     "t": "13:30",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8c12c680-8b00-4293-b06d-93a4284d4d25",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "14:00",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/19bd05eb-16d7-454e-8392-3720efe47511",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "15:30",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/bdf45a98-3859-4ff2-a60a-bcd5f0d9059e",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
      "t": "16:50",
      "room": "Sal 2",
      "tags": [
@@ -1856,6 +1983,54 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/0d27710b-2a01-4f5c-9e39-bdf4362b2283",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "15:30",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8839f8e4-a8a0-47a0-805b-ea2e8e7a3e16",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "17:25",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/4247f277-121f-4d16-b7d3-83e04cfd8d8c",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "15:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/31cd8944-6414-4fff-a4d0-93ffcb219db6",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "17:40",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/18698b91-fd97-4a4f-9d1e-fa366f11ed5e",
      "avail": "many"
     },
     {
@@ -1882,6 +2057,30 @@
      "avail": "many"
     },
     {
+     "d": "2026-12-17",
+     "t": "14:30",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/727c68da-44f0-48a2-b0f1-e253f49e4dff",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "16:20",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/1a80982e-b04f-4bce-9ca8-70e6e2bfbe44",
+     "avail": "many"
+    },
+    {
      "d": "2026-12-19",
      "t": "11:30",
      "room": "Sal 1",
@@ -1901,6 +2100,50 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/0125851a-8a1f-4f70-88b2-61ab1df6a87c",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "13:40",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/28b092bf-d596-4cb7-87b6-ee425b40633d",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "11:30",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/09f321e0-75c6-42cd-92cb-1a8a9b10870a",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "14:00",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/c18d7b06-7ef4-418a-8d7e-48b948e3058d",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "16:00",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/5d873d14-75bc-4123-bca4-8666ae69bbb2",
      "avail": "many"
     }
    ],
@@ -1928,97 +2171,542 @@
    "imdb": {
     "id": "tt41475646",
     "rating": 6.7,
-    "votes": 60
+    "votes": 62
    },
    "rt": null
   },
   {
-   "id": "katten-med-hatten",
-   "title": "Katten med hatten",
-   "url": "https://www.nfkino.no/film/katten-med-hatten?city=drammen",
-   "len": 107,
+   "id": "hexe-det-magiske-riket",
+   "title": "Hexe: det magiske riket",
+   "url": "https://www.nfkino.no/film/hexe-det-magiske-riket?city=drammen",
+   "len": 109,
    "age": "6 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-1117595-1000028340.jpg?itok=FCGYG1sW",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001702-1000036810.jpg?itok=OtJgkAKs",
    "shows": [
     {
-     "d": "2026-12-07",
-     "t": "16:00",
-     "room": "Sal 3",
+     "d": "2026-12-08",
+     "t": "15:50",
+     "room": "Sal 5",
      "tags": [
-      "Eng. tale",
+      "Norsk tale",
       "Norsk tekst",
-      "Barnefilm"
+      "Familiefilm"
      ],
-     "url": "https://www.nfkino.no/screening/2605/881dd7ae-ff0a-4850-bbb8-040fd67f4d6b",
+     "url": "https://www.nfkino.no/screening/2605/b6e600fe-34aa-4abd-aad2-7765b03e01e9",
      "avail": "many"
     },
     {
      "d": "2026-12-09",
-     "t": "15:30",
-     "room": "Sal 3",
+     "t": "15:40",
+     "room": "Sal 2",
      "tags": [
       "Norsk tale",
-      "Barnefilm"
+      "Norsk tekst",
+      "Familiefilm"
      ],
-     "url": "https://www.nfkino.no/screening/2605/78ddd72d-5501-48ee-aa9e-4e384415385d",
+     "url": "https://www.nfkino.no/screening/2605/63e972e9-46cf-4ef0-8682-d8cd19954f59",
      "avail": "many"
     },
     {
      "d": "2026-12-10",
      "t": "15:30",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Familiefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/21ce8eb9-ad2f-46de-b623-e020f5332f9d",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "15:30",
      "room": "Sal 3",
      "tags": [
       "Norsk tale",
-      "Barnefilm"
+      "Norsk tekst",
+      "Familiefilm"
      ],
-     "url": "https://www.nfkino.no/screening/2605/60991fba-ea01-435a-9f45-2f26be35b6d7",
+     "url": "https://www.nfkino.no/screening/2605/032c1de3-0e7e-4aa7-8158-deb1c470b80d",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "11:30",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Familiefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/13d7e172-b6fc-4b6e-953d-e3c1a8af64b6",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "11:30",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Familiefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/4f11e922-4a3d-4460-9ba9-eadbc0ee9bbc",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "11:30",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Familiefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/db37b86a-d0a4-4665-b155-a7e9de5fed84",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "12:30",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Familiefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/04ad294b-1b77-430f-b1fc-51703bd81935",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "15:30",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Familiefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/94a52dd4-870b-4189-acdd-d7499ce5edbb",
      "avail": "many"
     },
     {
      "d": "2026-12-15",
-     "t": "15:30",
+     "t": "18:00",
      "room": "Sal 2",
      "tags": [
       "Norsk tale",
-      "Barnefilm"
+      "Norsk tekst",
+      "Familiefilm"
      ],
-     "url": "https://www.nfkino.no/screening/2605/27a73c12-e12b-486d-9ea7-df5197374d95",
+     "url": "https://www.nfkino.no/screening/2605/c4ba8a34-5777-4857-921d-7be89e7a5a22",
      "avail": "many"
     }
    ],
    "lastAny": "2026-12-15",
    "endsSoon": null,
    "genre": [
-    "Animation",
-    "Children's Movie",
     "Familiefilm",
-    "Komedie"
+    "Animation",
+    "Adventure"
    ],
-   "orig": "The Cat in the Hat",
-   "director": "Erica Rivinoja, Alessandro Carloni",
+   "orig": "Hexed",
+   "director": "Jason Hand, Fawn Veerasunthorn",
    "actors": [
-    "Matt Berry",
-    "Tiago Martinez",
-    "Quinta Brunson",
-    "Paula Pell",
-    "Xochitl Gomez",
-    "Bill Hader"
+    "Hailee Steinfeld",
+    "Tracey Ullman",
+    "Rashida Jones",
+    "Stephen Fry"
    ],
    "lang": "EN",
-   "about": "Møt Katten med hatten – som du aldri har sett ham før! Fra den magiske fantasien til Dr. Seuss kommer Katten med hatten til det store lerretet i sin første animerte kinofilm – et helt nytt, episk eventyr der rampestreker, magi og kaos råder",
-   "plot": "Katten gjør det han kan best: sprer glede til barn på sin unike, morsomme og uimotståelig frekke måte, og tar publikum med på en fantastisk reise gjennom en verden de aldri har sett før. I filmen får vår helt sitt tøffeste oppdrag hittil for I.I.I.I. (Instituttet for Institusjon av Inspirasjon og Imaginasjon, AS): å muntre opp Gabby og Sebastian, et søskenpar som sliter med å tilpasse seg etter å ha flyttet til en ny by. Katten er kjent for å ta ting litt for langt – og dette kan være hans siste sjanse til å bevise hva han er god for... eller miste den magiske hatten sin! Regissert av Alessandro Carloni og Erica Rivinoja, markerer \"Katten med hatten\" Warner Bros. Pictures Animations første helaftens kinofilm. Filmen kommer på kino 4. desember, med både norsk og engelsk tale.",
-   "premiere": "4 desember",
+   "about": "En magisk oppveksthistorie fra Walt Disney Animation Studios",
+   "plot": "Billie er en impulsiv og ukonvensjonell tenåringsjente. En dag oppdager hun hemmelige magiske evner som kaster henne inn i en spektakulær reise til et enormt, magisk rike kalt Hexe.",
+   "premiere": "27 november",
    "imdb": {
-    "id": "tt2321555",
-    "rating": 6.5,
-    "votes": 2700
+    "id": "tt38077943",
+    "rating": 6.6,
+    "votes": 4726
    },
    "rt": {
-    "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat",
-    "critics": 50,
-    "criticsCount": 74,
-    "audience": 87,
+    "url": "https://www.rottentomatoes.com/m/hexed_2026",
+    "critics": 69,
+    "criticsCount": 123,
+    "audience": 89,
     "audienceCount": "1,000+ Verified Ratings"
+   }
+  },
+  {
+   "id": "hunger-games-sunrise-reaping",
+   "title": "The Hunger Games: Sunrise on the Reaping",
+   "url": "https://www.nfkino.no/film/hunger-games-sunrise-reaping?city=drammen",
+   "len": 158,
+   "age": "12 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001535-1000036416.jpg?itok=_YPJs-6E",
+   "shows": [
+    {
+     "d": "2026-12-08",
+     "t": "17:40",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/dfc49d22-9423-4842-a45e-6a9f71d4f191",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "17:40",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/be09450f-e0d2-4074-9cf9-1325e08e2022",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "12:00",
+     "room": "Sal 2",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Babykino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/df327f4c-ea9f-4dbc-9608-3e7c1ac198d8",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "17:40",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/df37e4ab-55a5-4342-8c06-b54ac141340a",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "16:30",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/7702627b-47c2-4ff1-bafa-da1222a6c003",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "19:50",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/1d9f2f35-1f8c-4b31-8e1c-438ebc00017d",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "11:30",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/908c0117-9a98-45c7-8ce6-9ff50c477b18",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "17:40",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/ac419271-f0d0-4d6c-8b5a-7bb29e431285",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "11:30",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/d609c4e3-2cd2-4cb8-ab1e-afca6775e2f5",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "17:30",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/1d8d8ec9-124e-4b75-a462-e096ec6e3c98",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "20:10",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/db3adff1-7f44-41c5-b141-d05101a41181",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "17:25",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/bd5357a6-1be5-4cc0-a767-845ecee42341",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "16:30",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/d2fcc742-8268-4745-8104-a8ba0d84a080",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "19:00",
+     "room": "Sal 2",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/f26d39ac-994b-46b3-b9b3-1e7b2e5ed135",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-16",
+   "endsSoon": null,
+   "genre": [
+    "Action",
+    "Adventure"
+   ],
+   "orig": "The Hunger Games: Sunrise on the Reaping",
+   "director": "Francis Lawrence",
+   "actors": [
+    "Kieran Culkin",
+    "Ralph Fiennes",
+    "Elle Fanning",
+    "Glenn Close",
+    "Ben Wang",
+    "Mckenna Grace"
+   ],
+   "lang": "EN",
+   "about": "HUNGER GAMES er tilbake på arenaen, der den unge Haymitch er valgt ut som Distrikt 12s deltaker til den andre Quarter Quell.",
+   "plot": "SUNRISE ON THE REAPING er den nyeste forhistorien i Hunger Games-sagaen, og utspiller seg 24 år før hendelsene i Katniss Everdeens originale trilogi, noe som plasserer den omtrent fire tiår etter den siste fortellingen The Hunger Games: The Ballad of Songbirds & Snakes. Historien dreier seg om det skjebnesvangre året da Haymitch Abernathy, Katniss' og Peetas fremtidige mentor, blir valgt ut til å delta i den andre Quarter Quell, en begivenhet som drastisk endrer spillereglene for dødslekene. I motsetning til de vanlige to tributtene per distrikt skal hvert distrikt i stedet sende fire, noe som resulterer i 48 deltakere i arenaen – det største antallet i Panems historie, dobbelt så mange ofre og en enda lavere sjanse for overlevelse.",
+   "premiere": "18 november",
+   "imdb": {
+    "id": "tt32558705",
+    "rating": 7.4,
+    "votes": 58199
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/the_hunger_games_sunrise_on_the_reaping",
+    "critics": 67,
+    "criticsCount": 229,
+    "audience": 94,
+    "audienceCount": "5,000+ Verified Ratings"
+   }
+  },
+  {
+   "id": "ebenezer",
+   "title": "Ebenezer",
+   "url": "https://www.nfkino.no/film/ebenezer?city=drammen",
+   "len": 115,
+   "age": "12 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002085-1000034652.jpg?itok=0aJSEiwv",
+   "shows": [
+    {
+     "d": "2026-12-08",
+     "t": "18:00",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/138eea6b-97bc-4af5-ab16-990ee739144b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "18:00",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/3d4085f7-9e30-4c10-b246-714caf0d122d",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "12:00",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Babykino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/90e26b03-4552-4b7f-b77a-386854c61e6b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "18:00",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/1af56ef6-0360-4a68-ae46-6be9fe4f6ea9",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "18:25",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/86690725-944d-4cdd-942a-72713933174b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "17:25",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/0db93d76-31b6-476f-85fe-b898cd19ebee",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/a9afe10b-59b4-4842-ac1d-f1cc41a83173",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "21:00",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/2dc05f4b-c6f0-46a9-b813-7706df5e8e98",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "18:25",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/5b79cf5c-391f-4563-887d-b68d18aea057",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "17:25",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/15fc4f8a-4063-49ea-b77f-f53bcd1a1792",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "18:15",
+     "room": "Sal 2",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8ba6bb0e-a3bf-4090-930c-77f9e2f74733",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "15:25",
+     "room": "Sal 2",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/4afa80c8-f773-4284-b817-f2e0f41c61c1",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-20",
+   "endsSoon": null,
+   "genre": [
+    "Drama",
+    "Sort komedie",
+    "Fantasy"
+   ],
+   "orig": "Ebenezer",
+   "director": "Ti West",
+   "actors": [
+    "Andrea Riseborough",
+    "Johnny Depp",
+    "Daisy Ridley",
+    "Tramell Tillman",
+    "Rubert Grint",
+    "Ian McKellen"
+   ],
+   "lang": "EN",
+   "about": "En tolkning av Charles Dickens' klassiske eventyr",
+   "plot": "En spennende spøkelseshistorie basert på Charles Dickens' klassiske julefortelling om Ebenezer Scrooge. Johnny Depp gjør comeback i rollen som den sure og gniene Scrooge, hvis uskikkelige atferd blir konfrontert av tre spøkelser som representerer hans fortid, nåtid og fremtid.",
+   "premiere": "13 november",
+   "imdb": {
+    "id": "tt38773219",
+    "rating": 7.2,
+    "votes": 20446
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/ebenezer_2026",
+    "critics": 55,
+    "criticsCount": 173,
+    "audience": 90,
+    "audienceCount": "2,500+ Verified Ratings"
    }
   },
   {
@@ -2065,7 +2753,7 @@
    "imdb": {
     "id": "tt27369017",
     "rating": 6.5,
-    "votes": 39068
+    "votes": 39441
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/hope_2026",
@@ -2074,6 +2762,202 @@
     "audience": 77,
     "audienceCount": "1,000+ Verified Ratings"
    }
+  },
+  {
+   "id": "katten-med-hatten",
+   "title": "Katten med hatten",
+   "url": "https://www.nfkino.no/film/katten-med-hatten?city=drammen",
+   "len": 107,
+   "age": "6 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-1117595-1000028340.jpg?itok=FCGYG1sW",
+   "shows": [
+    {
+     "d": "2026-12-09",
+     "t": "15:30",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/78ddd72d-5501-48ee-aa9e-4e384415385d",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "15:30",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/60991fba-ea01-435a-9f45-2f26be35b6d7",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "17:30",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/39b9aeb0-0979-42e3-a197-c680273bd3ad",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "15:15",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/4a002048-ea32-4d56-8e5b-8f24c45416c4",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "11:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/74ef2257-6dd0-4a73-8803-4ad037201153",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "16:00",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/04cf17a3-44c2-4fd2-bce4-e033600d9629",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "15:30",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/27a73c12-e12b-486d-9ea7-df5197374d95",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "13:00",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/a92695d1-e8ce-42e3-a815-4cc2a0863489",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-20",
+   "endsSoon": null,
+   "genre": [
+    "Animation",
+    "Children's Movie",
+    "Familiefilm",
+    "Komedie"
+   ],
+   "orig": "The Cat in the Hat",
+   "director": "Erica Rivinoja, Alessandro Carloni",
+   "actors": [
+    "Matt Berry",
+    "Tiago Martinez",
+    "Quinta Brunson",
+    "Paula Pell",
+    "Xochitl Gomez",
+    "Bill Hader"
+   ],
+   "lang": "EN",
+   "about": "Møt Katten med hatten – som du aldri har sett ham før! Fra den magiske fantasien til Dr. Seuss kommer Katten med hatten til det store lerretet i sin første animerte kinofilm – et helt nytt, episk eventyr der rampestreker, magi og kaos råder",
+   "plot": "Katten gjør det han kan best: sprer glede til barn på sin unike, morsomme og uimotståelig frekke måte, og tar publikum med på en fantastisk reise gjennom en verden de aldri har sett før. I filmen får vår helt sitt tøffeste oppdrag hittil for I.I.I.I. (Instituttet for Institusjon av Inspirasjon og Imaginasjon, AS): å muntre opp Gabby og Sebastian, et søskenpar som sliter med å tilpasse seg etter å ha flyttet til en ny by. Katten er kjent for å ta ting litt for langt – og dette kan være hans siste sjanse til å bevise hva han er god for... eller miste den magiske hatten sin! Regissert av Alessandro Carloni og Erica Rivinoja, markerer \"Katten med hatten\" Warner Bros. Pictures Animations første helaftens kinofilm. Filmen kommer på kino 4. desember, med både norsk og engelsk tale.",
+   "premiere": "4 desember",
+   "imdb": {
+    "id": "tt2321555",
+    "rating": 6.5,
+    "votes": 2777
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat",
+    "critics": 50,
+    "criticsCount": 74,
+    "audience": 87,
+    "audienceCount": "1,000+ Verified Ratings"
+   }
+  },
+  {
+   "id": "przepis-na-swieta",
+   "title": "PRZEPIS NA SWIETA",
+   "url": "https://www.nfkino.no/film/przepis-na-swieta?city=drammen",
+   "len": 110,
+   "age": "12 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100003522-1000035484.jpg?itok=H99Gh6cw",
+   "shows": [
+    {
+     "d": "2026-12-09",
+     "t": "20:45",
+     "room": "Sal 2",
+     "tags": [
+      "Org. tale",
+      "Eng. tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/b26b4f62-9563-41d1-8a21-98452d319c95",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "16:00",
+     "room": "Sal 2",
+     "tags": [
+      "Org. tale",
+      "Eng. tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/f5c8f506-38fa-486b-8f1b-1b79b73223c7",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "18:40",
+     "room": "Sal 2",
+     "tags": [
+      "Org. tale",
+      "Eng. tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/dd5aaad2-b1ba-42b7-954b-90000e1b02d7",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-13",
+   "endsSoon": null,
+   "genre": [
+    "Familiefilm",
+    "Komedie"
+   ],
+   "orig": "PRZEPIS NA SWIETA",
+   "director": "Magdalena Niec",
+   "actors": [
+    "Piotr Stramowski · Zofia Jastrzebska · Adam Woronowicz · Danuta Stenka · Sonia Mietielica · Wiktor Wieczorek"
+   ],
+   "lang": "PL",
+   "about": "Julen nærmer seg, og med den kommer kaker, småkaker og alle slags søte fristelser – noe Ida (Zofia Jastrzębska) virkelig brenner for. Den unge kvinnen elsker å bake og drømmer om å åpne sitt eget konditori. Når hun møter Piotr (Piotr Stramowski), en kjekk banksjef, aner hun ikke at dette møtet komme",
+   "plot": "Julen nærmer seg, og med den kommer kaker, småkaker og alle slags søte fristelser – noe Ida (Zofia Jastrzębska) virkelig brenner for. Den unge kvinnen elsker å bake og drømmer om å åpne sitt eget konditori. Når hun møter Piotr (Piotr Stramowski), en kjekk banksjef, aner hun ikke at dette møtet komme",
+   "premiere": "4 desember",
+   "imdb": {
+    "id": "tt52076144",
+    "rating": null,
+    "votes": null
+   },
+   "rt": null
   },
   {
    "id": "reisen-til-julestjernen-0",
@@ -2105,9 +2989,20 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/43400f30-a01e-4aeb-8250-f1428ca29034",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "15:35",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/583f52ba-2af2-453c-966a-d461d8f95e9d",
+     "avail": "many"
     }
    ],
-   "lastAny": "2026-12-11",
+   "lastAny": "2026-12-20",
    "endsSoon": null,
    "genre": [
     "Drama",
@@ -2128,7 +3023,7 @@
    "imdb": {
     "id": "tt0075128",
     "rating": 6.5,
-    "votes": 1609
+    "votes": 1610
    },
    "rt": null
   },
@@ -2153,7 +3048,7 @@
     }
    ],
    "lastAny": "2026-12-10",
-   "endsSoon": null,
+   "endsSoon": "2026-12-10",
    "genre": [
     "Animation",
     "Familiefilm",
@@ -2173,15 +3068,96 @@
    "imdb": {
     "id": "tt2056785",
     "rating": 8.6,
-    "votes": 36597
+    "votes": 36789
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/wildwood",
     "critics": 97,
-    "criticsCount": 202,
+    "criticsCount": 203,
     "audience": 96,
     "audienceCount": "5,000+ Verified Ratings"
    }
+  },
+  {
+   "id": "mysteriepakken",
+   "title": "Mysteriepakken",
+   "url": "https://www.nfkino.no/film/mysteriepakken?city=drammen",
+   "len": 80,
+   "age": "TBC",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100000817-1000034711.png?itok=k5Stjdrr",
+   "shows": [
+    {
+     "d": "2026-12-11",
+     "t": "15:30",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/bf7f765f-a1cb-4fde-8d3b-a0e95d2fc7d8",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "14:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/27cac8a6-15cc-482a-b65a-608a0a954ef7",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "16:00",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/96c7fda4-efc0-4c0e-abc4-2a3f4d9736ed",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "15:25",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/db38aed5-298d-4c28-81b6-3b35e4fbddfe",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "15:00",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/7cce12b6-c039-4e67-8a58-97027778068d",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-16",
+   "endsSoon": null,
+   "genre": [],
+   "orig": "Mysteriepakken",
+   "director": null,
+   "actors": [],
+   "lang": null,
+   "about": null,
+   "plot": "Hvert år dukker det opp en gave hos søsknene Edle og Brage. Avsenderen er hemmelig og pakken er sendt fra Arendal. Nå vil de finne ut hvem som står bak. Jakten på avsenderen blir en varm og nysgjerrig dokumentar om familie, tradisjoner og små mysterier som binder mennesker sammen.",
+   "premiere": "16 oktober",
+   "imdb": {
+    "id": "tt38673337",
+    "rating": 8.3,
+    "votes": 33
+   },
+   "rt": null
   },
   {
    "id": "eetha",
@@ -2226,8 +3202,8 @@
    "premiere": "11 desember",
    "imdb": {
     "id": "tt38840418",
-    "rating": 9.4,
-    "votes": 3740
+    "rating": 9.2,
+    "votes": 4631
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/eetha",
@@ -2277,9 +3253,20 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/016669e5-a801-4f09-9a97-31d8d5325728",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "20:30",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/1b314d3d-0144-408c-a175-fb9ac1040257",
+     "avail": "many"
     }
    ],
-   "lastAny": "2026-12-13",
+   "lastAny": "2026-12-14",
    "endsSoon": null,
    "genre": [
     "Action",
@@ -2301,7 +3288,7 @@
    "imdb": {
     "id": "tt9601292",
     "rating": 4.8,
-    "votes": 3479
+    "votes": 3486
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/the_fix_2026",
@@ -2309,6 +3296,74 @@
     "criticsCount": 36,
     "audience": 73,
     "audienceCount": "100+ Verified Ratings"
+   }
+  },
+  {
+   "id": "i-play-rocky",
+   "title": "I Play Rocky",
+   "url": "https://www.nfkino.no/film/i-play-rocky?city=drammen",
+   "len": 128,
+   "age": "9 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2026-12/gmnt-ba36778afb-176680-vst-6b1277a37977e.jpeg?itok=e2k81u8Y",
+   "shows": [
+    {
+     "d": "2026-12-11",
+     "t": "20:50",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Kinoklubb",
+      "Førpremiere"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/ea93da61-e38c-4ec1-a9e9-7fc364c86893",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "20:45",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Kinoklubb",
+      "Førpremiere"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/ece2c832-7cfb-483b-9d9f-9216ca37ca04",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2027-01-07",
+   "endsSoon": null,
+   "genre": [
+    "Drama",
+    "Komedie"
+   ],
+   "orig": "I Play Rocky",
+   "director": "Peter Farrelly",
+   "actors": [
+    "Matt Dillon",
+    "Jay Duplass",
+    "Tracy Letts",
+    "Anthony Ippolito",
+    "P.J. Byrne",
+    "Stephan James"
+   ],
+   "lang": "EN",
+   "about": "Årets feelgood film",
+   "plot": "I PLAY ROCKY er en feelgood film som forteller den utrolige historien om hvordan en ukjent skuespiller ved navn Sylvester Stallone mot alle odds fikk laget det som skulle bli et av de største fenomenene i Hollywoods historie: ROCKY - med han selv i hovedrollen. I PLAY ROCKY er regissert av Peter Farrelly som vant Oscar for GREEN BOOK og hovedrolleinnehaver Anthony Ippolito leverer en glimrende skuespillerprestasjon som Sylvester Stallone. I 2026 er det 50 år siden den opprinnelige ROCKY-filmen hadde kinopremiere i USA. I denne filmen får du se den utrolige og sanne historien om hvordan et av de største fenomenene i Hollywoods historie ble til. I PLAY ROCKY er en feelgood film med stort hjerte og mye humor. \"powerful, moving and inspiring\" - Deadline \"The film carries the same magic and fervor as the 1976 original\" - Variety \"an irresistible crowdpleaser\" - Awards Buzz",
+   "premiere": "25 desember",
+   "imdb": {
+    "id": "tt11995650",
+    "rating": 8.2,
+    "votes": 18093
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/i_play_rocky",
+    "critics": 88,
+    "criticsCount": 225,
+    "audience": 98,
+    "audienceCount": "2,500+ Verified Ratings"
    }
   },
   {
@@ -2360,15 +3415,15 @@
     },
     {
      "d": "2026-12-20",
-     "t": "13:10",
-     "room": "Sal 2",
+     "t": "11:30",
+     "room": "Sal 3",
      "tags": [
       "Norsk tale",
       "Norsk tekst",
       "Førpremiere",
       "Barnefilm"
      ],
-     "url": "https://www.nfkino.no/screening/2605/a895233b-490f-44f1-9b58-f54f93a9c544",
+     "url": "https://www.nfkino.no/screening/2605/ffb606a0-06b4-488f-b7b2-8b368d57fc4f",
      "avail": "many"
     }
    ],
@@ -2472,9 +3527,21 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/a781574e-e7ae-4438-99f3-bc62ad3a4bba",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "19:15",
+     "room": "Sal 2",
+     "tags": [
+      "LT",
+      "Eng. tekst",
+      "Engelsk Tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/d9dd43b3-3729-4a0e-9107-2c665b004530",
+     "avail": "many"
     }
    ],
-   "lastAny": "2026-12-12",
+   "lastAny": "2026-12-14",
    "endsSoon": null,
    "genre": [
     "Komedie",
@@ -2496,8 +3563,8 @@
    "premiere": "12 desember",
    "imdb": {
     "id": "tt45116436",
-    "rating": 5.0,
-    "votes": 7
+    "rating": 5.6,
+    "votes": 8
    },
    "rt": null
   },
@@ -2540,8 +3607,8 @@
    "premiere": "4 desember",
    "imdb": {
     "id": "tt27610832",
-    "rating": 7.8,
-    "votes": 8417
+    "rating": 8.7,
+    "votes": 16001
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/maatrubhumi_may_war_rest_in_peace",
@@ -2594,7 +3661,7 @@
    "imdb": {
     "id": "tt0104431",
     "rating": 6.9,
-    "votes": 467215
+    "votes": 467409
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/home_alone_2_lost_in_new_york",
@@ -2605,6 +3672,50 @@
    }
   },
   {
+   "id": "sangen-fra-skogene",
+   "title": "Sangen fra skogene",
+   "url": "https://www.nfkino.no/film/sangen-fra-skogene?city=drammen",
+   "len": 93,
+   "age": "Alle",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002619-1000031742.jpg?itok=agtCr8ZP",
+   "shows": [
+    {
+     "d": "2026-12-15",
+     "t": "11:30",
+     "room": "Sal 6",
+     "tags": [
+      "Org. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/587a2da6-6072-45fb-9cbc-9c6c44ce7c49",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-15",
+   "endsSoon": null,
+   "genre": [
+    "Dokumentar"
+   ],
+   "orig": "Le chant des forêts",
+   "director": "Vincent Munier",
+   "actors": [
+    "Vincent Munier",
+    "Simon Munier",
+    "Michel Munier"
+   ],
+   "lang": "FR",
+   "about": null,
+   "plot": "En slående vakker dokumentar om livet i skogen. Som ung gutt lærte regissør Vincent Munier å verdsette naturen av sin far. Nå er Vincents sønn på samme alder, og de tre generasjonene begir seg inn i de tette skogene i Frankrike for å oppleve fugler, hjorter og gaupe på nært hold. Bestefarens absolutte favoritt er tiuren, en fugl som nå har forsvunnet fra de franske skogene. For å gi barnebarnet mulighet til å oppleve den fantastiske fuglen, reiser de til Norge. Sangen fra skogene er en usedvanlig vakker film, preget av ro og undring. Den minner oss om all den glede naturen gir og hvor viktig det er at vi tar vare på den. Vincent Munier er en av verdens fremste naturfotografer. Med sitt kamera fanger han øyeblikk de færreste får oppleve, og gjør dem tilgjengelige for alle.",
+   "premiere": "23 oktober",
+   "imdb": {
+    "id": "tt32368068",
+    "rating": 7.7,
+    "votes": 1555
+   },
+   "rt": null
+  },
+  {
    "id": "dune-part-three",
    "title": "Dune: Part Three",
    "url": "https://www.nfkino.no/film/dune-part-three?city=drammen",
@@ -2612,6 +3723,18 @@
    "age": "15 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001531-1000035135.jpg?itok=BxIsbqfJ",
    "shows": [
+    {
+     "d": "2026-12-15",
+     "t": "20:00",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Førpremiere"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/ebc512e3-4ecc-416e-8ce2-7607c1b8bc18",
+     "avail": "many"
+    },
     {
      "d": "2026-12-15",
      "t": "20:00",
@@ -2626,13 +3749,25 @@
     },
     {
      "d": "2026-12-16",
-     "t": "13:45",
-     "room": "Sal 4",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/ce041031-543b-413d-80c5-204f62419f9a",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "13:40",
+     "room": "Sal 6",
      "tags": [
       "Eng. tale",
       "Norsk tekst"
      ],
-     "url": "https://www.nfkino.no/screening/2605/ea5c11ee-0d4c-451c-a7af-06d6757bda4e",
+     "url": "https://www.nfkino.no/screening/2605/c97d02ad-5ccf-456d-adfc-8a876b810a82",
      "avail": "many"
     },
     {
@@ -2822,6 +3957,50 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/d170f7ae-a9e6-4b71-a912-774389bf180a",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/d54d6d7b-3669-46a0-a021-1fbe01f7cd40",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "14:45",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/759215ef-e73b-4904-94ec-ac17492928e3",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "18:00",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/114f168d-22a5-4aa1-bca1-4a3e46336d4f",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "20:30",
+     "room": "Sal 1",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/fa5b31ec-ed1e-427d-9c5e-3c888127b6fa",
+     "avail": "many"
     }
    ],
    "lastAny": "2026-12-31",
@@ -2890,6 +4069,17 @@
     },
     {
      "d": "2026-12-16",
+     "t": "16:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Infinity Vision"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/e86c691b-bc28-4bdd-ae09-9bac28ab31ff",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-16",
      "t": "16:30",
      "room": "Sal 1",
      "tags": [
@@ -2908,6 +4098,17 @@
       "Infinity Vision"
      ],
      "url": "https://www.nfkino.no/screening/2605/dbb1398e-383c-48a8-9a12-aa6347ee1b4b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "17:30",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tekst",
+      "Infinity Vision"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/af1508e5-20e7-481b-ba98-3e559c581197",
      "avail": "many"
     },
     {
@@ -2949,7 +4150,6 @@
      "room": "Sal 6",
      "tags": [
       "Norsk tekst",
-      "Infinity Vision",
       "Babykino"
      ],
      "url": "https://www.nfkino.no/screening/2605/e0aa268f-3bd6-4591-931b-8550441545c1",
@@ -2993,8 +4193,7 @@
      "t": "20:15",
      "room": "Sal 6",
      "tags": [
-      "Norsk tekst",
-      "Infinity Vision"
+      "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/716725c6-31b9-4ed2-bc27-dfe56ae154d6",
      "avail": "many"
@@ -3213,6 +4412,68 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/c8f8c2b6-790e-405c-8ed5-519d591c7064",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "12:30",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/0067fae9-ba70-48fb-bc48-b684c7253d63",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "13:30",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tekst",
+      "Infinity Vision"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/030f2e6e-4a2b-4b7d-a4d3-ceab96b770d7",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "16:00",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/75c5f3ae-0100-48bb-a4c8-505953afecaf",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "17:00",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tekst",
+      "Infinity Vision"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/a8e231c9-4429-4bfc-bbf3-8054a9a47337",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "19:30",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/bdeb1c17-19f7-4114-9549-1b01cece93b6",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "20:00",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/5dac5a6b-c88b-4086-95dd-79df87d97e29",
+     "avail": "many"
     }
    ],
    "lastAny": "2026-12-31",
@@ -3297,6 +4558,59 @@
    "rt": null
   },
   {
+   "id": "wicker",
+   "title": "Wicker",
+   "url": "https://www.nfkino.no/film/wicker?city=drammen",
+   "len": 105,
+   "age": "12 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001524-1000034678.jpg?itok=-8ZGQWec",
+   "shows": [
+    {
+     "d": "2026-12-20",
+     "t": "17:50",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Førpremiere"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/1a0f1b17-cab1-4914-87f0-2f998b8813f4",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2027-01-07",
+   "endsSoon": null,
+   "genre": [
+    "Komedie",
+    "Romantikk"
+   ],
+   "orig": "Wicker",
+   "director": "Eleanor Wilson, Alex Huston Fischer",
+   "actors": [
+    "Olivia Colman",
+    "Alexander Skarsgård",
+    "Ella Bruccoleri",
+    "Elizabeth Debicki",
+    "Richard E. Grant Richard"
+   ],
+   "lang": "EN",
+   "about": "Olivia Colman og Alexander Skarsgård i en sjarmerende og underfundig romantisk komedie om kjærlighet, ensomhet og en svært uvanlig drømmeprins",
+   "plot": "Oscar-vinner Olivia Colman spiller en fisker som bor i en liten kystby. En dag får hun nok av tilværelsen som enslig kvinne omgitt av smålige naboer og lukten av fisk. Hun bestemmer seg for å bestille seg en flettet mann (Alexander Skarsgård) fra en kurvmaker. Det uvanlige kjærlighetsforholdet mellom henne og den sjarmerende skapningen vekker både oppsikt, sjalusi og kaos i det konservative lokalsamfunnet. Filmen hadde premiere på Sundance-festivalen, hvor den fikk strålende mottakelse.",
+   "premiere": "25 desember",
+   "imdb": {
+    "id": "tt29611136",
+    "rating": 7.2,
+    "votes": 16230
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/wicker",
+    "critics": 94,
+    "criticsCount": 217,
+    "audience": 91,
+    "audienceCount": "1,000+ Verified Ratings"
+   }
+  },
+  {
    "id": "holiday-2006",
    "title": "The Holiday (2006)",
    "url": "https://www.nfkino.no/film/holiday-2006?city=drammen",
@@ -3339,7 +4653,7 @@
    "imdb": {
     "id": "tt0457939",
     "rating": 7.0,
-    "votes": 374779
+    "votes": 374997
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/the_holiday",
