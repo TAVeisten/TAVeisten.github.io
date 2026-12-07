@@ -332,7 +332,7 @@ const tvGone = new Set();
 /* «Nytt siden sist»: shared for all devices in nytt.json in the repo. sett = when the box was last opened, snap = last known status per series, items = what has changed, varsel = series that became «Uten TVmaze» and are not handled yet */
 const NFILE = "musikk-film-serier/nytt.json";
 let nytt = {sett:"", snap:{}, items:[], varsel:{}}, nyttSeenLocal = store.get("mfs-nytt-sett") || "";
-const F = { so:store.get("mfs-sort") || "", fv:"", tv2:"", gq:"", tj:"", st:"", fs:"", tl:"", tg:"", ml:"", md:"", bl:"", bd:"" };
+const F = { so:"", fv:"", tv2:"", gq:"", tj:"", st:"", fs:"", tl:"", tg:"", ml:"", md:"", bl:"", bd:"" };
 
 /* ---------- tid ---------- */
 const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
@@ -1026,7 +1026,7 @@ const view$ = $("view");
 $("gq").addEventListener("input", e => { F.gq = e.target.value; sokVis = true; back = null; [...shut].forEach(id => { if(id.startsWith("hit-")) shut.delete(id); }); render(); });
 $("gq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); e.target.blur(); } });
 $("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; sokVis = false; render(); });
-view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
+view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; render(); } });
 /* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første.
    Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, til samme sted. Bytter du fane i stedet, fjernes filteret hoppet satte */
 let back = null;
@@ -1057,7 +1057,7 @@ view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; if(F[k]) openSecs(FLIST[k] || [view + "-liste"]); else render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
-    if(a.dataset.a === "nullstill"){ const r = $("nullRow"), ks = r.dataset.keys.split(","); ks.forEach(k => F[k] = ""); if(ks.includes("so")) store.set("mfs-sort", "");
+    if(a.dataset.a === "nullstill"){ const r = $("nullRow"), ks = r.dataset.keys.split(","); ks.forEach(k => F[k] = "");
       if("mv" in r.dataset) MV.tv = MV.ny = false;
       back = null; sokVis = false; render();   /* first the filters, so every section of the tab is drawn, then the sections */
       tabSecs().forEach(id => SHUT0.has(id) ? shut.add(id) : shut.delete(id)); render(); }

@@ -303,7 +303,7 @@ const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.
 const DELER = ["Europa","Asia","Afrika","Nord-Amerika","Sør-Amerika","Oseania"];
 const TYPER = ["Jobb","Privat","Begge"];
 const TYPETXT = {Jobb:"Jobb", Privat:"Privat", Begge:"Jobb og privat"};
-let data = null, loadedAt = new Date(), shut = new Set(store.get("land-lukket") || []), valgt = "";
+let data = null, loadedAt = new Date(), shut = new Set(), valgt = "";
 let edit = false, toastT = null;
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "land/data.json";
 /* én GitHub-nøkkel for alle sidene på taveisten.github.io (tav-ghtoken); nøkler under de gamle navnene flyttes hit */
@@ -346,7 +346,7 @@ async function save(msg, change){
   }
   data = JSON.parse(before); render(); toast("Lagring feilet. Prøv igjen.", true); return false;
 }
-const F = { q:"", del:"", type:"", so:store.get("land-sort") || "del" };
+const F = { q:"", del:"", type:"", so:"del" };
 
 const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
@@ -437,7 +437,7 @@ const tipFor = x => `<b>${esc(x.navn)}</b> · ${esc(x.del)} · ${TYPETXT[x.type]
 function showOnMap(kart){
   const x = data.land.find(l => l.kart === kart); if(!x) return;
   valgt = x.navn;
-  if(shut.has("kart")){ shut.delete("kart"); store.set("land-lukket", [...shut]); }
+  if(shut.has("kart")){ shut.delete("kart"); }
   render();
   if(!map) return;
   const b = mainBounds(kart); if(b) map.fitBounds(b, {padding:[24,24], maxZoom:7});
@@ -457,21 +457,21 @@ view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.t
 /* Verdensdel (fra nedtrekkslista eller en stolpe under Fordeling): kartet åpnes, zoomer dit og siden ruller opp til kartet.
    Velges verdensdelen bort, går kartet tilbake til hele verden */
 function zoomDel(){
-  if(F.del && shut.has("kart")){ shut.delete("kart"); store.set("land-lukket", [...shut]); render(); }
+  if(F.del && shut.has("kart")){ shut.delete("kart"); render(); }
   if(map){ map.invalidateSize(); if(F.del) map.fitBounds(CONTB[F.del]); else home(); }
   if(F.del) $("mapbox").scrollIntoView({behavior:"smooth", block:"center"});
 }
-view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ e.target.blur(); F[k] = e.target.value; if(k === "so") store.set("land-sort", F.so); render(); if(k === "del") zoomDel(); } });
+view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ e.target.blur(); F[k] = e.target.value; render(); if(k === "del") zoomDel(); } });
 view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v;
     /* Jobb/privat: «Alle land» åpnes og siden ruller dit. Verdensdel: se zoomDel */
-    if(F[k] && shut.has("liste")){ shut.delete("liste"); store.set("land-lukket", [...shut]); }
+    if(F[k] && shut.has("liste")){ shut.delete("liste"); }
     render();
     if(k === "del") zoomDel(); else if(F[k]) view$.querySelector('[data-sec="liste"]').scrollIntoView({block:"start"});
     return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
-    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; F.so = "del"; store.set("land-sort", "del"); shut.clear(); store.set("land-lukket", []); valgt = ""; render(); home(); syncNull(); }
+    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; F.so = "del"; shut.clear(); valgt = ""; render(); home(); syncNull(); }
     else if(a.dataset.a === "ny") dialog(null);
     else if(a.dataset.a === "endre") dialog(a.dataset.k);
     return; }
@@ -486,7 +486,7 @@ function toggleSec(s){
   const id = s.dataset.sec, open = !s.classList.contains("open");
   s.classList.toggle("open", open); s.firstElementChild.setAttribute("aria-expanded", String(open));
   if(open) shut.delete(id); else shut.add(id);
-  store.set("land-lukket", [...shut]); syncNull();
+  syncNull();
   if(open && id === "kart" && map){ map.invalidateSize(); if(map.getZoom() <= homeZ + .05) home(); }
   $("alleBtn").textContent = shut.size ? "Åpne alle" : "Lukk alle";
   if(!open && s.getBoundingClientRect().top < 0) s.scrollIntoView({block:"start"});
@@ -633,7 +633,7 @@ function dialog(kart){
   });
   setTimeout(() => q(x ? "dNavn" : "dLand").focus(), 30);
 }
-$("alleBtn").addEventListener("click", () => { const ids = ["kart","fordeling","liste"]; if(shut.size){ shut.clear(); } else ids.forEach(i => shut.add(i)); store.set("land-lukket", [...shut]); render(); if(shut.size) window.scrollTo(0, 0); });
+$("alleBtn").addEventListener("click", () => { const ids = ["kart","fordeling","liste"]; if(shut.size){ shut.clear(); } else ids.forEach(i => shut.add(i)); render(); if(shut.size) window.scrollTo(0, 0); });
 function setEdit(on){
   edit = on; $("editTgl").textContent = on ? "Ferdig med å endre" : "Endre lista";
   $("editDone").parentElement.classList.toggle("on", on); $("editDone").parentElement.hidden = $("editDone").hidden = $("editInfo").hidden = !on; keyUi();
