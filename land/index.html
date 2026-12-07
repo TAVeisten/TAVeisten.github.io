@@ -400,7 +400,8 @@ function render(){
 
   /* Liste */
   const q = F.q.trim().toLowerCase();
-  const hits = L.filter(x => (!F.del || x.del === F.del) && (!F.type || x.type === F.type) && (!q || x.navn.toLowerCase().includes(q) || x.excel.toLowerCase().includes(q)));
+  const qOk = x => !q || x.navn.toLowerCase().includes(q) || x.excel.toLowerCase().includes(q);
+  const hits = L.filter(x => (!F.del || x.del === F.del) && (!F.type || x.type === F.type) && qOk(x));
   const on = k => F[k] ? " on" : "";
   /* Søk, filtre og «Nullstill alt» står over seksjonene, så de er der også når «Alle land» er lukket */
   let top = `<div class="controls">
@@ -419,8 +420,9 @@ function render(){
   h += sec("liste", "Alle land", grp.length, lb);
   h = top + h;
 
-  /* Fordeling */
-  h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
+  /* Fordeling: hver graf teller landene som passer med søket og det andre filteret; valget i grafen selv vises som markert stolpe */
+  const gDel = count(L.filter(x => qOk(x) && (!F.type || x.type === F.type)), "del"), gType = count(L.filter(x => qOk(x) && (!F.del || x.del === F.del)), "type");
+  h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", gDel, DELER)}${bars("Jobb eller privat", "type", gType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
 
   const y = window.scrollY, act = document.activeElement, ak = act && act.tagName === "INPUT" && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
   $("view").innerHTML = h;

@@ -332,7 +332,7 @@ const tvGone = new Set();
 /* «Nytt siden sist»: shared for all devices in nytt.json in the repo. sett = when the box was last opened, snap = last known status per series, items = what has changed, varsel = series that became «Uten TVmaze» and are not handled yet */
 const NFILE = "musikk-film-serier/nytt.json";
 let nytt = {sett:"", snap:{}, items:[], varsel:{}}, nyttSeenLocal = store.get("mfs-nytt-sett") || "";
-const F = { so:"", fv:"", tv2:"", gq:"", tj:"", st:"", fs:"", tl:"", tg:"", ml:"", md:"", bl:"", bd:"" };
+const F = { so:"", fv:"", tv2:"", gq:"", tj:"", st:"", fs:"", tl:"", tg:"", ml:"", md:"", bl:"", bd:"", pl:"", pd:"" };
 
 /* ---------- tid ---------- */
 const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
@@ -764,7 +764,7 @@ function vSerier(){
     body += sect("w-" + k, label, ant(g.length, g.length, "serier"), `${sortRow}<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
   h += sect("wait", "Venter på", groups.filter(([k]) => by[k]).length || ant(0, 0, "serier"), body || `<div class="empty">Ingen serier her.</div>`, 2);
   const tjc = {}; all.map(x => x[0]).filter(s => mS(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
-  if(now.length || wait.length) h += sect("fordeling", "Fordeling", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
+  if(Object.keys(tjc).length) h += sect("fordeling", "Fordeling", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
   return h;
 }
 
@@ -802,13 +802,13 @@ function vFerdig(){
   let h = `<div class="sum"><div class="hl" data-go="fe-liste"><b>${data.ferdig.length}</b><span>Serier sett</span></div><div data-go="fe-liste"><b>${seasons}</b><span>Sesonger</span></div></div>`;
   h += `<div class="controls"><select class="ctl${F.fv ? " on" : ""}" data-k="fv" aria-label="Status">${opt("","Alle statuser",F.fv)}${opt("ny","Med ny sesong",F.fv)}${opt("notv","Uten TVmaze",F.fv)}</select>
     </div>${resetBtn(["fv","fs"], true)}` + merkRow();
-  if(!list.length) return h + `<div class="empty">Ingen treff.</div>`;
-  let last = "", body = "";
+  let last = "", body = list.length ? "" : `<div class="empty">Ingen treff.</div>`;
   list.forEach(f => { const L = /^[0-9]/.test(f.t) ? "0–9" : f.t.charAt(0).toUpperCase();
     if(L !== last){ body += `<div class="letter">${esc(L)}</div>`; last = L; }
     const ns = newSeason(f);
     body += `<div class="it">${esc(f.t)}${f.s ? `<span>${esc(f.s)}</span>` : ""}${ns && MV.ny ? ` <span class="tag hl">${esc(ns.txt)}</span>` : ""}${f.tv || !MV.tv ? "" : ` <span class="tag">Uten TVmaze</span>`}</div>`; });
   const sc = count(data.ferdig.filter(fq), sGr);
+  if(!Object.keys(sc).length) return h + sect("fe-liste", "Serier", ant(0, data.ferdig.length, "serier"), body, 2);
   return h + sect("fe-liste", "Serier", ant(list.length, data.ferdig.length, "serier"), `<div class="fs">${body}</div>`, 2) + sect("fe-graf", "Fordeling", null, `<div class="charts">${bars("Antall sesonger", sc, "fs", F.fs, 6)}</div>`, 2);
 }
 
@@ -824,7 +824,8 @@ function vTopp(){
     <select class="ctl${F.tv2 ? " on" : ""}" data-k="tv2" aria-label="Status">${opt("","Alle statuser",F.tv2)}${opt("ny","Med ny sesong",F.tv2)}${opt("notv","Uten TVmaze",F.tv2)}</select>
     </div>${resetBtn(["tl","tg","tv2"], true)}` + merkRow();
   h += sect("tp-liste", "Serier", ant(list.length, T.length, "serier"), list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${T.indexOf(s) + 1}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div>${(ns => ns && MV.ny ? `<div class="tags" style="margin-top:3px"><span class="tag hl">${esc(ns.txt)}</span></div>` : "")(newSeason(s))}${s.tv || !MV.tv ? "" : `<div class="tags" style="margin-top:3px"><span class="tag">Uten TVmaze</span></div>`}</div><span class="r">S1${s.s > 1 ? "-" + s.s : ""} · ${s.ep} ep.<br>${esc(s.tid)}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  if(list.length) h += sect("tp-graf", "Fordeling", null, `<div class="charts">${bars("Land", count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`, 2);
+  const cL = count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), cG = count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid)));
+  if(Object.keys(cL).length || Object.keys(cG).length) h += sect("tp-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, "tl", F.tl, 8)}${bars("Startet", cG, "tg", F.tg, 6)}</div>`, 2);
   return h;
 }
 
@@ -836,19 +837,23 @@ function vFilmer(){
   h += `<div class="controls"><select class="ctl${F.ml ? " on" : ""}" data-k="ml" aria-label="Land">${opt("","Alle land",F.ml)}${Object.keys(count(M, f => lands(f.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.ml)).join("")}</select>
     </div>${resetBtn(["ml","md"])}`;
   h += sect("fi-liste", "Filmer", ant(list.length, M.length, "filmer"), list.length ? `<div class="list">${list.map(f => `<div class="row"><span class="n">${f.n}</span><div><div class="tt">${esc(f.t)}</div><div class="sub">${esc(f.g)} · ${esc(f.l)}</div>${f.f.length ? `<details class="seq"><summary>${f.f.length} oppfølger${f.f.length > 1 ? "e" : ""}</summary><ul>${f.f.map(x => `<li>${esc(x.t)} (${esc(String(x.d).slice(0,4))})</li>`).join("")}</ul></details>` : ""}</div><span class="r">${esc(String(f.d).slice(0,4))}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  if(list.length) h += sect("fi-graf", "Fordeling", null, `<div class="charts">${bars("Land", count(M.filter(f => fq(f) && fd(f)), f => lands(f.l)), "ml", F.ml, 8)}${bars("Tiår", count(M.filter(f => fq(f) && fl(f)), f => decade(yr(f))), "md", F.md, 8)}</div>`, 2);
+  const cL = count(M.filter(f => fq(f) && fd(f)), f => lands(f.l)), cD = count(M.filter(f => fq(f) && fl(f)), f => decade(yr(f)));
+  if(Object.keys(cL).length || Object.keys(cD).length) h += sect("fi-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, "ml", F.ml, 8)}${bars("Tiår", cD, "md", F.md, 8)}</div>`, 2);
   return h;
 }
 
 function vMusikk(kind){
   const A = data[kind], bal = kind === "ballader";
   const fq = mA;
-  const fl = x => !F.bl || x.l === F.bl, fd = x => !F.bd || decade(x.y) === F.bd;
+  /* Album og ballader har hvert sitt land- og tiårsfilter (bl/bd og pl/pd), så et valg på den ene fanen ikke filtrerer den andre */
+  const kL = bal ? "pl" : "bl", kD = bal ? "pd" : "bd";
+  const fl = x => !F[kL] || x.l === F[kL], fd = x => !F[kD] || decade(x.y) === F[kD];
   const list = A.filter(x => fq(x) && fl(x) && fd(x));
   let h = `<div class="sum"><div data-go="${kind}-liste"><b>${A.length}</b><span>${bal ? "Låter" : "Album"}</span></div><div data-go="${kind}-liste"><b>${Object.keys(count(A, x => x.a)).length}</b><span>Artister</span></div></div>`;
-  h += resetBtn(["bl","bd"]);
+  h += resetBtn([kL, kD]);
   h += sect(kind + "-liste", bal ? "Låter" : "Album", ant(list.length, A.length, bal ? "låter" : "album"), list.length ? `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  if(list.length) h += sect(kind + "-graf", "Fordeling", null, `<div class="charts">${bars("Land", count(A.filter(x => fq(x) && fd(x)), x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A.filter(x => fq(x) && fl(x)), x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
+  const cL = count(A.filter(x => fq(x) && fd(x)), x => x.l), cD = count(A.filter(x => fq(x) && fl(x)), x => decade(x.y));
+  if(Object.keys(cL).length || Object.keys(cD).length) h += sect(kind + "-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, kL, F[kL], 8)}${bars("Tiår", cD, kD, F[kD], 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
   return h;
 }
 /* «Nullstill alt» gjelder bare fanen den står i: søket, fanens filtre og sortering, avkrysningene (seriefanene) og seksjonene på fanen,
@@ -1063,8 +1068,8 @@ view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[
 /* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første.
    Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, til samme sted. Bytter du fane i stedet, fjernes filteret hoppet satte */
 let back = null;
-/* Lista en filterstolpe gjelder; åpnes og rulles til når filteret settes. bl og bd (album og ballader) gjelder lista på fanen de står på */
-const FLIST = {tj:["now","wait"], fs:["fe-liste"], tl:["tp-liste"], tg:["tp-liste"], ml:["fi-liste"], md:["fi-liste"]};
+/* Lista en filterstolpe gjelder; åpnes og rulles til når filteret settes */
+const FLIST = {tj:["now","wait"], fs:["fe-liste"], tl:["tp-liste"], tg:["tp-liste"], ml:["fi-liste"], md:["fi-liste"], bl:["album-liste"], bd:["album-liste"], pl:["ballader-liste"], pd:["ballader-liste"]};
 function goTo(spec){
   const [path, q] = spec.split("?"), [v, list] = path.includes(":") ? path.split(":") : [view, path], ids = list.split(",");
   if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back.ids = ids; } else back = {view, shut:[...shut], F:{...F}, ids, y:scrollY, sok:sokVis};
@@ -1087,7 +1092,7 @@ function openSecs(ids){
 }
 view$.addEventListener("click", e => {
   const go = e.target.closest(".sum>[data-go],.br[data-go],.row[data-go]"); if(go){ goTo(go.dataset.go); return; }
-  const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; if(F[k]) openSecs(FLIST[k] || [view + "-liste"]); else render(); return; }
+  const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; if(F[k]) openSecs(FLIST[k]); else render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
     if(a.dataset.a === "nullstill"){ const r = $("nullRow"), ks = r.dataset.keys.split(","); ks.forEach(k => F[k] = "");
