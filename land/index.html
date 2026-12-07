@@ -400,13 +400,14 @@ function render(){
   const q = F.q.trim().toLowerCase();
   const hits = L.filter(x => (!F.del || x.del === F.del) && (!F.type || x.type === F.type) && (!q || x.navn.toLowerCase().includes(q) || x.excel.toLowerCase().includes(q)));
   const on = k => F[k] ? " on" : "";
-  let lb = (edit ? `<div class="addrow"><button class="btn pri" type="button" data-a="ny">Legg til land</button></div>` : "") + `<div class="controls">
+  /* Søk, filtre og «Nullstill alt» står over seksjonene, så de er der også når «Alle land» er lukket */
+  let top = `<div class="controls">
       <input class="ctl" type="search" data-k="q" placeholder="Søk etter land" value="${esc(F.q)}" aria-label="Søk etter land">
       <select class="ctl${on("del")}" data-k="del" aria-label="Verdensdel"><option value="">Alle verdensdeler</option>${DELER.filter(d => cDel[d]).map(d => `<option${F.del === d ? " selected" : ""}>${d}</option>`).join("")}</select>
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>
     </div>`;
-  lb += `<div class="nullrow" id="nullRow" hidden><button class="btn" type="button" data-a="nullstill">Nullstill alt</button></div>`;
-  lb += `<p class="listhint">Trykk på et land for å se det på kartet.</p>`;
+  top += `<div class="nullrow" id="nullRow" hidden><button class="btn" type="button" data-a="nullstill">Nullstill alt</button></div>`;
+  let lb = (edit ? `<div class="addrow"><button class="btn pri" type="button" data-a="ny">Legg til land</button></div>` : "") + `<p class="listhint">Trykk på et land for å se det på kartet.</p>`;
   const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
   /* Hver verdensdel er en egen undergruppe; «Alle land» viser antall verdensdeler med treff */
   const grp = DELER.filter(d => hits.some(x => x.del === d));
@@ -414,6 +415,7 @@ function render(){
   grp.forEach(d => { const g = hits.filter(x => x.del === d).sort(sortNavn);
     lb += sec("d-" + d, d, (g.length === cDel[d] ? g.length : g.length + " av " + cDel[d]) + " land", `<div class="list">${g.map(row).join("")}</div>`, true); });
   h += sec("liste", "Alle land", grp.length, lb);
+  h = top + h;
 
   /* Fordeling */
   h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
