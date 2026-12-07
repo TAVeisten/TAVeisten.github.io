@@ -303,8 +303,8 @@ const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.
 const DELER = ["Europa","Asia","Afrika","Nord-Amerika","Sør-Amerika","Oseania"];
 const TYPER = ["Jobb","Privat","Begge"];
 const TYPETXT = {Jobb:"Jobb", Privat:"Privat", Begge:"Jobb og privat"};
-/* Lukket når siden åpnes: Fordeling. Alt annet er åpent */
-const LUKKET0 = ["fordeling"];
+/* Alt er åpent når siden åpnes */
+const LUKKET0 = [];
 let data = null, loadedAt = new Date(), shut = new Set(LUKKET0), valgt = "";
 let edit = false, toastT = null;
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "land/data.json";
