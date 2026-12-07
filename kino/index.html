@@ -442,8 +442,9 @@ function short(n){ if(n == null || n === "") return ""; let plus = "";
   return t.replace(",0 "," ").replace(",0k","k") + plus; }
 
 /* Standard for filtrene: søk tomt, alle sjangre, alle filmer, hele dagen, «Skjul visninger som har startet» på, de to andre av */
-function filtersOn(){ return $("q").value.trim() !== "" || $("genre").value !== "" || $("age").value !== "99" || $("when").value !== ""
-  || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked || $("sort").value !== "time" || dir !== 1 || day !== firstDay; }
+function searchOn(){ return $("q").value.trim() !== "" || $("genre").value !== "" || $("age").value !== "99" || $("when").value !== ""
+  || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked || $("sort").value !== "time" || dir !== 1; }
+function filtersOn(){ return searchOn() || day !== firstDay; }
 function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; $("sort").value="time"; dir=1; day=firstDay; renderDays();
   const nb = $("news"); nb.querySelectorAll("details[open]").forEach(d => d.open = false); if(nb.classList.contains("open")) togNews(); render(); }
 
@@ -486,7 +487,7 @@ function render(){
   $("count").textContent = rows.length ? `${rows.length} ${rows.length===1?"film":"filmer"}` : "";
   if(!rows.length){
     /* Tom liste: teksten sier hvorfor; «Nullstill alt» står bare på sin vanlige plass under avkrysningene */
-    const why = filtersOn() ? "Ingen filmer passer med søket og filtrene for denne dagen." : day === firstDay ? "Ingen flere visninger i dag." : "Ingen visninger denne dagen.";
+    const why = searchOn() ? "Ingen filmer passer med søket og filtrene for denne dagen." : day === firstDay ? "Ingen flere visninger i dag." : "Ingen visninger denne dagen.";
     $("list").innerHTML = `<div class="empty">${why}</div>`;
     return;
   }
