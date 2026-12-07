@@ -653,7 +653,7 @@ function treffVis(){
   ].filter(g => g[2].length);
   const n = groups.reduce((t,g) => t + g[2].length, 0);
   const body = groups.map(([v, name, rows]) => sect("hit-" + v, name, rows.length, `<div class="list">${rows.map(([t, sub, secs]) => `<div class="row f" data-go="${esc(v + ":" + secs)}" role="button" tabindex="0"><div><div class="tt">${esc(t)}</div><div class="sub">${esc(sub)}</div></div></div>`).join("")}</div>`, 2)).join("");
-  return `<h2 class="treffh">Treff i alle faner <small>(${n})</small></h2>` + (body || `<div class="empty">Ingen treff.</div>`);
+  return resetBtn(["tj","st","fv","fs","tl","tg","tv2","ml","md","bl","bd"]) + `<h2 class="treffh">Treff i alle faner <small>(${n})</small></h2>` + (body || `<div class="empty">Ingen treff.</div>`);
 }
 function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
 /* Stolpediagram. key: trykk på en stolpe filtrerer lista og åpner den (se FLIST); go(k): trykk går til lista stolpen gjelder (se goTo); ingen av dem: bare visning.
