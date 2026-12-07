@@ -471,6 +471,13 @@ function nyttRun(){
     const add = first ? [] : nyttDiff(cur.snap, snap).filter(i => !ids.has(i.id)).map(i => Object.assign({t:now}, i));
     /* Nytt som er sett, forsvinner når det kommer noe nytt; det du ikke har sett, blir stående */
     if(add.length) cur.items = [...add, ...cur.items.filter(i => i.t > (cur.sett || ""))].slice(0, 60);
+    /* En melding om ny sesong går ut igjen når sjekken viser at sesongen likevel ikke er bekreftet */
+    cur.items = cur.items.filter(i => {
+      const [k, t, v] = i.id.split("|"), st = snap[k + "|" + t];
+      if(k === "v") return st !== "unconf";
+      if(k === "n") return st == null || st >= +v;
+      return true;
+    });
     if(cur.snap._tv) Object.keys(snap).forEach(k => { if(k.startsWith("tv|") && !cur.snap[k]) cur.varsel[k.slice(3)] = now; });
     Object.keys(cur.varsel).forEach(t => { if(!notv.has(t)) delete cur.varsel[t]; });
     const keep = Object.assign({}, cur.snap); Object.keys(keep).forEach(k => { if(k.startsWith("ep|") || k.startsWith("tv|")) delete keep[k]; });
