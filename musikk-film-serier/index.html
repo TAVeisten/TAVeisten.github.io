@@ -692,7 +692,7 @@ function merkRow(){
   return `<div class="mrk"><label><input type="checkbox" data-m="tv"${MV.tv ? " checked" : ""}> Vis «Uten TVmaze»</label><label><input type="checkbox" data-m="ny"${MV.ny ? " checked" : ""}> Vis ny sesong</label><span>· gjelder alle seriefanene</span></div>`;
 }
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
-const SHUT0 = new Set(["nytt","w-conf","w-unconf"]);
+const SHUT0 = new Set(["nytt","w-conf","w-unconf","ov-graf","fordeling","fe-graf","tp-graf","fi-graf","album-graf","ballader-graf"]);
 let shut = new Set(SHUT0);
 // Åpne alle / Lukk alle for the tab that is shown: at the right end of the checkbox line when the tab has one, else in its own row right above the first part; hidden when the tab has fewer than two parts
 const allRow = $("allRow"), alleBtn = $("alleBtn");

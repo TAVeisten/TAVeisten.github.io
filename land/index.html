@@ -303,7 +303,9 @@ const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.
 const DELER = ["Europa","Asia","Afrika","Nord-Amerika","Sør-Amerika","Oseania"];
 const TYPER = ["Jobb","Privat","Begge"];
 const TYPETXT = {Jobb:"Jobb", Privat:"Privat", Begge:"Jobb og privat"};
-let data = null, loadedAt = new Date(), shut = new Set(), valgt = "";
+/* Lukket når siden åpnes: Fordeling. Alt annet er åpent */
+const LUKKET0 = ["fordeling"];
+let data = null, loadedAt = new Date(), shut = new Set(LUKKET0), valgt = "";
 let edit = false, toastT = null;
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "land/data.json";
 /* én GitHub-nøkkel for alle sidene på taveisten.github.io (tav-ghtoken); nøkler under de gamle navnene flyttes hit */
@@ -430,7 +432,7 @@ function render(){
    Knappen vises når noe av dette er endret */
 function syncNull(){
   const r = $("nullRow"); if(!r) return;
-  r.hidden = !(F.q || F.del || F.type || F.so !== "del" || shut.size || valgt || (map && map.getZoom() > homeZ + .05));
+  r.hidden = !(F.q || F.del || F.type || F.so !== "del" || shut.size !== LUKKET0.length || LUKKET0.some(i => !shut.has(i)) || valgt || (map && map.getZoom() > homeZ + .05));
 }
 const tipFor = x => `<b>${esc(x.navn)}</b> · ${esc(x.del)} · ${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}`;
 /* Trykk på et land i lista: kartet åpnes, zoomer til landet og markerer det */
@@ -471,7 +473,7 @@ view$.addEventListener("click", e => {
     return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
-    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; F.so = "del"; shut.clear(); valgt = ""; render(); home(); syncNull(); }
+    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; F.so = "del"; shut = new Set(LUKKET0); valgt = ""; render(); home(); syncNull(); }
     else if(a.dataset.a === "ny") dialog(null);
     else if(a.dataset.a === "endre") dialog(a.dataset.k);
     return; }
