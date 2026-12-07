@@ -302,8 +302,10 @@ const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.
 const DELER = ["Afrika","Asia","Europa","Nord-Amerika","Oseania","Sør-Amerika"];
 const TYPER = ["Jobb","Privat","Begge"];
 const TYPETXT = {Jobb:"Jobb", Privat:"Privat", Begge:"Jobb og privat"};
-/* Alt er åpent når siden åpnes */
-const LUKKET0 = [];
+/* Når siden åpnes er Kart, Alle land og Fordeling åpne og verdensdelene lukket */
+const LUKKET0 = DELER.map(d => "d-" + d);
+/* Med søk eller filter åpnes verdensdelene med treff; uten søk og filter lukkes de igjen */
+function delerEtterFilter(){ const på = !!(F.q.trim() || F.del || F.type); DELER.forEach(d => på ? shut.delete("d-" + d) : shut.add("d-" + d)); }
 let data = null, loadedAt = new Date(), shut = new Set(LUKKET0), valgt = "";
 let edit = false, toastT = null;
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "land/data.json";
@@ -457,7 +459,7 @@ function markMap(){
   Object.entries(LAYERS).forEach(([n, l]) => { l.setStyle(st(n)); if(valgt && byKart[n] && byKart[n].navn === valgt) l.bringToFront(); });
 }
 const view$ = $("view");
-view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
+view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ const før = !!F.q.trim(); F[k] = e.target.value; if(før !== !!F.q.trim()) delerEtterFilter(); render(); } });
 /* Verdensdel (fra nedtrekkslista eller en stolpe under Fordeling): kartet åpnes, zoomer dit og siden ruller opp til kartet.
    Velges verdensdelen bort, går kartet tilbake til hele verden */
 function zoomDel(){
@@ -465,11 +467,12 @@ function zoomDel(){
   if(map){ map.invalidateSize(); if(F.del) map.fitBounds(CONTB[F.del]); else home(); }
   if(F.del) $("mapbox").scrollIntoView({behavior:"smooth", block:"center"});
 }
-view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ e.target.blur(); F[k] = e.target.value; render(); if(k === "del") zoomDel(); } });
+view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ e.target.blur(); F[k] = e.target.value; delerEtterFilter(); render(); if(k === "del") zoomDel(); } });
 view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v;
     /* Jobb/privat: «Alle land» åpnes og siden ruller dit. Verdensdel: se zoomDel */
-    if(F[k]) [...shut].forEach(i => { if(i === "liste" || i.startsWith("d-")) shut.delete(i); });
+    if(F[k]) shut.delete("liste");
+    delerEtterFilter();
     render();
     if(k === "del") zoomDel(); else if(F[k]) view$.querySelector('[data-sec="liste"]').scrollIntoView({block:"start"});
     return; }
