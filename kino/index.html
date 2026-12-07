@@ -485,8 +485,9 @@ function render(){
 
   $("count").textContent = rows.length ? `${rows.length} ${rows.length===1?"film":"filmer"}` : "";
   if(!rows.length){
-    $("list").innerHTML = `<div class="empty">Ingen filmer passer med søket og filtrene for denne dagen.<br><button type="button" id="reset">Nullstill alt</button></div>`;
-    $("reset").onclick = resetFilters;
+    /* Tom liste: teksten sier hvorfor; «Nullstill alt» står bare på sin vanlige plass under avkrysningene */
+    const why = filtersOn() ? "Ingen filmer passer med søket og filtrene for denne dagen." : day === firstDay ? "Ingen flere visninger i dag." : "Ingen visninger denne dagen.";
+    $("list").innerHTML = `<div class="empty">${why}</div>`;
     return;
   }
   const selGenre = $("genre").value;
