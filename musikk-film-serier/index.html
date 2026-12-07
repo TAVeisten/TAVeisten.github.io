@@ -575,10 +575,10 @@ function info(s){
     let done = false;
     if(x && x.nx && x.nx.s === cur){
       const d = x.nx.a, day = tvOk && (x.nx.d || d.slice(0,10)) === (sz && sz.e);
-      tags.push([x.nx.e === last ? `Siste episode: E${last} ${dShort(d)}` : last && day ? `Siste episoder: E${x.nx.e}–E${last} ${dShort(d)}` : `Neste: E${x.nx.e} ${dShort(d)}`,""]);
+      tags.push(x.nx.e === last ? [`Siste episode: E${last} ${dShort(d)}`,"hl"] : last && day ? [`Siste episoder: E${x.nx.e}–E${last} ${dShort(d)}`,"hl"] : [`Neste: E${x.nx.e} ${dShort(d)}`,""]);
       if(s.dag && d.length > 10 && dayName(d) !== s.dag) tags.push([`Originalt ${dayName(d).toLowerCase()}`,""]);
     } else if(s.dag && x && ((x.pv && (x.pv.s > cur || (x.pv.s === cur && last && x.pv.e >= last))) || (tvOk && sz && sz.e && sz.e < osloDate(new Date())))){
-      done = true; tags.push(["Alle episodene er ute",""]);
+      done = true; tags.push(["Alle episodene er ute","hl"]);
     }
     if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1).tag, "ny"]);
     return {k:"now", tags, dag: done ? null : s.dag};
