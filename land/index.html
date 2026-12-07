@@ -240,14 +240,13 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .maptip{margin:4px 2px 0;font-size:.8rem;min-height:1.3em;color:var(--muted)}
 .maptip b{color:var(--ink)}
 .chart .br .bb i{background:var(--bar)}
-h3.grp{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px}
-h3.grp small{color:var(--muted);font-weight:500;font-size:.8em}
+.sec.sub{margin-left:4px;padding-left:12px;border-left:3px solid var(--line)}
+.sec.sub>.sh{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:12px 0 8px}
 .lrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line);cursor:pointer}
 .lrow:hover{background:var(--hl,rgba(120,140,200,.08))}
 .listhint{margin:0 0 8px;font-size:.8rem;color:var(--muted)}
 .lrow:first-child{border-top:0}
 .lrow .ln{font-weight:600;flex:1 1 auto}
-.lrow .ld{color:var(--muted);font-size:.84rem;white-space:nowrap}
 .lrow .tag{flex:none;border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .wrap>.note{text-align:center}
 </style>
@@ -300,7 +299,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
                 set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
-const DELER = ["Europa","Asia","Afrika","Nord-Amerika","Sør-Amerika","Oseania"];
+const DELER = ["Afrika","Asia","Europa","Nord-Amerika","Oseania","Sør-Amerika"];
 const TYPER = ["Jobb","Privat","Begge"];
 const TYPETXT = {Jobb:"Jobb", Privat:"Privat", Begge:"Jobb og privat"};
 /* Alt er åpent når siden åpnes */
@@ -348,7 +347,7 @@ async function save(msg, change){
   }
   data = JSON.parse(before); render(); toast("Lagring feilet. Prøv igjen.", true); return false;
 }
-const F = { q:"", del:"", type:"", so:"del" };
+const F = { q:"", del:"", type:"" };
 
 const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
@@ -370,9 +369,9 @@ async function load(){
   showStatus(); render();
 }
 
-function sec(id, title, n, body){
+function sec(id, title, n, body, sub){
   const open = !shut.has(id);
-  return `<section class="sec${open ? " open" : ""}" data-sec="${id}"><h2 class="sh" role="button" tabindex="0" aria-expanded="${open}">${title}${n == null ? "" : ` <small>(${n})</small>`}</h2><div class="sb">${body}</div></section>`;
+  return `<section class="sec${sub ? " sub" : ""}${open ? " open" : ""}" data-sec="${id}"><h2 class="sh" role="button" tabindex="0" aria-expanded="${open}">${title}${n == null ? "" : ` <small>(${n})</small>`}</h2><div class="sb">${body}</div></section>`;
 }
 function bars(title, key, counts, order){
   const max = Math.max(1, ...order.map(k => counts[k] || 0));
@@ -405,15 +404,16 @@ function render(){
       <input class="ctl" type="search" data-k="q" placeholder="Søk etter land" value="${esc(F.q)}" aria-label="Søk etter land">
       <select class="ctl${on("del")}" data-k="del" aria-label="Verdensdel"><option value="">Alle verdensdeler</option>${DELER.filter(d => cDel[d]).map(d => `<option${F.del === d ? " selected" : ""}>${d}</option>`).join("")}</select>
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>
-      <select class="ctl" data-k="so" aria-label="Sortering"><option value="del"${F.so === "del" ? " selected" : ""}>Per verdensdel</option><option value="navn"${F.so === "navn" ? " selected" : ""}>Alfabetisk</option></select>
     </div>`;
   lb += `<div class="nullrow" id="nullRow" hidden><button class="btn" type="button" data-a="nullstill">Nullstill alt</button></div>`;
   lb += `<p class="listhint">Trykk på et land for å se det på kartet.</p>`;
-  const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${F.so === "navn" ? `<span class="ld">${esc(x.del)}</span>` : ""}${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
+  const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
+  /* Hver verdensdel er en egen undergruppe; «Alle land» viser antall verdensdeler med treff */
+  const grp = DELER.filter(d => hits.some(x => x.del === d));
   if(!hits.length) lb += `<p class="empty">Ingen land passer til filteret.</p>`;
-  else if(F.so === "navn") lb += `<div class="list">${hits.slice().sort(sortNavn).map(row).join("")}</div>`;
-  else DELER.forEach(d => { const g = hits.filter(x => x.del === d).sort(sortNavn); if(g.length) lb += `<h3 class="grp">${d} <small>(${g.length} land)</small></h3><div class="list">${g.map(row).join("")}</div>`; });
-  h += sec("liste", "Alle land", (hits.length === L.length ? L.length : hits.length + " av " + L.length) + " land", lb);
+  grp.forEach(d => { const g = hits.filter(x => x.del === d).sort(sortNavn);
+    lb += sec("d-" + d, d, (g.length === cDel[d] ? g.length : g.length + " av " + cDel[d]) + " land", `<div class="list">${g.map(row).join("")}</div>`, true); });
+  h += sec("liste", "Alle land", grp.length, lb);
 
   /* Fordeling */
   h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
@@ -428,11 +428,11 @@ function render(){
   window.scrollTo(0, y);
   syncNull();
 }
-/* «Nullstill alt»: søk, filtre, sortering, seksjonene, valgt land og kartzoom tilbake slik siden er første gang den åpnes.
-   Knappen vises når søk, filtre, sortering, valgt land eller kartzoom er endret; åpne og lukke alene viser den ikke */
+/* «Nullstill alt»: søk, filtre, seksjonene, valgt land og kartzoom tilbake slik siden er første gang den åpnes.
+   Knappen vises når søk, filtre, valgt land eller kartzoom er endret; åpne og lukke alene viser den ikke */
 function syncNull(){
   const r = $("nullRow"); if(!r) return;
-  r.hidden = !(F.q || F.del || F.type || F.so !== "del" || valgt || (map && map.getZoom() > homeZ + .05));
+  r.hidden = !(F.q || F.del || F.type || valgt || (map && map.getZoom() > homeZ + .05));
 }
 const tipFor = x => `<b>${esc(x.navn)}</b> · ${esc(x.del)} · ${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}`;
 /* Trykk på et land i lista: kartet åpnes, zoomer til landet og markerer det */
@@ -467,13 +467,13 @@ view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.
 view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v;
     /* Jobb/privat: «Alle land» åpnes og siden ruller dit. Verdensdel: se zoomDel */
-    if(F[k] && shut.has("liste")){ shut.delete("liste"); }
+    if(F[k]) [...shut].forEach(i => { if(i === "liste" || i.startsWith("d-")) shut.delete(i); });
     render();
     if(k === "del") zoomDel(); else if(F[k]) view$.querySelector('[data-sec="liste"]').scrollIntoView({block:"start"});
     return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
-    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; F.so = "del"; shut = new Set(LUKKET0); valgt = ""; render(); home(); syncNull(); }
+    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; shut = new Set(LUKKET0); valgt = ""; render(); home(); syncNull(); }
     else if(a.dataset.a === "ny") dialog(null);
     else if(a.dataset.a === "endre") dialog(a.dataset.k);
     return; }
@@ -635,7 +635,7 @@ function dialog(kart){
   });
   setTimeout(() => q(x ? "dNavn" : "dLand").focus(), 30);
 }
-$("alleBtn").addEventListener("click", () => { const ids = ["kart","fordeling","liste"]; if(shut.size){ shut.clear(); } else ids.forEach(i => shut.add(i)); render(); if(shut.size) window.scrollTo(0, 0); });
+$("alleBtn").addEventListener("click", () => { const ids = ["kart","fordeling","liste", ...DELER.map(d => "d-" + d)]; if(shut.size){ shut.clear(); } else ids.forEach(i => shut.add(i)); render(); if(shut.size) window.scrollTo(0, 0); });
 function setEdit(on){
   edit = on; $("editTgl").textContent = on ? "Ferdig med å endre" : "Endre lista";
   $("editDone").parentElement.classList.toggle("on", on); $("editDone").parentElement.hidden = $("editDone").hidden = $("editInfo").hidden = !on; keyUi();
