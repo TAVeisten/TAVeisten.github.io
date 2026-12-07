@@ -74,6 +74,8 @@ button,select,input{font:inherit;color:inherit}
 
 /* Kontroller */
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
+.controls [data-a="nullstill"]{justify-self:end;align-self:center}
+.sec[data-sec="hit"]{margin-bottom:16px}
 .ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
 .controls .sw{grid-column:1/-1;position:relative;display:block;min-width:0}
 .controls input[type="search"]{padding-right:40px;-webkit-appearance:none;appearance:none;border:1.5px solid var(--faint);padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%;background-size:16px}
@@ -687,7 +689,7 @@ function vSerier(){
     body += sect("w-" + k, label, g.length, `${sortRow}<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
   h += sect("wait", "Venter på", wait.length, body || `<div class="empty">Ingen serier her.</div>`, 2);
   const tjc = {}; all.map(x => x[0]).filter(s => mS(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
-  h += sect("fordeling", "Fordeling", Object.keys(tjc).length, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
+  if(now.length || wait.length) h += sect("fordeling", "Fordeling", Object.keys(tjc).length, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
   return h;
 }
 
@@ -713,7 +715,7 @@ function vOversikt(){
   const st = {"Ser nå":Sq.length - ventQ.length, "Venter, bekreftet":infQ.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":infQ.filter(n => n.k === "unconf").length, "Serier sett":Fq.length, "Topp serier sett":Tq.length};
   const tj = {}; Sq.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); const k = t ? t[0] : "Andre"; tj[k] = (tj[k]||0) + 1; });
   const sc = count(Fq, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
-  h += sect("ov-graf", "Fordeling", 4, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 10, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", count(Tq, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
+  if(Sq.length || Fq.length || Tq.length) h += sect("ov-graf", "Fordeling", 4, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 10, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", count(Tq, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
   return h;
 }
 
@@ -748,7 +750,7 @@ function vTopp(){
     <select class="ctl${F.tv2 ? " on" : ""}" data-k="tv2" aria-label="Status">${opt("","Alle statuser",F.tv2)}${opt("ny","Med ny sesong",F.tv2)}${opt("notv","Uten TVmaze",F.tv2)}</select>
     ${resetBtn(["tl","tg","tv2"])}</div>` + merkRow();
   h += sect("tp-liste", "Serier", list.length, list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${T.indexOf(s) + 1}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div>${(ns => ns && MV.ny ? `<div class="tags" style="margin-top:3px"><span class="tag hl">${esc(ns.txt)}</span></div>` : "")(newSeason(s))}${s.tv || !MV.tv ? "" : `<div class="tags" style="margin-top:3px"><span class="tag">Uten TVmaze</span></div>`}</div><span class="r">S1${s.s > 1 ? "-" + s.s : ""} · ${s.ep} ep.<br>${esc(s.tid)}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  h += sect("tp-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`, 2);
+  if(list.length) h += sect("tp-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), "tl", F.tl, 8)}${bars("Startet", count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid))), "tg", F.tg, 6)}</div>`, 2);
   return h;
 }
 
@@ -760,7 +762,7 @@ function vFilmer(){
   h += `<div class="controls"><select class="ctl${F.ml ? " on" : ""}" data-k="ml" aria-label="Land">${opt("","Alle land",F.ml)}${Object.keys(count(M, f => lands(f.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.ml)).join("")}</select>
     ${resetBtn(["ml","md"])}</div>`;
   h += sect("fi-liste", "Filmer", list.length, list.length ? `<div class="list">${list.map(f => `<div class="row"><span class="n">${f.n}</span><div><div class="tt">${esc(f.t)}</div><div class="sub">${esc(f.g)} · ${esc(f.l)}</div>${f.f.length ? `<details class="seq"><summary>${f.f.length} oppfølger${f.f.length > 1 ? "e" : ""}</summary><ul>${f.f.map(x => `<li>${esc(x.t)} (${esc(String(x.d).slice(0,4))})</li>`).join("")}</ul></details>` : ""}</div><span class="r">${esc(String(f.d).slice(0,4))}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  h += sect("fi-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(M.filter(f => fq(f) && fd(f)), f => lands(f.l)), "ml", F.ml, 8)}${bars("Tiår", count(M.filter(f => fq(f) && fl(f)), f => decade(yr(f))), "md", F.md, 8)}</div>`, 2);
+  if(list.length) h += sect("fi-graf", "Fordeling", 2, `<div class="charts">${bars("Land", count(M.filter(f => fq(f) && fd(f)), f => lands(f.l)), "ml", F.ml, 8)}${bars("Tiår", count(M.filter(f => fq(f) && fl(f)), f => decade(yr(f))), "md", F.md, 8)}</div>`, 2);
   return h;
 }
 
@@ -772,13 +774,19 @@ function vMusikk(kind){
   let h = `<div class="sum"><div data-go="${kind}-liste"><b>${A.length}</b><span>${bal ? "Låter" : "Album"}</span></div><div data-go="${kind}-liste"><b>${Object.keys(count(A, x => x.a)).length}</b><span>Artister</span></div></div>`;
   h += ctlRow(resetBtn(["bl","bd"]));
   h += sect(kind + "-liste", bal ? "Låter" : "Album", list.length, list.length ? `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  h += sect(kind + "-graf", "Fordeling", bal ? 3 : 2, `<div class="charts">${bars("Land", count(A.filter(x => fq(x) && fd(x)), x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A.filter(x => fq(x) && fl(x)), x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
+  if(list.length) h += sect(kind + "-graf", "Fordeling", bal ? 3 : 2, `<div class="charts">${bars("Land", count(A.filter(x => fq(x) && fd(x)), x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A.filter(x => fq(x) && fl(x)), x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
   return h;
 }
 /* «Nullstill filtre» tømmer også søket */
 function resetBtn(keys){ keys = [...keys, "gq"]; return keys.some(k => F[k]) ? `<button class="btn" data-a="nullstill" data-keys="${keys.join(",")}">Nullstill filtre</button>` : ""; }
 const ctlRow = inner => inner ? `<div class="controls">${inner}</div>` : "";
 
+/* Fanelinja ruller sidelengs på telefon: valgt fane rulles inn så den alltid synes */
+function showTab(){
+  const bar = $("tabs"), t = bar.querySelector('.tab[aria-selected="true"]'); if(!t || bar.scrollWidth <= bar.clientWidth) return;
+  const l = t.offsetLeft - bar.offsetLeft, r = l + t.offsetWidth;
+  if(l < bar.scrollLeft) bar.scrollLeft = l - 8; else if(r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 8;
+}
 function render(){
   if(!data) return;
   view$.style.paddingBottom = "";
@@ -791,7 +799,7 @@ function render(){
   gq.classList.toggle("on", !!F.gq); $("gqX").hidden = !F.gq;
   v.innerHTML = hitsBox() + (view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view));
   $("nyttTop").innerHTML = nyttBox();
-  syncAll();
+  syncAll(); showTab();
   if(!shut.has("nytt")) nyttSeen();
   if(focusK){ const el = v.querySelector(`[data-k="${focusK}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
 }
@@ -964,7 +972,8 @@ function doEndreSett(kind, title){
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back = null; } view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
 const view$ = $("view");
 /* Felles søk: gjelder alle fanene; Enter lukker tastaturet, × tømmer søket */
-$("gq").addEventListener("input", e => { F.gq = e.target.value; render(); });
+/* Treff-lista åpnes når søket endres, så treffene alltid synes */
+$("gq").addEventListener("input", e => { F.gq = e.target.value; [...shut].forEach(id => { if(id === "hit" || id.startsWith("hit-")) shut.delete(id); }); render(); });
 $("gq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); e.target.blur(); } });
 $("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; render(); });
 view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; store.set("mfs-merker", MV); render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
