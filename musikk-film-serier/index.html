@@ -653,7 +653,7 @@ function treffVis(){
   ].filter(g => g[2].length);
   const n = groups.reduce((t,g) => t + g[2].length, 0);
   const body = groups.map(([v, name, rows]) => sect("hit-" + v, name, rows.length, `<div class="list">${rows.map(([t, sub, secs]) => `<div class="row f" data-go="${esc(v + ":" + secs)}" role="button" tabindex="0"><div><div class="tt">${esc(t)}</div><div class="sub">${esc(sub)}</div></div></div>`).join("")}</div>`, 2)).join("");
-  return resetBtn(["tj","st","fv","fs","tl","tg","tv2","ml","md","bl","bd"]) + `<h2 class="treffh">Treff i alle faner <small>(${n})</small></h2>` + (body || `<div class="empty">Ingen treff.</div>`);
+  return resetBtn(["tj","st","so","fv","fs","tl","tg","tv2","ml","md","bl","bd"]) + `<h2 class="treffh">Treff i alle faner <small>(${n})</small></h2>` + (body || `<div class="empty">Ingen treff.</div>`);
 }
 function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
 /* Stolpediagram. key: trykk på en stolpe filtrerer lista og åpner den (se FLIST); go(k): trykk går til lista stolpen gjelder (se goTo); ingen av dem: bare visning.
@@ -718,7 +718,7 @@ function vSerier(){
     <div class="hl" data-go="oversikt:ov-ny"><b>${newSeasons().length}</b><span>Ny sesong på serier du har sett</span></div></div>`;
   h += `<div class="controls"><select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
     <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select>
-    </div>${resetBtn(["tj","st"])}` + merkRow();
+    </div>${resetBtn(["tj","st","so"])}` + merkRow();
   if(edit) h += `<div class="acts" style="margin-bottom:4px"><button class="btn pri" data-a="ny">Legg til serie</button></div>`;
   h += sect("now", "Ser nå", now.length, now.length ? `<div class="cards">${now.map(([s,i]) => card(s,i)).join("")}</div>` : `<div class="empty">Ingen serier her.</div>`, 2);
   const groups = [["date","Bekreftet, med dato"],["conf","Bekreftet, ingen dato"],["unconf","Ikke bekreftet"]];
@@ -1047,7 +1047,7 @@ view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; if(F[k]) openSecs(FLIST[k] || [view + "-liste"]); else render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
-    if(a.dataset.a === "nullstill"){ a.dataset.keys.split(",").forEach(k => F[k] = ""); render(); }
+    if(a.dataset.a === "nullstill"){ const ks = a.dataset.keys.split(","); ks.forEach(k => F[k] = ""); if(ks.includes("so")) store.set("mfs-sort", ""); render(); }
     else if(a.dataset.a === "tilvent") doTilVent(a.dataset.k, a.dataset.t);
     else if(a.dataset.a === "endresett") doEndreSett(a.dataset.k, a.dataset.t);
     else if(a.dataset.a === "sett") doSett(i); else if(a.dataset.a === "start") doStart(i); else if(a.dataset.a === "endre") doEndre(i); else if(a.dataset.a === "ny") doEndre(null);

@@ -405,7 +405,7 @@ function render(){
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>
       <select class="ctl" data-k="so" aria-label="Sortering"><option value="del"${F.so === "del" ? " selected" : ""}>Per verdensdel</option><option value="navn"${F.so === "navn" ? " selected" : ""}>Alfabetisk</option></select>
     </div>`;
-  if(F.q || F.del || F.type) lb += `<div class="nullrow"><button class="btn" type="button" data-a="nullstill">Nullstill filtre</button></div>`;
+  if(F.q || F.del || F.type || F.so !== "del") lb += `<div class="nullrow"><button class="btn" type="button" data-a="nullstill">Nullstill filtre</button></div>`;
   lb += `<p class="listhint">Trykk på et land for å se det på kartet.</p>`;
   const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${F.so === "navn" ? `<span class="ld">${esc(x.del)}</span>` : ""}${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
   if(!hits.length) lb += `<p class="empty">Ingen land passer til filteret.</p>`;
@@ -460,7 +460,7 @@ view$.addEventListener("click", e => {
     return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
-    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; render(); }
+    if(a.dataset.a === "nullstill"){ F.q = F.del = F.type = ""; F.so = "del"; store.set("land-sort", "del"); render(); }
     else if(a.dataset.a === "ny") dialog(null);
     else if(a.dataset.a === "endre") dialog(a.dataset.k);
     return; }

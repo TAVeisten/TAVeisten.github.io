@@ -447,8 +447,8 @@ function short(n){ if(n == null || n === "") return ""; let plus = "";
 
 /* Standard for filtrene: søk tomt, alle sjangre, alle filmer, hele dagen, «Skjul visninger som har startet» på, de to andre av */
 function filtersOn(){ return $("q").value.trim() !== "" || $("genre").value !== "" || $("age").value !== "99" || $("when").value !== ""
-  || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked; }
-function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; saveCtl(); render(); }
+  || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked || $("sort").value !== "time" || dir !== 1; }
+function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; $("sort").value="time"; dir=1; saveCtl(); render(); }
 
 function render(){
   if(!data) return;
