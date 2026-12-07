@@ -348,6 +348,12 @@ function showStatus(){
 const dShort = iso => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"});
 const dLong = iso => new Date(iso + "T12:00:00").toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Oslo"});
 const dayName = iso => { const w = new Date(iso).toLocaleDateString("nb-NO",{weekday:"long",timeZone:"Europe/Oslo"}); return w.charAt(0).toUpperCase() + w.slice(1); };
+/* Dagen en episode kommer hos deg: første valgte ukedag fra og med sendedagen (norsk tid). Uten ukedag: sendedagen */
+const noDate = (a, dag) => {
+  const t = new Date(a.length === 10 ? a + "T12:00:00" : a).getTime();
+  if(dag) for(let i = 0; i < 7; i++){ const d = osloDate(new Date(t + i*864e5)); if(dayName(d + "T12:00:00") === dag) return d; }
+  return osloDate(new Date(t));
+};
 
 /* ---------- GitHub ---------- */
 /* én GitHub-nøkkel for alle sidene på taveisten.github.io (tav-ghtoken); nøkler under de gamle navnene flyttes hit */
@@ -429,7 +435,7 @@ function nyttSnap(){
   const today = osloDate(new Date()), snap = {_tv:1}, ok = s => s.pd || (s.tv && tvm[s.tv] && !tvFail.has(s.tv));
   data.serier.forEach(s => {
     if(!ok(s)) return;
-    if(s.nå){ const x = s.tv && tvm[s.tv]; if(x && x.nx && osloDate(new Date(x.nx.a)) === today) snap["ep|" + s.t + "|S" + x.nx.s + "E" + x.nx.e] = today; }
+    if(s.nå){ const n = nextEp(s); if(n.nx && n.nx.nd === today) snap["ep|" + s.t + "|S" + n.cur + "E" + n.nx.e] = today; }
     else { const n = info(s); snap["v|" + s.t] = n.k + (n.d ? "|" + n.d : ""); }
   });
   [...data.ferdig, ...data.toppserier].forEach(e => { if(e.tv && tvm[e.tv] && !tvFail.has(e.tv)){ const ns = newSeason(e); snap["n|" + e.t] = ns ? ns.n : 0; } });
@@ -503,7 +509,7 @@ function nyttSeen(){
 /* ---------- TVmaze ---------- */
 const TVM = "https://api.tvmaze.com";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function tvGet(id){
+async function tvGet(id, withEps){
   for(let i = 0; i < 3; i++){
     const r = await fetch(`${TVM}/shows/${id}?embed[]=seasons&embed[]=nextepisode&embed[]=previousepisode`);
     if(r.status === 429){ await sleep(2500); continue; }
@@ -511,9 +517,18 @@ async function tvGet(id){
     if(!r.ok) return null;
     const s = await r.json(), e = s._embedded || {};
     const ep = x => x ? {s:x.season, e:x.number, a:x.airstamp || x.airdate, d:x.airdate} : null;
-    return {t:Date.now(), u:s.updated, st:s.status, name:s.name, url:s.url,
+    const res = {t:Date.now(), u:s.updated, st:s.status, name:s.name, url:s.url,
       ss:(e.seasons||[]).filter(x => x.number).map(x => ({n:x.number, p:x.premiereDate, e:x.endDate, c:x.episodeOrder})),
       nx:ep(e.nextepisode), pv:ep(e.previousepisode)};
+    /* Serier i Ser nå: alle episodene med dato, så siden ser hvilke som kommer når */
+    if(withEps) for(let j = 0; j < 3; j++){
+      await sleep(520);
+      const q = await fetch(`${TVM}/shows/${id}/episodes`);
+      if(q.status === 429){ await sleep(2500); continue; }
+      if(q.ok) res.eps = (await q.json()).filter(x => x.season && x.number).map(x => ({s:x.season, e:x.number, a:x.airstamp || x.airdate})).filter(x => x.a);
+      break;
+    }
+    return res;
   }
   return null;
 }
@@ -525,14 +540,14 @@ async function checkTVmaze(){
   else {
     let upd = {};
     try{ const r = await fetch(`${TVM}/updates/shows?since=${Date.now() - tvmCheckedAt < 864e5 ? "day" : "week"}`); if(r.ok) upd = await r.json(); }catch(e){}
-    const soon = new Set(data.serier.filter(s => s.nå && s.dag).map(s => s.tv));
+    const soon = new Set(data.serier.filter(s => s.nå).map(s => s.tv));
     todo = ids.filter(id => !tvm[id] || (upd[id] && upd[id] > (tvm[id].u || 0)) || soon.has(id));
   }
   if(!todo.length){ tvmCheckedAt = Date.now(); store.set("mfs-tvm-at", tvmCheckedAt); showStatus(); nyttRun(); return; }
   checking = true; let done = 0, fails = 0; todo.forEach(id => { tvFail.delete(id); tvGone.delete(id); });
-  const startAt = Date.now();
+  const startAt = Date.now(), nåIds = new Set(data.serier.filter(s => s.nå).map(s => s.tv));
   for(const id of todo){
-    try{ const x = await tvGet(id); if(x) tvm[id] = x; else if(x === false){ delete tvm[id]; tvGone.add(id); } else { fails++; tvFail.add(id); } }catch(e){ fails++; tvFail.add(id); }
+    try{ const x = await tvGet(id, nåIds.has(id)); if(x) tvm[id] = x; else if(x === false){ delete tvm[id]; tvGone.add(id); } else { fails++; tvFail.add(id); } }catch(e){ fails++; tvFail.add(id); }
     done++;
     if(done % 10 === 0 || done === todo.length){ store.set("mfs-tvm", tvm); if(["serier","oversikt","ferdig","toppserier"].includes(view)) render(); }
     await sleep(520);
@@ -566,18 +581,29 @@ function nextInfo(s, x, n){
   if(se || !s.q) return {k:"conf", tag:[`S${n} bekreftet`,"hl"]};
   return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
 }
+/* Neste episode hos deg i sesongen du ser. Med ukedag gjelder dagen den kommer hos deg, ikke sendingen i USA;
+   en episode er «neste» til og med den dagen */
+function nextEp(s){
+  const x = s.tv ? tvm[s.tv] : null, cur = Math.max(...s.sn), today = osloDate(new Date());
+  if(x && x.eps){
+    const list = x.eps.filter(e => e.s === cur).map(e => ({e:e.e, a:e.a, nd:noDate(e.a, s.dag)}));
+    return {cur, list, nx: list.filter(e => e.nd >= today).sort((a,b) => a.e - b.e)[0] || null};
+  }
+  return {cur, list:null, nx: x && x.nx && x.nx.s === cur ? {e:x.nx.e, a:x.nx.a, nd:noDate(x.nx.a, s.dag)} : null};
+}
 function info(s){
   const x = s.tv ? tvm[s.tv] : null;
   if(s.nå){
-    const cur = Math.max(...s.sn), tags = [];
+    const {cur, list, nx} = nextEp(s), tags = [], today = osloDate(new Date());
     /* Antall episoder du har lagt inn går foran TVmaze når det er høyere; da teller ikke sluttdatoen hos TVmaze */
     const sz = x && x.ss.find(z => z.n === cur), tvOk = !s.ep || !!(sz && sz.c && s.ep <= sz.c), last = Math.max(sz && sz.c || 0, s.ep || 0) || null;
     let done = false;
-    if(x && x.nx && x.nx.s === cur){
-      const d = x.nx.a, day = tvOk && (x.nx.d || d.slice(0,10)) === (sz && sz.e);
-      tags.push(x.nx.e === last ? [`Siste episode: E${last} ${dShort(d)}`,"hl"] : last && day ? [`Siste episoder: E${x.nx.e}–E${last} ${dShort(d)}`,"hl"] : [`Neste: E${x.nx.e} ${dShort(d)}`,""]);
-      if(s.dag && d.length > 10 && dayName(d) !== s.dag) tags.push([`Originalt ${dayName(d).toLowerCase()}`,""]);
-    } else if(s.dag && x && ((x.pv && (x.pv.s > cur || (x.pv.s === cur && last && x.pv.e >= last))) || (tvOk && sz && sz.e && sz.e < osloDate(new Date())))){
+    if(nx){
+      /* «Siste episoder» bare når TVmaze har lagt inn hver av de gjenværende episodene med samme dag */
+      const same = list ? list.filter(e => e.nd === nx.nd).length : 0;
+      tags.push(nx.e === last ? [`Siste episode: E${last} ${dShort(nx.nd)}`,"hl"] : last && last > nx.e && same === last - nx.e + 1 && list.some(e => e.e === last && e.nd === nx.nd) ? [`Siste episoder: E${nx.e}–E${last} ${dShort(nx.nd)}`,"hl"] : [`Neste: E${nx.e} ${dShort(nx.nd)}`,""]);
+      if(s.dag && nx.a.length > 10 && dayName(nx.a) !== s.dag) tags.push([`Originalt ${dayName(nx.a).toLowerCase()}`,""]);
+    } else if(s.dag && x && ((x.pv && x.pv.s > cur) || (list ? (last ? list.some(e => e.e >= last) : tvOk && sz && sz.e && sz.e < today) : ((x.pv && x.pv.s === cur && last && x.pv.e >= last) || (tvOk && sz && sz.e && sz.e < today))))){
       done = true; tags.push(["Alle episodene er ute","hl"]);
     }
     if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1).tag, "ny"]);
