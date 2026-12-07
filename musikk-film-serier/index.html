@@ -588,8 +588,18 @@ function nextInfo(s, x, n, utenPd){
   return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
 }
 /* Neste episode hos deg i sesongen du ser; en episode er «neste» til og med dagen den kommer.
-   Med «Premiere i Norge»: E1 den dagen og én episode i uka etter. Ellers: første valgte ukedag fra sendingen i USA */
+   «Neste episode» med dato fra «Endre» går foran alt annet til dagen er passert; etter det regnes den og episodene før som ute.
+   out = høyeste episode som er kjent ute; dato = ukjent når sesongen har flere episoder enn det som er kjent */
 function nextEp(s){
+  const r = nextEpAuto(s), today = osloDate(new Date()), own = s.ne && s.ned;
+  if(own && s.ned >= today){ r.nx = {e:s.ne, a:"", nd:s.ned}; return r; }
+  const out = Math.max(own ? s.ne : 0, r.list ? Math.max(0, ...r.list.filter(e => e.nd < today).map(e => e.e)) : 0);
+  if(r.nx && r.nx.e <= out) r.nx = null;
+  r.out = out;
+  return r;
+}
+/* Med «Premiere i Norge»: E1 den dagen og én episode i uka etter. Ellers: første valgte ukedag fra sendingen i USA */
+function nextEpAuto(s){
   const x = s.tv ? tvm[s.tv] : null, cur = Math.max(...s.sn), today = osloDate(new Date());
   if(s.pd){
     const sz = x && x.ss.find(z => z.n === cur), n = Math.max(sz && sz.c || 0, s.ep || 0, x && x.eps ? x.eps.filter(e => e.s === cur).length : 0);
@@ -608,7 +618,7 @@ function nextEp(s){
 function info(s){
   const x = s.tv ? tvm[s.tv] : null;
   if(s.nå){
-    const {cur, list, nx, pd} = nextEp(s), tags = [], today = osloDate(new Date());
+    const {cur, list, nx, pd, out} = nextEp(s), tags = [], today = osloDate(new Date());
     /* Antall episoder du har lagt inn går foran TVmaze når det er høyere; da teller ikke sluttdatoen hos TVmaze */
     const sz = x && x.ss.find(z => z.n === cur), tvOk = !s.ep || !!(sz && sz.c && s.ep <= sz.c), last = Math.max(sz && sz.c || 0, s.ep || 0) || null;
     let done = false;
@@ -617,8 +627,10 @@ function info(s){
       const same = list ? list.filter(e => e.nd === nx.nd).length : 0;
       tags.push(nx.e === last ? [`Siste episode: E${last} ${dShort(nx.nd)}`,"hl"] : last && last > nx.e && same === last - nx.e + 1 && list.some(e => e.e === last && e.nd === nx.nd) ? [`Siste episoder: E${nx.e}–E${last} ${dShort(nx.nd)}`,"hl"] : [`Neste: E${nx.e} ${dShort(nx.nd)}`,""]);
       if(s.dag && nx.a && nx.a.length > 10 && dayName(nx.a) !== s.dag) tags.push([`Originalt ${dayName(nx.a).toLowerCase()}`,""]);
-    } else if(pd ? list && last : s.dag && x && ((x.pv && x.pv.s > cur) || (list ? (last ? list.some(e => e.e >= last) : tvOk && sz && sz.e && sz.e < today) : ((x.pv && x.pv.s === cur && last && x.pv.e >= last) || (tvOk && sz && sz.e && sz.e < today))))){
+    } else if(pd ? list && last : (last && out >= last) || s.dag && x && ((x.pv && x.pv.s > cur) || (list ? (last ? list.some(e => e.e >= last) : tvOk && sz && sz.e && sz.e < today) : ((x.pv && x.pv.s === cur && last && x.pv.e >= last) || (tvOk && sz && sz.e && sz.e < today))))){
       done = true; tags.push(["Alle episodene er ute","hl"]);
+    } else if(!pd && s.dag && last && out && out < last){
+      tags.push([`Neste: E${out + 1} – dato ukjent`,""]);
     }
     if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1, true).tag, "ny"]);
     return {k:"now", tags, dag: done ? null : s.dag};
@@ -906,7 +918,7 @@ function doSett(i){
       return save(`${s.t}: ${s.s} sett, til ${where}`, d => {
         const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false;
         const z = d.serier[j];
-        if(hv === "vent"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:!nextKnown, pd:null, slutt:false, mini:false}); return; }
+        if(hv === "vent"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:!nextKnown, pd:null, ne:null, ned:null, slutt:false, mini:false}); return; }
         d.serier.splice(j,1);
         if(hv === "sett"){ d.ferdig.push({t:z.t, s: upTo > 1 ? `S1-${upTo}` : "S1", tv:z.tv || null}); return; }
         d.toppserier.forEach(t => { if(t.n >= entry.n) t.n++; });
@@ -964,6 +976,8 @@ function doEndre(i){
     <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
     <label>Ny sesong<select class="ctl" id="fQ"><option value="nei"${s.q ? " selected" : ""}>Ikke bekreftet</option><option value="ja"${s.q ? "" : " selected"}>Bekreftet</option></select></label>
     <label>Premiere i Norge<input class="ctl" id="fP" type="date" value="${esc(s.pd || "")}"></label>
+    <label>Neste episode<input class="ctl" id="fNe" type="number" min="1" inputmode="numeric" value="${s.ne || ""}"></label>
+    <label>Neste episode i Norge<input class="ctl" id="fNd" type="date" value="${esc(s.ned || "")}"></label>
     <label>TVmaze-ID<input class="ctl" id="fV" type="number" inputmode="numeric" value="${s.tv || ""}"></label>
     <label class="ck"><input type="checkbox" id="fN"${s.nå ? " checked" : ""}> Ser nå</label>
 
@@ -976,8 +990,10 @@ function doEndre(i){
         return save(`${s.t}: fjernet`, d => { const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false; d.serier.splice(j,1); }); }
       const v = id => o.querySelector(id), t = v("#fT").value.trim(), st = v("#fS").value.trim().toUpperCase();
       if(!t || !/^S\d/.test(st)){ toast("Tittel og sesong (f.eks. S2) må fylles ut.", true); return false; }
+      if(!v("#fNe").value !== !v("#fNd").value){ toast("Fyll inn både neste episode og datoen, eller ingen av dem.", true); return false; }
       const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").value === "nei" && !v("#fP").value, pd:v("#fP").value || null, nå:v("#fN").checked, dag:v("#fD").value || null,
-        slutt:v("#fA").checked, mini:v("#fM").checked, tj:v("#fJ").value.trim(), tv:+v("#fV").value || null};
+        slutt:v("#fA").checked, mini:v("#fM").checked, tj:v("#fJ").value.trim(), tv:+v("#fV").value || null,
+        ne:+v("#fNe").value || null, ned:v("#fNd").value || null};
       const old = neu ? null : data.serier.find(y => y.t === s.t && y.s === s.s), dup = whereIs(data, t, old);
       if(dup){ toast(`${t} står allerede i ${dup}. En serie kan bare stå ett sted.`, true); return false; }
       if(old && old.topp) z.topp = old.topp;
