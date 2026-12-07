@@ -573,18 +573,26 @@ function newSeasons(){
 }
 
 /* Det du selv har lagt inn (bekreftet / premiere i Norge) går foran TVmaze */
-function nextInfo(s, x, n){
+function nextInfo(s, x, n, utenPd){
   const today = osloDate(new Date());
-  if(s.pd) return {k:"date", d:s.pd, tag:[s.pd <= today ? `S${n} ute i Norge fra ${dLong(s.pd)}` : `S${n} kommer i Norge ${dLong(s.pd)}`,"hl"]};
+  if(s.pd && !utenPd) return {k:"date", d:s.pd, tag:[s.pd <= today ? `S${n} ute i Norge fra ${dLong(s.pd)}` : `S${n} kommer i Norge ${dLong(s.pd)}`,"hl"]};
   const se = x && x.ss.find(z => z.n === n);
   if(se && se.p) return {k:"date", d:se.p, tag:se.p < today ? [`S${n} vist int. ${dLong(se.p)}`,""] : [`S${n} bekreftet · int. premiere ${dLong(se.p)}`,"hl"]};
   if(se || !s.q) return {k:"conf", tag:[`S${n} bekreftet`,"hl"]};
   return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
 }
-/* Neste episode hos deg i sesongen du ser. Med ukedag gjelder dagen den kommer hos deg, ikke sendingen i USA;
-   en episode er «neste» til og med den dagen */
+/* Neste episode hos deg i sesongen du ser; en episode er «neste» til og med dagen den kommer.
+   Med «Premiere i Norge»: E1 den dagen og én episode i uka etter. Ellers: første valgte ukedag fra sendingen i USA */
 function nextEp(s){
   const x = s.tv ? tvm[s.tv] : null, cur = Math.max(...s.sn), today = osloDate(new Date());
+  if(s.pd){
+    const sz = x && x.ss.find(z => z.n === cur), n = Math.max(sz && sz.c || 0, s.ep || 0, x && x.eps ? x.eps.filter(e => e.s === cur).length : 0);
+    const us = e => (x && x.eps && (x.eps.find(z => z.s === cur && z.e === e) || {}).a) || "";
+    const nd = e => osloDate(new Date(new Date(s.pd + "T12:00:00").getTime() + (e - 1) * 7 * 864e5));
+    if(n){ const list = Array.from({length:n}, (_, i) => ({e:i + 1, a:us(i + 1), nd:nd(i + 1)})); return {cur, list, pd:true, nx: list.find(e => e.nd >= today) || null}; }
+    const e = Math.max(1, Math.ceil((new Date(today + "T12:00:00") - new Date(s.pd + "T12:00:00")) / (7 * 864e5)) + 1);
+    return {cur, list:null, pd:true, nx:{e, a:us(e), nd:nd(e)}};
+  }
   if(x && x.eps){
     const list = x.eps.filter(e => e.s === cur).map(e => ({e:e.e, a:e.a, nd:noDate(e.a, s.dag)}));
     return {cur, list, nx: list.filter(e => e.nd >= today).sort((a,b) => a.e - b.e)[0] || null};
@@ -594,7 +602,7 @@ function nextEp(s){
 function info(s){
   const x = s.tv ? tvm[s.tv] : null;
   if(s.nå){
-    const {cur, list, nx} = nextEp(s), tags = [], today = osloDate(new Date());
+    const {cur, list, nx, pd} = nextEp(s), tags = [], today = osloDate(new Date());
     /* Antall episoder du har lagt inn går foran TVmaze når det er høyere; da teller ikke sluttdatoen hos TVmaze */
     const sz = x && x.ss.find(z => z.n === cur), tvOk = !s.ep || !!(sz && sz.c && s.ep <= sz.c), last = Math.max(sz && sz.c || 0, s.ep || 0) || null;
     let done = false;
@@ -602,11 +610,11 @@ function info(s){
       /* «Siste episoder» bare når TVmaze har lagt inn hver av de gjenværende episodene med samme dag */
       const same = list ? list.filter(e => e.nd === nx.nd).length : 0;
       tags.push(nx.e === last ? [`Siste episode: E${last} ${dShort(nx.nd)}`,"hl"] : last && last > nx.e && same === last - nx.e + 1 && list.some(e => e.e === last && e.nd === nx.nd) ? [`Siste episoder: E${nx.e}–E${last} ${dShort(nx.nd)}`,"hl"] : [`Neste: E${nx.e} ${dShort(nx.nd)}`,""]);
-      if(s.dag && nx.a.length > 10 && dayName(nx.a) !== s.dag) tags.push([`Originalt ${dayName(nx.a).toLowerCase()}`,""]);
-    } else if(s.dag && x && ((x.pv && x.pv.s > cur) || (list ? (last ? list.some(e => e.e >= last) : tvOk && sz && sz.e && sz.e < today) : ((x.pv && x.pv.s === cur && last && x.pv.e >= last) || (tvOk && sz && sz.e && sz.e < today))))){
+      if(s.dag && nx.a && nx.a.length > 10 && dayName(nx.a) !== s.dag) tags.push([`Originalt ${dayName(nx.a).toLowerCase()}`,""]);
+    } else if(pd ? list && last : s.dag && x && ((x.pv && x.pv.s > cur) || (list ? (last ? list.some(e => e.e >= last) : tvOk && sz && sz.e && sz.e < today) : ((x.pv && x.pv.s === cur && last && x.pv.e >= last) || (tvOk && sz && sz.e && sz.e < today))))){
       done = true; tags.push(["Alle episodene er ute","hl"]);
     }
-    if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1).tag, "ny"]);
+    if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1, true).tag, "ny"]);
     return {k:"now", tags, dag: done ? null : s.dag};
   }
   /* I Venter på står status i gruppeoverskriften, så merket viser bare datoen */
