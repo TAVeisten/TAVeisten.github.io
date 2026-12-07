@@ -462,8 +462,17 @@ function nyttDiff(old, snap){
   });
   return out;
 }
-function nyttRun(){
+async function nyttRun(){
   if(!data || !token()) return;
+  /* Dobbeltsjekk: en serie som ser ut til å ha fått ny sesong eller ny dato, hentes på nytt fra TVmaze før det blir en melding */
+  const tvOf = t => ([...data.serier, ...data.ferdig, ...data.toppserier].find(e => e.t === t) || {}).tv;
+  const nå = new Set(data.serier.filter(s => s.nå).map(s => s.tv));
+  const sjekk = [...new Set(nyttDiff(nytt.snap || {}, nyttSnap()).filter(i => /^[vn]\|/.test(i.id)).map(i => tvOf(i.tt)).filter(Boolean))];
+  for(const id of sjekk){
+    try{ const x = await tvGet(id, nå.has(id), true); if(x) tvm[id] = x; else if(x === false){ delete tvm[id]; tvGone.add(id); } else tvFail.add(id); }catch(e){ tvFail.add(id); }
+    await sleep(520);
+  }
+  if(sjekk.length) store.set("mfs-tvm", tvm);
   const snap = nyttSnap(), now = new Date().toISOString().replace(/\.\d+Z$/,"Z"), notv = new Set(allSeries().filter(([s]) => !s.tv).map(([s]) => s.t));
   nyttSave("Nytt siden sist oppdatert", cur => {
     cur.snap = cur.snap || {}; cur.items = cur.items || []; cur.varsel = cur.varsel || {};
@@ -522,9 +531,9 @@ function nyttSeen(){
 /* ---------- TVmaze ---------- */
 const TVM = "https://api.tvmaze.com";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function tvGet(id, withEps){
+async function tvGet(id, withEps, fresh){
   for(let i = 0; i < 3; i++){
-    const r = await fetch(`${TVM}/shows/${id}?embed[]=seasons&embed[]=nextepisode&embed[]=previousepisode`);
+    const r = await fetch(`${TVM}/shows/${id}?embed[]=seasons&embed[]=nextepisode&embed[]=previousepisode`, fresh ? {cache:"no-store"} : {});
     if(r.status === 429){ await sleep(2500); continue; }
     if(r.status === 404) return false;
     if(!r.ok) return null;
