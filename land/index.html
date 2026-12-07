@@ -412,8 +412,8 @@ function render(){
   const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${F.so === "navn" ? `<span class="ld">${esc(x.del)}</span>` : ""}${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
   if(!hits.length) lb += `<p class="empty">Ingen land passer til filteret.</p>`;
   else if(F.so === "navn") lb += `<div class="list">${hits.slice().sort(sortNavn).map(row).join("")}</div>`;
-  else DELER.forEach(d => { const g = hits.filter(x => x.del === d).sort(sortNavn); if(g.length) lb += `<h3 class="grp">${d} <small>(${g.length})</small></h3><div class="list">${g.map(row).join("")}</div>`; });
-  h += sec("liste", "Alle land", hits.length === L.length ? L.length : hits.length + " av " + L.length, lb);
+  else DELER.forEach(d => { const g = hits.filter(x => x.del === d).sort(sortNavn); if(g.length) lb += `<h3 class="grp">${d} <small>(${g.length} land)</small></h3><div class="list">${g.map(row).join("")}</div>`; });
+  h += sec("liste", "Alle land", (hits.length === L.length ? L.length : hits.length + " av " + L.length) + " land", lb);
 
   /* Fordeling */
   h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
