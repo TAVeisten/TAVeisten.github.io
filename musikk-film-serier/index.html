@@ -323,7 +323,7 @@ const TJ = [["Apple TV",/apple/i],["Disney+",/disney/i],["HBO Max",/hbo/i],["Net
 let data = null, sha = null, view = "serier", edit = false, loadedAt = new Date();
 let tvm = store.get("mfs-tvm") || {};          // TVmaze-svar per serie-ID
 let tvmCheckedAt = store.get("mfs-tvm-at") || 0;
-const MV = Object.assign({tv:true, ny:true}, store.get("mfs-merker") || {});   // hvilke merker som vises i de tre seriefanene
+const MV = {tv:false, ny:false};   // hvilke merker som vises i de tre seriefanene; begge av når siden åpnes
 let checking = false;
 // TVmaze ids that did not answer in the latest check; their series get the tag «Kunne ikke sjekkes»
 const tvFail = new Set();
@@ -828,7 +828,7 @@ function resetBtn(keys, mv){ return `<div class="nullrow" id="nullRow" data-keys
 const tabSecs = () => [...view$.querySelectorAll(".sec[data-sec]")].map(x => x.dataset.sec);
 function syncNull(){
   const r = $("nullRow"); if(!r) return;
-  r.hidden = !(r.dataset.keys.split(",").some(k => F[k]) || ("mv" in r.dataset && !(MV.tv && MV.ny)) || tabSecs().some(id => shut.has(id) !== SHUT0.has(id)));
+  r.hidden = !(r.dataset.keys.split(",").some(k => F[k]) || ("mv" in r.dataset && (MV.tv || MV.ny)) || tabSecs().some(id => shut.has(id) !== SHUT0.has(id)));
 }
 
 /* Fanelinja ruller sidelengs på telefon: valgt fane rulles inn så den alltid synes */
@@ -1026,7 +1026,7 @@ const view$ = $("view");
 $("gq").addEventListener("input", e => { F.gq = e.target.value; sokVis = true; back = null; [...shut].forEach(id => { if(id.startsWith("hit-")) shut.delete(id); }); render(); });
 $("gq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); e.target.blur(); } });
 $("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; sokVis = false; render(); });
-view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; store.set("mfs-merker", MV); render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
+view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
 /* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første.
    Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, til samme sted. Bytter du fane i stedet, fjernes filteret hoppet satte */
 let back = null;
@@ -1058,7 +1058,7 @@ view$.addEventListener("click", e => {
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
     if(a.dataset.a === "nullstill"){ const r = $("nullRow"), ks = r.dataset.keys.split(","); ks.forEach(k => F[k] = ""); if(ks.includes("so")) store.set("mfs-sort", "");
-      if("mv" in r.dataset){ MV.tv = MV.ny = true; store.set("mfs-merker", MV); }
+      if("mv" in r.dataset) MV.tv = MV.ny = false;
       back = null; sokVis = false; render();   /* first the filters, so every section of the tab is drawn, then the sections */
       tabSecs().forEach(id => SHUT0.has(id) ? shut.add(id) : shut.delete(id)); render(); }
     else if(a.dataset.a === "tilvent") doTilVent(a.dataset.k, a.dataset.t);
