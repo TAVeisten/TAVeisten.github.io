@@ -75,7 +75,8 @@ button,select,input{font:inherit;color:inherit}
 /* Kontroller */
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
 .controls [data-a="nullstill"]{justify-self:end;align-self:center}
-.sec[data-sec="hit"]{margin-bottom:16px}
+.treffh{font-size:1.25rem;margin:6px 0 4px}
+.treffh small{font-weight:400;color:var(--muted);font-size:.8em}
 .ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
 .controls .sw{grid-column:1/-1;position:relative;display:block;min-width:0}
 .controls input[type="search"]{padding-right:40px;-webkit-appearance:none;appearance:none;border:1.5px solid var(--faint);padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%;background-size:16px}
@@ -636,9 +637,11 @@ const mS = s => gOk([s.t, s.tj, s.s]), mF = f => gOk([f.t, f.s]), mT = s => gOk(
 const mM = f => gOk([f.t, f.g, f.l, String(f.d).slice(0,4), ...f.f.map(x => x.t)]), mA = x => gOk([x.t, x.a, x.al, x.g, x.org, x.l, x.y]);
 /* Hopp til en serie på fanen den står på, med navnet i søket */
 const goOf = (s, fane) => (fane === "Serier nå" ? "serier:now,wait" : fane === "Serier sett" ? "ferdig:fe-liste" : "toppserier:tp-liste") + "?gq=" + encodeURIComponent(s.t);
-/* Treff i alle faner, gruppert per fane; trykk på et treff går til lista på fanen det står på. Fanen du står på, er ikke med – treffene der står i lista under */
-function hitsBox(){
-  if(!F.gq.trim()) return "";
+/* Mens du skriver i søket, viser siden bare treffene i alle fanene, gruppert per fane (sokVis).
+   Trykk på et treff eller en fane viser fanen, med lista og grafene filtrert på søket */
+let sokVis = false;
+const sokNå = () => sokVis && !!F.gq.trim();
+function treffVis(){
   const T = data.toppserier, yr = x => String(x).slice(0,4);
   const groups = [
     ["serier", "Serier nå", data.serier.filter(mS).sort((a,b) => a.t.localeCompare(b.t,"nb")).map(s => [s.t, `${s.nå ? "Ser nå" : "Venter på"} · ${s.s} · ${s.tj}`, s.nå ? "now" : "wait,w-" + info(s).k])],
@@ -647,10 +650,10 @@ function hitsBox(){
     ["filmer", "Topp filmer sett", data.filmer.filter(mM).map(f => [f.t, `plass ${f.n} · ${f.g} · ${yr(f.d)}`, "fi-liste"])],
     ["album", "Topp 10 album", data.album.filter(mA).map(x => [x.t, `plass ${x.n} · ${x.a} · ${x.y}`, "album-liste"])],
     ["ballader", "Topp 50 power ballads", data.ballader.filter(mA).map(x => [x.t, `plass ${x.n} · ${x.a} · ${x.y}`, "ballader-liste"])]
-  ].filter(g => g[0] !== view && g[2].length);
+  ].filter(g => g[2].length);
   const n = groups.reduce((t,g) => t + g[2].length, 0);
-  const body = groups.map(([v, name, rows]) => sect("hit-" + v, name, rows.length, `<div class="list">${rows.map(([t, sub, secs]) => `<div class="row f" data-go="${esc(v + ":" + secs)}" role="button" tabindex="0"><div><div class="tt">${esc(t)}</div><div class="sub">${esc(sub)}</div></div></div>`).join("")}</div>`, 3)).join("");
-  return sect("hit", view === "oversikt" ? "Treff i alle faner" : "Treff i andre faner", n, body || `<div class="empty">Ingen treff i ${view === "oversikt" ? "noen fane" : "andre faner"}.</div>`, 2);
+  const body = groups.map(([v, name, rows]) => sect("hit-" + v, name, rows.length, `<div class="list">${rows.map(([t, sub, secs]) => `<div class="row f" data-go="${esc(v + ":" + secs)}" role="button" tabindex="0"><div><div class="tt">${esc(t)}</div><div class="sub">${esc(sub)}</div></div></div>`).join("")}</div>`, 2)).join("");
+  return `<h2 class="treffh">Treff i alle faner <small>(${n})</small></h2>` + (body || `<div class="empty">Ingen treff.</div>`);
 }
 function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
 /* Stolpediagram. key: trykk på en stolpe filtrerer lista og åpner den (se FLIST); go(k): trykk går til lista stolpen gjelder (se goTo); ingen av dem: bare visning.
@@ -828,14 +831,14 @@ function showTab(){
 function render(){
   if(!data) return;
   view$.style.paddingBottom = "";
-  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === view)));
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(!sokNå() && b.dataset.v === view)));
   const tall = n => n.toLocaleString("nb-NO");
   $("tot").innerHTML = `<span><b>${tall(data.serier.length + data.ferdig.length + data.toppserier.length)} serier <i class="dot">·</i></b></span><span>${data.serier.length} pågående <i class="dot">·</i></span><span>${data.ferdig.length + data.toppserier.length} sett</span>`
     + `<i class="nl"></i><span class="sm">Topp filmer <i class="dot">·</i></span><span class="sm">Topp ${data.album.length} album <i class="dot">·</i></span><span class="sm">Topp ${data.ballader.length} power ballads</span>`;
   const v = $("view"), focusK = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null, pos = focusK ? document.activeElement.selectionStart : null;
   const gq = $("gq"); if(gq.value !== F.gq) gq.value = F.gq;
   gq.classList.toggle("on", !!F.gq); $("gqX").hidden = !F.gq;
-  v.innerHTML = hitsBox() + (view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view));
+  v.innerHTML = sokNå() ? treffVis() : (view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view));
   $("nyttTop").innerHTML = nyttBox();
   syncAll(); showTab();
   if(!shut.has("nytt")) nyttSeen();
@@ -1007,13 +1010,13 @@ function doEndreSett(kind, title){
 }
 
 /* ---------- hendelser ---------- */
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back = null; } view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back = null; } sokVis = false; view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
 const view$ = $("view");
 /* Felles søk: gjelder alle fanene; Enter lukker tastaturet, × tømmer søket */
 /* Treff-lista åpnes når søket endres, så treffene alltid synes */
-$("gq").addEventListener("input", e => { F.gq = e.target.value; [...shut].forEach(id => { if(id === "hit" || id.startsWith("hit-")) shut.delete(id); }); render(); });
+$("gq").addEventListener("input", e => { F.gq = e.target.value; sokVis = true; back = null; [...shut].forEach(id => { if(id.startsWith("hit-")) shut.delete(id); }); render(); });
 $("gq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); e.target.blur(); } });
-$("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; render(); });
+$("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; sokVis = false; render(); });
 view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; store.set("mfs-merker", MV); render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("mfs-sort", F.so); render(); } });
 /* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første.
    Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, til samme sted. Bytter du fane i stedet, fjernes filteret hoppet satte */
@@ -1022,7 +1025,8 @@ let back = null;
 const FLIST = {tj:["now","wait"], fs:["fe-liste"], tl:["tp-liste"], tg:["tp-liste"], ml:["fi-liste"], md:["fi-liste"]};
 function goTo(spec){
   const [path, q] = spec.split("?"), [v, list] = path.includes(":") ? path.split(":") : [view, path], ids = list.split(",");
-  if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back.ids = ids; } else back = {view, shut:[...shut], F:{...F}, ids, y:scrollY};
+  if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back.ids = ids; } else back = {view, shut:[...shut], F:{...F}, ids, y:scrollY, sok:sokVis};
+  sokVis = false;
   if(q){ const [k, val] = q.split("="); F[k] = decodeURIComponent(val); }
   if(v !== view){ view = v; history.replaceState(null, "", "#" + view); }
   openSecs(ids);
@@ -1064,7 +1068,7 @@ $("nyttTop").addEventListener("click", e => {
 });
 $("nyttTop").addEventListener("keydown", e => { const el = e.target.closest(".sh,.row[data-go]"); if(el && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); el.click(); } });
 function goBack(){
-  const y = back.y || 0; view = back.view; shut = new Set(back.shut); Object.assign(F, back.F); back = null;
+  const y = back.y || 0; view = back.view; shut = new Set(back.shut); Object.assign(F, back.F); sokVis = !!back.sok; back = null;
   history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:y});
 }
 function toggleSec(sec){
