@@ -81,6 +81,7 @@ button,select,input{font:inherit;color:inherit}
 .ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
 .controls input[type="search"]{grid-column:1/-1;-webkit-appearance:none;appearance:none;border:1.5px solid var(--faint);padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%;background-size:16px}
 .sortrow{display:flex;justify-content:flex-end;margin:0 0 8px}
+.nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .sortrow .ctl{width:auto}
 .mrk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:-2px 0 10px;font-size:.9rem}
 .mrk label{display:flex;align-items:center;gap:6px;cursor:pointer}
@@ -404,8 +405,8 @@ function render(){
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>
       <select class="ctl" data-k="so" aria-label="Sortering"><option value="del"${F.so === "del" ? " selected" : ""}>Per verdensdel</option><option value="navn"${F.so === "navn" ? " selected" : ""}>Alfabetisk</option></select>
     </div>`;
+  if(F.q || F.del || F.type) lb += `<div class="nullrow"><button class="btn" type="button" data-a="nullstill">Nullstill filtre</button></div>`;
   lb += `<p class="listhint">Trykk på et land for å se det på kartet.</p>`;
-  if(F.q || F.del || F.type) lb += `<div class="sortrow"><button class="btn" type="button" data-a="nullstill">Nullstill filtre</button></div>`;
   const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${F.so === "navn" ? `<span class="ld">${esc(x.del)}</span>` : ""}${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
   if(!hits.length) lb += `<p class="empty">Ingen land passer til filteret.</p>`;
   else if(F.so === "navn") lb += `<div class="list">${hits.slice().sort(sortNavn).map(row).join("")}</div>`;

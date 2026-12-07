@@ -77,8 +77,9 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 2px 12px;font-size:.88rem;color:var(--muted)}
 .checks label{display:flex;align-items:center;gap:6px;cursor:pointer}
 /* «Nullstill filtre» vises når minst ett filter er i bruk */
-.resetf{margin:-4px 2px 12px;border:1px solid var(--chip-line);background:var(--chip);color:var(--chip-ink);border-radius:999px;padding:7px 14px;font:600 .88rem var(--body);cursor:pointer}
-.resetf[hidden]{display:none}
+.nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
+.nullrow[hidden]{display:none}
+.resetf{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:600 .88rem var(--body)}
 .count{color:var(--muted);font-size:.85rem;margin:0 2px 8px}
 
 /* Filmlisten: tabell på stor skjerm, kort på mobil */
@@ -344,7 +345,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
     <label><input type="checkbox" id="hideSpecial"> Skjul seniorkino og babykino</label>
     <label><input type="checkbox" id="scored"> Bare filmer med score</label>
   </div>
-  <button type="button" class="resetf" id="resetf" hidden>Nullstill filtre</button>
+  <div class="nullrow" id="resetRow" hidden><button type="button" class="resetf" id="resetf">Nullstill filtre</button></div>
 
   <p class="count" id="count"></p>
   <div class="thead" id="thead">
@@ -455,7 +456,7 @@ function render(){
         when = $("when").value, sort = $("sort").value, hidePast = $("hidePast").checked, hideSpecial = $("hideSpecial").checked, scored = $("scored").checked;
   document.querySelectorAll(".day").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === day));
   [["q",""],["genre",""],["age","99"],["when",""]].forEach(([k,v]) => $(k).classList.toggle("on", $(k).value.trim() !== v));
-  $("resetf").hidden = !filtersOn();
+  $("resetRow").hidden = !filtersOn();
   document.querySelectorAll(".thead button").forEach(b => { if(b.dataset.sort === sort) b.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending"); else b.removeAttribute("aria-sort"); });
   $("dir").textContent = dir > 0 ? "↑" : "↓"; $("dir").title = dir > 0 ? "Stigende – trykk for synkende" : "Synkende – trykk for stigende";
   const rows = [];
