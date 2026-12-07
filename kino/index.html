@@ -76,7 +76,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 #q:focus{border-color:var(--chip-ink);outline:none}
 .checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 2px 12px;font-size:.88rem;color:var(--muted)}
 .checks label{display:flex;align-items:center;gap:6px;cursor:pointer}
-/* «Nullstill alt» vises når noe er endret fra slik siden åpnes: søk, filtre, sortering, dag eller åpen «Nytt siden sist» */
+/* «Nullstill alt» vises når noe er endret fra slik siden åpnes: søk, filtre, sortering eller dag; åpne og lukke alene viser den ikke */
 .nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .nullrow[hidden]{display:none}
 .resetf{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:600 .88rem var(--body)}
@@ -443,7 +443,7 @@ function short(n){ if(n == null || n === "") return ""; let plus = "";
 
 /* Standard for filtrene: søk tomt, alle sjangre, alle filmer, hele dagen, «Skjul visninger som har startet» på, de to andre av */
 function filtersOn(){ return $("q").value.trim() !== "" || $("genre").value !== "" || $("age").value !== "99" || $("when").value !== ""
-  || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked || $("sort").value !== "time" || dir !== 1 || day !== firstDay || $("news").classList.contains("open"); }
+  || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked || $("sort").value !== "time" || dir !== 1 || day !== firstDay; }
 function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; $("sort").value="time"; dir=1; day=firstDay; renderDays();
   const nb = $("news"); nb.querySelectorAll("details[open]").forEach(d => d.open = false); if(nb.classList.contains("open")) togNews(); render(); }
 

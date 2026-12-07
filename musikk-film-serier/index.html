@@ -835,14 +835,13 @@ function vMusikk(kind){
   if(list.length) h += sect(kind + "-graf", "Fordeling", null, `<div class="charts">${bars("Land", count(A.filter(x => fq(x) && fd(x)), x => x.l), "bl", F.bl, 8)}${bars("Tiår", count(A.filter(x => fq(x) && fl(x)), x => decade(x.y)), "bd", F.bd, 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
   return h;
 }
-/* «Nullstill filtre» tømmer også søket */
 /* «Nullstill alt» gjelder bare fanen den står i: søket, fanens filtre og sortering, avkrysningene (seriefanene) og seksjonene på fanen,
-   tilbake slik de var da siden åpnet. Knappen vises når noe av dette er endret (syncNull) */
+   tilbake slik de var da siden åpnet. Knappen vises når søk, filtre, sortering eller avkrysningene er endret; åpne og lukke alene viser den ikke (syncNull) */
 function resetBtn(keys, mv){ return `<div class="nullrow" id="nullRow" data-keys="${[...keys, "gq"].join(",")}"${mv ? " data-mv" : ""} hidden><button class="btn" data-a="nullstill">Nullstill alt</button></div>`; }
 const tabSecs = () => [...view$.querySelectorAll(".sec[data-sec]")].map(x => x.dataset.sec);
 function syncNull(){
   const r = $("nullRow"); if(!r) return;
-  r.hidden = !(r.dataset.keys.split(",").some(k => F[k]) || ("mv" in r.dataset && (MV.tv || MV.ny)) || tabSecs().some(id => shut.has(id) !== SHUT0.has(id)));
+  r.hidden = !(r.dataset.keys.split(",").some(k => F[k]) || ("mv" in r.dataset && (MV.tv || MV.ny)));
 }
 
 /* Fanelinja ruller sidelengs på telefon: valgt fane rulles inn så den alltid synes */

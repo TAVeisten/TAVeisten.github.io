@@ -429,10 +429,10 @@ function render(){
   syncNull();
 }
 /* «Nullstill alt»: søk, filtre, sortering, seksjonene, valgt land og kartzoom tilbake slik siden er første gang den åpnes.
-   Knappen vises når noe av dette er endret */
+   Knappen vises når søk, filtre, sortering, valgt land eller kartzoom er endret; åpne og lukke alene viser den ikke */
 function syncNull(){
   const r = $("nullRow"); if(!r) return;
-  r.hidden = !(F.q || F.del || F.type || F.so !== "del" || shut.size !== LUKKET0.length || LUKKET0.some(i => !shut.has(i)) || valgt || (map && map.getZoom() > homeZ + .05));
+  r.hidden = !(F.q || F.del || F.type || F.so !== "del" || valgt || (map && map.getZoom() > homeZ + .05));
 }
 const tipFor = x => `<b>${esc(x.navn)}</b> · ${esc(x.del)} · ${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}`;
 /* Trykk på et land i lista: kartet åpnes, zoomer til landet og markerer det */
