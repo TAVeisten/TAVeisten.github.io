@@ -416,7 +416,7 @@ function render(){
   /* Fordeling */
   h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", cDel, DELER)}${bars("Jobb eller privat", "type", cType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
 
-  const y = window.scrollY, act = document.activeElement, ak = act && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
+  const y = window.scrollY, act = document.activeElement, ak = act && act.tagName === "INPUT" && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
   $("view").innerHTML = h;
   /* Åpne alle / Lukk alle: egen linje rett over første seksjon, til høyre */
   const s0 = $("view").querySelector(".sec"); if(s0) s0.before(allRow);
@@ -454,16 +454,20 @@ function markMap(){
 }
 const view$ = $("view");
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ F[k] = e.target.value; render(); } });
-view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; if(k === "so") store.set("land-sort", F.so); render(); } });
+/* Verdensdel (fra nedtrekkslista eller en stolpe under Fordeling): kartet åpnes, zoomer dit og siden ruller opp til kartet.
+   Velges verdensdelen bort, går kartet tilbake til hele verden */
+function zoomDel(){
+  if(F.del && shut.has("kart")){ shut.delete("kart"); store.set("land-lukket", [...shut]); render(); }
+  if(map){ map.invalidateSize(); if(F.del) map.fitBounds(CONTB[F.del]); else home(); }
+  if(F.del) $("mapbox").scrollIntoView({behavior:"smooth", block:"center"});
+}
+view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ e.target.blur(); F[k] = e.target.value; if(k === "so") store.set("land-sort", F.so); render(); if(k === "del") zoomDel(); } });
 view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v;
-    /* Filteret settes: «Alle land» åpnes og siden ruller dit */
+    /* Jobb/privat: «Alle land» åpnes og siden ruller dit. Verdensdel: se zoomDel */
     if(F[k] && shut.has("liste")){ shut.delete("liste"); store.set("land-lukket", [...shut]); }
     render();
-    if(F[k]) view$.querySelector('[data-sec="liste"]').scrollIntoView({block:"start"});
-    if(k === "del"){ /* verdensdel: kartet zoomer dit, og tilbake til hele kartet når den velges bort */
-      if(map){ if(F.del) map.fitBounds(CONTB[F.del]); else home(); }
-      }
+    if(k === "del") zoomDel(); else if(F[k]) view$.querySelector('[data-sec="liste"]').scrollIntoView({block:"start"});
     return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){
