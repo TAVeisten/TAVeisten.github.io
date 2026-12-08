@@ -771,7 +771,9 @@ function vSerier(){
     const sortRow = k === "date" ? `<div class="sortrow"><select class="ctl${F.so ? " on" : ""}" data-k="so" aria-label="Sortering i Bekreftet, med dato">${opt("","Sorter: A–Å",F.so)}${opt("dato","Sorter: Dato",F.so)}</select></div>` : "";
     body += sect("w-" + k, label, ant(g.length, g.length, "serier"), `${sortRow}<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
   h += sect("wait", "Venter på", groups.filter(([k]) => by[k]).length || ant(0, 0, "serier"), body || `<div class="empty">Ingen serier her.</div>`, 2);
-  const tjc = {}; all.map(x => x[0]).filter(s => mS(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); tjc[t ? t[0] : "Andre"] = (tjc[t ? t[0] : "Andre"]||0) + 1; });
+  /* Alle tjenestene står i grafen, også de med 0 etter søk og filter */
+  const tjNavn = s => { const t = TJ.find(t => t[1].test(s.tj)); return t ? t[0] : "Andre"; };
+  const tjc = Object.fromEntries(all.map(x => [tjNavn(x[0]), 0])); all.map(x => x[0]).filter(s => mS(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => tjc[tjNavn(s)]++);
   if(Object.keys(tjc).length) h += sect("fordeling", "Fordeling", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
   return h;
 }
@@ -858,6 +860,8 @@ function vMusikk(kind){
   const fl = x => !F[kL] || x.l === F[kL], fd = x => !F[kD] || decade(x.y) === F[kD];
   const list = A.filter(x => fq(x) && fl(x) && fd(x));
   let h = `<div class="sum"><div data-go="${kind}-liste"><b>${A.length}</b><span>${bal ? "Låter" : "Album"}</span></div><div data-go="${kind}-liste"><b>${Object.keys(count(A, x => x.a)).length}</b><span>Artister</span></div></div>`;
+  const lOpt = Object.keys(count(A, x => x.l)).sort((a,b) => a.localeCompare(b,"nb")), dOpt = Object.keys(count(A, x => decade(x.y))).sort();
+  h += `<div class="controls"><select class="ctl${F[kL] ? " on" : ""}" data-k="${kL}" aria-label="Land">${opt("","Alle land",F[kL])}${lOpt.map(l => opt(l,l,F[kL])).join("")}</select><select class="ctl${F[kD] ? " on" : ""}" data-k="${kD}" aria-label="Tiår">${opt("","Alle tiår",F[kD])}${dOpt.map(d => opt(d,d,F[kD])).join("")}</select></div>`;
   h += resetBtn([kL, kD]);
   h += sect(kind + "-liste", bal ? "Låter" : "Album", ant(list.length, A.length, bal ? "låter" : "album"), list.length ? `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
   const cL = count(A.filter(x => fq(x) && fd(x)), x => x.l), cD = count(A.filter(x => fq(x) && fl(x)), x => decade(x.y));
