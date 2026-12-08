@@ -105,8 +105,9 @@ button,select,input{font:inherit;color:inherit}
 h2{font-weight:800;font-size:clamp(1.2rem,4.2vw,1.6rem);line-height:1.1;letter-spacing:-.01em;margin:26px 0 10px}
 h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sh{cursor:pointer;display:flex;align-items:baseline;gap:6px;user-select:none;-webkit-user-select:none}
-.sh::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.8em;transition:transform .15s}
-.sec:not(.open)>.sh::after{transform:rotate(-90deg)}
+/* Felles pil: mot høyre lukket, ned åpen */
+.sh::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;margin:0 4px 0 auto;align-self:center;transform:rotate(45deg) translate(-2px,-2px)}
+.sec:not(.open)>.sh::after{transform:rotate(-45deg)}
 .sec:not(.open)>.sb{display:none}
 .sec{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
 h3.sh.sub{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px;color:var(--ink)}

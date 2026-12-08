@@ -73,8 +73,9 @@ a.item:last-child{border-bottom:1px solid var(--line)}
 .note{color:var(--muted);font-size:.8rem;margin:30px 4px 0}
 /* Sammenleggbare seksjoner (Privat, Dokumentasjon) */
 h2.sh{cursor:pointer;display:flex;align-items:baseline;gap:6px;user-select:none;-webkit-user-select:none}
-h2.sh::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.8em;transition:transform .15s}
-.sec:not(.open)>h2.sh::after{transform:rotate(-90deg)}
+/* Felles pil: mot høyre lukket, ned åpen */
+h2.sh::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;margin:0 4px 0 auto;align-self:center;transform:rotate(45deg) translate(-2px,-2px)}
+.sec:not(.open)>h2.sh::after{transform:rotate(-45deg)}
 .sec:not(.open)>.list{display:none}
 h2.sh:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){h2.sh::after{transition:none}}

@@ -130,20 +130,20 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .news .nx summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:700}
 .news .nx summary::-webkit-details-marker{display:none}
 .news .nx summary .cn{color:var(--muted);font-weight:500}
-.news .nx summary::after{content:"";margin-left:auto;margin-right:4px;width:7px;height:7px;border-right:2px solid var(--chip-ink);border-bottom:2px solid var(--chip-ink);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
-.news .nx details[open] summary::after{transform:rotate(-135deg) translate(-1px,-1px)}
+.news .nx summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;margin:0 4px 0 auto;transform:rotate(-45deg)}
+.news .nx details[open] summary::after{transform:rotate(45deg) translate(-2px,-2px)}
 .news .nx details ul{padding-bottom:12px}
 .news .nxall{display:flex;justify-content:flex-end;border-bottom:1px solid var(--line)}
 .news .nxall button{font:inherit;font-size:13px;font-weight:700;color:var(--chip-ink);background:none;border:0;padding:0 4px;min-height:40px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
-.news .nxall button::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
-.news .nxall button.on::after{transform:rotate(-135deg) translate(-1px,-1px)}
+.news .nxall button::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;transform:rotate(-45deg)}
+.news .nxall button.on::after{transform:rotate(45deg) translate(-2px,-2px)}
 .news .nxall button:hover{text-decoration:underline;text-underline-offset:3px}
 .news .nw-when{color:var(--muted);font-size:12px;margin:10px 0 0}
-.news .nm{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--chip-ink);white-space:nowrap;line-height:1.4;cursor:pointer}
-.news .nm[hidden]{display:none}
-.news.open .nm{margin-top:10px}
-.news .nm::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
-.news.open .nm::after{transform:rotate(-135deg) translate(-1px,-1px)}
+/* Felles pil: mot høyre lukket, ned åpen – øverst til høyre i boksen */
+.news{position:relative}
+.news .nm{position:absolute;top:7px;right:6px;width:32px;height:20px;display:grid;place-items:center;cursor:pointer}
+.news .nm::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;transform:rotate(-45deg)}
+.news.open .nm::after{transform:rotate(45deg) translate(-2px,-2px)}
 .news:hover .nm,.news .nm:hover{text-decoration:underline;text-underline-offset:3px}
 .list{display:flex;flex-direction:column;gap:8px}
 .row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -305,7 +305,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
   </header>
 
   <section class="news" id="news" hidden role="button" tabindex="0" aria-expanded="false" aria-label="Nytt siden sist" title="Trykk for å se hele">
-    <span class="nl">Nytt siden sist</span><span class="nt" id="newsBody"></span><span class="nm" id="newsMore" hidden>Vis alt</span>
+    <span class="nl">Nytt siden sist</span><span class="nt" id="newsBody"></span><span class="nm" id="newsMore" role="button" aria-label="Åpne"></span>
   </section>
 
   <nav class="days" id="days" aria-label="Velg dag"></nav>
@@ -596,17 +596,11 @@ function renderNews(){
   if(ab){ const sync = () => { const all = ds.every(d => d.open); ab.textContent = all ? "Lukk alle" : "Åpne alle"; ab.classList.toggle("on", all); ab.setAttribute("aria-expanded", String(all)); };
     ab.addEventListener("click", () => { const o = !ds.every(d => d.open); ds.forEach(d => { d.open = o; }); sync(); });
     ds.forEach(d => d.addEventListener("toggle", sync)); sync(); }
-  fitNews();
 }
-// «Vis alt» shows when there is more than the one-line headline
-function fitNews(){ const box = $("news"), body = $("newsBody"), more = $("newsMore");
-  if(box.classList.contains("open")){ more.hidden = false; return; }
-  more.hidden = !(body.querySelector(".ns,.nw-when") || body.scrollHeight > body.clientHeight + 1); }
-function togNews(){ const box = $("news"), o = box.classList.toggle("open"); box.setAttribute("aria-expanded", String(o)); $("newsMore").textContent = o ? "Vis mindre" : "Vis alt"; fitNews(); $("resetRow").hidden = !filtersOn(); }
+function togNews(){ const box = $("news"), o = box.classList.toggle("open"); box.setAttribute("aria-expanded", String(o)); $("newsMore").setAttribute("aria-label", o ? "Lukk" : "Åpne"); $("resetRow").hidden = !filtersOn(); }
 // Collapsed to two lines by default; a tap in the open box closes it, a tap inside an open dropdown closes only that dropdown
 $("news").addEventListener("click", e => { const box = $("news"); if(box.classList.contains("open") && !e.target.closest(".nm") && (!__tapShut(e.target) || e.target.closest(".nx details[open]"))) return; togNews(); if(!box.classList.contains("open")) __shutView(box); });
 $("news").addEventListener("keydown", e => { if(e.target !== $("news")) return; if(e.key === "Enter" || e.key === " "){ e.preventDefault(); togNews(); } });
-addEventListener("resize", () => { if($("news") && !$("news").hidden) fitNews(); });
 function use(j){ data = j; loadedAt = new Date(); renderDays(); renderGenres(); showUpdated(); renderNews(); render(); }
 
 function load(){

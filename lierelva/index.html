@@ -96,7 +96,7 @@ h2{font-size:1.3rem;margin:34px 0 4px;letter-spacing:-.01em}
 /* Seksjoner som kan lukkes: trykk på overskriften. Sesong er åpen, de andre lukket når siden åpnes */
 section.fold{border-top:2px solid var(--line);margin-top:22px;scroll-margin-top:var(--navh,48px)}
 section.fold>h2{display:flex;align-items:center;gap:12px;margin:0 -16px;padding:14px 16px 8px;font-size:clamp(1.45rem,1.05rem + 2vw,2.1rem);line-height:1.15;letter-spacing:-.01em;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--sheet)}
-section.fold>h2::after{content:"▾";order:3;flex:none;margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--accent);display:grid;place-items:center;font-size:1.1rem;transform:rotate(180deg);transition:transform .2s}
+section.fold>h2::after{content:"›";order:3;flex:none;margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--accent);display:grid;place-items:center;font-size:1.6rem;font-weight:700;line-height:1;transform:rotate(90deg);transition:transform .2s}
 section.fold.shut>h2::after{transform:none}
 /* Åpen seksjon: overskriften blir hengende under menyen, så den alltid kan lukkes med ett trykk */
 section.fold:not(.shut)>h2{position:sticky;top:var(--navh,48px);z-index:4;border-bottom:1px solid var(--line)}
@@ -215,12 +215,11 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
 .news>.nt{flex:1 1 0;min-width:0}
 .news .nl{flex:0 0 100%}
 .news.open{display:block}
-.news .nm{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;line-height:1.4;cursor:pointer}
-.news .nm[hidden]{display:none}
-.news.open .nm{margin-top:10px}
-.news .nm::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
-.news.open .nm::after{transform:rotate(-135deg) translate(-1px,-1px)}
-.news:hover .nm,.news .nm:hover{text-decoration:underline;text-underline-offset:3px}
+/* Felles pil: mot høyre lukket, ned åpen – øverst til høyre i boksen */
+.news{position:relative}
+.news .nm{position:absolute;top:7px;right:6px;width:32px;height:20px;display:grid;place-items:center;cursor:pointer}
+.news .nm::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;transform:rotate(-45deg)}
+.news.open .nm::after{transform:rotate(45deg) translate(-2px,-2px)}
 .news[hidden]{display:none}
 .news .nl{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .news .nl span{letter-spacing:0;text-transform:none;font-weight:500}
@@ -260,7 +259,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
   </div>
   </header>
   <section class="news" id="news" hidden role="button" tabindex="0" aria-expanded="false" title="Trykk for å se hele">
-    <span class="nl">Nytt siden sist <span id="newsWhen"></span></span><div class="nt" id="newsBody"></div><div class="ns" id="newsList"></div><span class="nm" id="newsMore" hidden>Vis alt</span>
+    <span class="nl">Nytt siden sist <span id="newsWhen"></span></span><div class="nt" id="newsBody"></div><div class="ns" id="newsList"></div><span class="nm" id="newsMore" role="button" aria-label="Åpne"></span>
   </section>
   <nav>
     <a href="#sesong">Sesong</a><a href="#alle">Alle år</a><a href="#aar">År for år</a><a href="#topp">Topplister</a><a href="#fangster">Fangster</a>
@@ -945,11 +944,8 @@ fetch("data.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ if (!r.
     document.getElementById("newsList").innerHTML = (nyt.nye && nyt.nye.length) ? "<b>Nye fangster</b><ul>" + nyt.nye.map(function(r){ return "<li>" + r[0].slice(8,10) + "." + r[0].slice(5,7) + " · " + ART[r[1]] + " " + nf1.format(r[2]) + " kg · " + esc(navn(r[3])) + " · " + GNAME[r[4]] + "</li>"; }).join("") + "</ul>" : "";
     if (!(nyt.nye && nyt.nye.length)) document.getElementById("newsList").remove();
     nb.hidden = false;
-    var more = document.getElementById("newsMore"), body = document.getElementById("newsBody");
-    var fit = function(){ if (nb.classList.contains("open")) { more.hidden = false; return; }
-      more.hidden = !(document.getElementById("newsList") || body.scrollHeight > body.clientHeight + 1); };
-    nb.addEventListener("click", function(e){ if (e.target.closest("a")) return; var o = nb.classList.toggle("open"); nb.setAttribute("aria-expanded", o); more.textContent = o ? "Vis mindre" : "Vis alt"; fit(); });
-    window.addEventListener("resize", fit); requestAnimationFrame(fit);
+    var more = document.getElementById("newsMore");
+    nb.addEventListener("click", function(e){ if (e.target.closest("a")) return; var o = nb.classList.toggle("open"); nb.setAttribute("aria-expanded", o); more.setAttribute("aria-label", o ? "Lukk" : "Åpne"); });
     nb.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nb.click(); } });
   }
   var dob = (d.dobbel || []).map(function(r){ return nf1.format(r[2]) + " kg " + ART[r[1]].toLowerCase() + " " + dato(r[0]) + " (" + navn(r[3]) + ")"; }).join(", ");
