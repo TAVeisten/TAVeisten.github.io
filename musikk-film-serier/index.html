@@ -150,9 +150,13 @@ h3.sh.sub{font-weight:800;font-size:17.5px;line-height:1.15;margin:20px 0 10px;p
 .nybox{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
 .nybox>.sh{font-size:1.05rem;font-weight:700;letter-spacing:0;margin:0;padding:10px 12px;align-items:center;flex-wrap:wrap}
 .nybox>.sh .nt{white-space:nowrap}
-/* Lukket: to linjer – overskriften og den nyeste meldingen (eller «Ikke noe nytt») */
-.nybox>.sh .nl2{flex:0 0 100%;min-width:0;font-size:.88rem;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nybox.open>.sh .nl2{display:none}
+/* Lukket: to linjer – overskriften, så merkene og den nyeste meldingen (eller «Ikke noe nytt») på én linje */
+.nybox>.sh::after{order:1}
+.nybox>.sh .nl2{order:2;flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.nybox>.sh .nl2 .bdg{flex:0 0 auto}
+.nybox>.sh .nlt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.88rem;font-weight:400;color:var(--muted)}
+.nybox.open>.sh .nlt{display:none}
+.nybox.open>.sh .nl2:not(:has(.bdg)){display:none}
 .nybox>.sb{padding:0 10px 10px}
 .nybox .list{border-radius:8px}
 .nybox .row.d{grid-template-columns:3.6em minmax(0,1fr)}
@@ -521,7 +525,7 @@ function nyttBox(){
   if(uten.length || gone.length || fail.length) b += `<div class="nyh">Nytt</div>`;
   b += items.length ? `<div class="list">${items.map(i => `<div class="row d${i.t > seen ? " no" : ""}" data-go="${esc(i.go)}" role="button" tabindex="0"><span class="n">${dd(i.t)}</span><div><div class="tt">${esc(i.tt)}</div><div class="sub">${esc(i.txt)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ikke noe nytt.</div>`;
   const open = !shut.has("nytt");
-  return `<section class="sec nybox${open ? " open" : ""}" data-sec="nytt"><h2 class="sh" role="button" tabindex="0" aria-expanded="${open}"><span class="nt">Nytt siden sist</span>${badges}<span class="nl2">${items.length ? esc(items[0].tt + ": " + items[0].txt) : "Ikke noe nytt"}</span></h2><div class="sb">${b}</div></section>`;
+  return `<section class="sec nybox${open ? " open" : ""}" data-sec="nytt"><h2 class="sh" role="button" tabindex="0" aria-expanded="${open}"><span class="nt">Nytt siden sist</span><span class="nl2">${badges}<span class="nlt">${items.length ? esc(items[0].tt + ": " + items[0].txt) : "Ikke noe nytt"}</span></span></h2><div class="sb">${b}</div></section>`;
 }
 /* Merket forsvinner på alle enheter når boksen åpnes */
 function nyttSeen(){
