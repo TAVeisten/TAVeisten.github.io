@@ -174,7 +174,8 @@ tr.ny td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .qstat{margin:6px 2px 0;font-size:.9rem;color:var(--muted, #555)}
 .qstat.none{font-weight:600;color:inherit}
 nav[hidden],section[hidden]{display:none}
-body.sok #toppAar,body.sok [data-key="toppArt"],body.sok #fAar,body.sok #fArt,body.sok #fRed{display:none}
+body.sok #toppAar,body.sok [data-key="toppArt"],body.sok #fAar,body.sok #fArt,body.sok #fRed,body.sok #tNull,body.sok #fNull{display:none}
+.qcount{font-size:.55em;font-weight:500;color:var(--muted);margin-left:6px}
 /* Søketreff: tydelig blå merkelapp med fet skrift, lik på alle sidene */
 mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (prefers-color-scheme:dark){mark{background:#2E6FD0;color:#FFFFFF}}
@@ -200,7 +201,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .sum b{color:var(--ink)}
 .nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .nullrow:empty{display:none}
-#fReset,#tReset{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:600 .88rem var(--body)}
+#fReset,#tReset,#gReset{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:600 .88rem var(--body)}
 #fTab th.s,#topp th.s{cursor:pointer;user-select:none;white-space:nowrap}
 #fTab th.s.on,#topp th.s.on{color:var(--accent)}
 /* Alle kolonner kan sorteres: grå ⇅ viser det, valgt kolonne får blå ▲/▼ (som Kinoprogram Drammen) */
@@ -239,6 +240,13 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
 .news .ns b{display:block;margin-bottom:3px}
 .news .ns ul{margin:0;padding-left:18px;display:grid;gap:2px}
 @media (max-width:520px){body{font-size:14.5px}h1{font-size:1.5rem}.sheet{padding:10px 12px 24px}nav{margin:0 -12px;padding:8px 12px}.box{padding:10px}.chart{height:230px}.kpi .v{font-size:1.25rem}}
+/* Felles for søk og knapper (likt på alle sidene) */
+.gsok .qstat{margin:10px 2px 0}
+#gNull{margin:-4px 0 0;display:flex;justify-content:flex-end}
+#gNull[hidden]{display:none}
+body.sok .allrow{margin-top:10px}
+#gNull button,#tNull button,#fNull button,#foldAll{height:33px;min-height:33px;padding:0 12px;font-size:14px;font-weight:600;border-radius:8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+
 </style>
 </head>
 <body>
@@ -268,7 +276,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
   <section class="news" id="news" hidden role="button" tabindex="0" aria-expanded="false" title="Trykk for å se hele">
     <span class="nl">Nytt siden sist <span id="newsWhen"></span></span><div class="nt" id="newsBody"></div><div class="ns" id="newsList"></div><span class="nm" id="newsMore" role="button" aria-label="Åpne"></span>
   </section>
-  <div class="gsok"><span class="sw"><input type="search" id="gQ" placeholder="Søk etter navn i topplister og fangster …" autocomplete="off" aria-label="Søk etter navn i topplister og fangster"><button type="button" class="sx" aria-label="Tøm søket" hidden>×</button></span><p class="qstat" id="qStat" hidden></p></div>
+  <div class="gsok"><span class="sw"><input type="search" id="gQ" placeholder="Søk etter navn i topplister og fangster …" autocomplete="off" aria-label="Søk etter navn i topplister og fangster"><button type="button" class="sx" aria-label="Tøm søket" hidden>×</button></span><p class="qstat" id="qStat" hidden></p><div class="nullrow" id="gNull" hidden><button type="button" id="gReset">Nullstill alt</button></div></div>
   <nav>
     <a href="#sesong">Sesong</a><a href="#alle">Alle år</a><a href="#aar">År for år</a><a href="#topp">Topplister</a><a href="#fangster">Fangster</a>
   </nav>
@@ -332,7 +340,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
   </section>
 
   <section id="topp">
-    <h2>Topplister</h2>
+    <h2>Topplister<small class="qcount" id="toppAnt"></small></h2>
     <p class="sub">Største fisk og fiskerne med flest fisk.</p>
     <div class="controls"><select id="toppAar" aria-label="Velg år"></select><div class="seg" data-key="toppArt"></div></div>
     <div class="nullrow" id="tNull"></div>
@@ -343,7 +351,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
   </section>
 
   <section id="fangster">
-    <h2 class="th3">Fangster<span class="resetTop" id="fTop"></span></h2>
+    <h2 class="th3">Fangster<small class="qcount" id="fAnt"></small><span class="resetTop" id="fTop"></span></h2>
     <p class="sub">Hele fangstlisten, med søk, filtre og sortering. Trykk på et navn for å se alt den personen har fått, og trykk på en kolonne for å sortere.</p>
     <div class="flt">
       <select id="fAar" aria-label="År"></select>
@@ -385,11 +393,13 @@ function toggleSec(s){ var shut = s.classList.toggle("shut"); s.querySelector("h
   if (shut && s.getBoundingClientRect().top < 0) s.scrollIntoView(); syncAll(); }
 // Åpne alle / Lukk alle: shows «Lukk alle» when all five sections are open
 var FOLDS = ["sesong","alle","aar","topp","fangster"].map(function(id){ return document.getElementById(id); });
-function syncAll(){ var all = FOLDS.every(function(s){ return !s.classList.contains("shut"); }), b = document.getElementById("foldAll");
+/* Åpne/Lukk alle gjelder bare seksjonene som vises (mens du søker: Topplister og Fangster) */
+function synlige(){ return FOLDS.filter(function(s){ return !s.hidden; }); }
+function syncAll(){ var all = synlige().every(function(s){ return !s.classList.contains("shut"); }), b = document.getElementById("foldAll");
   b.textContent = all ? "Lukk alle" : "Åpne alle"; b.setAttribute("aria-expanded", all ? "true" : "false"); }
 document.getElementById("foldAll").addEventListener("click", function(){
-  var shut = FOLDS.every(function(s){ return !s.classList.contains("shut"); });
-  FOLDS.forEach(function(s){ s.classList.toggle("shut", shut); s.querySelector("h2").setAttribute("aria-expanded", shut ? "false" : "true"); });
+  var shut = synlige().every(function(s){ return !s.classList.contains("shut"); });
+  synlige().forEach(function(s){ s.classList.toggle("shut", shut); s.querySelector("h2").setAttribute("aria-expanded", shut ? "false" : "true"); });
   if (shut && FOLDS[0].getBoundingClientRect().top < 0) FOLDS[0].scrollIntoView();
   syncAll();
 });
@@ -874,6 +884,9 @@ document.addEventListener("click", function(e){
   var fm = e.target.closest(".more[data-f]");
   if (fm) { fState.vis = +fm.dataset.n; renderFangster(); if (fState.vis === 10) document.getElementById("fangster").scrollIntoView(); return; }
   if (e.target.id === "tReset") { document.getElementById("gQ").value = ""; fState.q = ""; renderFangster(); document.getElementById("toppAar").value = "alle"; state.toppQ = ""; state.toppAar = "alle"; state.toppArt = "B"; state.sortStor = state.sortFlest = "r+"; state.stor = state.flest = 10; segs(); syncX(); renderTopp(); return; }
+  if (e.target.id === "gReset") { document.getElementById("toppAar").value = "alle"; state.toppAar = "alle"; state.toppArt = "B"; state.sortStor = state.sortFlest = "r+"; state.stor = state.flest = 10; segs();
+    ["gQ","fAar","fArt","fRed"].forEach(function(id){ document.getElementById(id).value = ""; }); state.toppQ = ""; fState.q = fState.aar = fState.art = fState.red = ""; fState.sort = "d-"; document.getElementById("fSort").value = "d-"; fState.vis = 10;
+    syncX(); renderTopp(); renderFangster(); window.scrollTo(0, 0); return; }
   if (e.target.id === "fReset") { ["gQ","fAar","fArt","fRed"].forEach(function(id){ document.getElementById(id).value = ""; }); if (state.toppQ) { state.toppQ = ""; renderTopp(); } syncX(); fState.q = fState.aar = fState.art = fState.red = ""; fState.sort = "d-"; document.getElementById("fSort").value = "d-"; setF("vis", 10); return; }
   // En utvidet fangstliste lukkes igjen (tilbake til 10) når du trykker i den
   if (e.target.closest("#fTab td") && fState.vis > 10) { fState.vis = 10; renderFangster(); document.getElementById("fangster").scrollIntoView(); return; }
@@ -914,8 +927,13 @@ function sokStatus(){
   document.body.classList.toggle("sok", !!q);
   ["topp","fangster"].forEach(function(id){ document.getElementById(id).hidden = !!q && !treffF.length; });
   document.querySelector("nav").hidden = !!q;
-  st.hidden = !q; st.classList.toggle("none", !!q && !treffF.length);
-  if (!q) return;
+  st.hidden = !q; st.classList.toggle("none", !!q && !treffF.length); document.getElementById("gNull").hidden = !q;
+  syncAll();
+  if (!q) { document.getElementById("toppAnt").textContent = document.getElementById("fAnt").textContent = ""; return; }
+  /* Antall treff i overskriftene */
+  var nStor = parseInt((document.getElementById("hitStor").textContent || "0"), 10) || 0;
+  document.getElementById("toppAnt").textContent = " (" + nStor + " treff)";
+  document.getElementById("fAnt").textContent = " (" + treffF.length + " treff)";
   var nF = Object.keys(fiskere).length;
   st.textContent = treffF.length ? treffF.length + (treffF.length === 1 ? " fangst" : " fangster") + " · " + nF + (nF === 1 ? " fisker" : " fiskere") : "Ingen treff på «" + q + "»";
   var re = new RegExp("(" + qw.map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "gi");
