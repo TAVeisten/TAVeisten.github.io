@@ -316,7 +316,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203145150";
+const BUILD = "20261209173227";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -339,7 +339,7 @@ let checking = false;
 const tvFail = new Set();
 // TVmaze ids that TVmaze does not know (wrong or removed link)
 const tvGone = new Set();
-/* «Nytt siden sist»: shared for all devices in nytt.json in the repo. sett = when the box was last opened, snap = last known status per series, items = what has changed, varsel = series that became «Uten TVmaze» and are not handled yet */
+/* «Nytt siden sist»: shared for all devices in nytt.json in the repo. sett = when the box was last opened, snap = last known status per series, items = what has changed, varsel = series that became «Uten TVmaze» and are not handled yet, liste = data.updated of the list the status was made from */
 const NFILE = "musikk-film-serier/nytt.json";
 let nytt = {sett:"", snap:{}, items:[], varsel:{}}, nyttSeenLocal = store.get("mfs-nytt-sett") || "";
 const F = { so:"", fv:"", tv2:"", gq:"", tj:"", st:"", fs:"", tl:"", tg:"", ml:"", md:"", bl:"", bd:"", pl:"", pd:"" };
@@ -377,7 +377,8 @@ const noDate = (a, dag) => {
   if(!ls.getItem("tav-ghtoken")) for(const k of old){ const v = ls.getItem(k); if(v && JSON.parse(v)){ ls.setItem("tav-ghtoken", v); break; } }
   old.forEach(k => ls.removeItem(k)); }catch(e){} })();
 function token(){ return store.get("tav-ghtoken") || ""; }
-function gh(path, opt){ return fetch("https://api.github.com/repos/" + REPO + path, Object.assign({cache:"no-store"}, opt, {headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer " + token()}, (opt&&opt.headers)||{})})); }
+/* Egen adresse for hver henting, så nettleseren aldri kan svare med en gammel lagret utgave */
+function gh(path, opt){ return fetch("https://api.github.com/repos/" + REPO + path + (opt ? "" : (path.includes("?") ? "&" : "?") + "t=" + Date.now()), Object.assign({cache:"no-store"}, opt, {headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer " + token()}, (opt&&opt.headers)||{})})); }
 const b64 = s => { const b = new TextEncoder().encode(s); let x = ""; for(let i=0;i<b.length;i+=0x8000) x += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(x); };
 const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")), c => c.charCodeAt(0)));
 
@@ -390,6 +391,7 @@ async function load(){
     if(!data){ const r = await fetch("data.json?v=" + Date.now(), {cache:"no-store"}); data = await r.json(); }
   }catch(e){ $("status").textContent = "Fikk ikke hentet listene. Dra ned for å prøve igjen."; return; }
   await nyttLoad();
+  if(listeGammel(nytt)){ data = null; $("status").textContent = "Fikk ikke hentet siste utgave av listene. Dra ned for å prøve igjen."; return; }
   showStatus(); render(); checkTVmaze();
 }
 
@@ -472,8 +474,10 @@ function nyttDiff(old, snap){
   });
   return out;
 }
+/* Er lista som er hentet, eldre enn den forrige status ble laget fra? */
+const listeGammel = n => !!(n.liste && new Date(data.updated) < new Date(n.liste));
 async function nyttRun(){
-  if(!data || !token()) return;
+  if(!data || !token() || listeGammel(nytt)) return;
   /* Dobbeltsjekk: en serie som ser ut til å ha fått ny sesong eller ny dato, hentes på nytt fra TVmaze før det blir en melding */
   const tvOf = t => ([...data.serier, ...data.ferdig, ...data.toppserier].find(e => e.t === t) || {}).tv;
   const nå = new Set(data.serier.filter(s => s.nå).map(s => s.tv));
@@ -485,8 +489,9 @@ async function nyttRun(){
   if(sjekk.length) store.set("mfs-tvm", tvm);
   const snap = nyttSnap(), now = new Date().toISOString().replace(/\.\d+Z$/,"Z"), notv = new Set(allSeries().filter(([s]) => !s.tv).map(([s]) => s.t));
   nyttSave("Nytt siden sist oppdatert", cur => {
+    if(listeGammel(cur)) return false;
     cur.snap = cur.snap || {}; cur.items = cur.items || []; cur.varsel = cur.varsel || {};
-    const before = JSON.stringify(cur), first = !Object.keys(cur.snap).length, ids = new Set(cur.items.map(i => i.id));
+    const before = JSON.stringify(cur); cur.liste = data.updated; const first = !Object.keys(cur.snap).length, ids = new Set(cur.items.map(i => i.id));
     const add = first ? [] : nyttDiff(cur.snap, snap).filter(i => !ids.has(i.id)).map(i => Object.assign({t:now}, i));
     /* Nytt som er sett, forsvinner når det kommer noe nytt; det du ikke har sett, blir stående */
     if(add.length) cur.items = [...add, ...cur.items.filter(i => i.t > (cur.sett || ""))].slice(0, 60);
