@@ -327,6 +327,8 @@ const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const DAGER = ["Mandag","Tirsdag","Onsdag","Torsdag","Fredag","Lørdag","Søndag"];
 const TJ = [["Apple TV",/apple/i],["Disney+",/disney/i],["HBO Max",/hbo/i],["Netflix",/netflix/i],["NRK",/nrk/i],["Prime Video",/prime/i],["SkyShowtime",/skyshowtime/i],["TV 2",/tv ?2/i],["Viaplay",/viaplay/i]];
+/* Tjenestens navn i filter og grafer: kjent navn fra TJ, ellers tjenestens eget navn (første tjeneste) */
+const tjNavn = s => { const t = TJ.find(t => t[1].test(s.tj)); return t ? t[0] : (String(s.tj || "").split(/\s*[\/,(]\s*/)[0].trim() || "Uten tjeneste"); };
 
 let data = null, sha = null, view = "serier", edit = false, loadedAt = new Date();
 let tvm = store.get("mfs-tvm") || {};          // TVmaze-svar per serie-ID
@@ -665,7 +667,7 @@ function info(s){
 }
 
 /* ---------- visning ---------- */
-const tjOk = s => !F.tj || (F.tj === "Andre" ? !TJ.some(t => t[1].test(s.tj)) : TJ.find(t => t[0] === F.tj)[1].test(s.tj));
+const tjOk = s => !F.tj || tjNavn(s) === F.tj;
 /* Felles søk under fanene (F.gq): alle ordene må finnes i tittel, artist, album, sjanger, land, år, sesong eller tjeneste.
    Søket filtrerer listene og grafene på alle fanene; tallboksene og totalene øverst viser alltid alt */
 const words = () => F.gq.toLowerCase().split(/\s+/).filter(Boolean);
@@ -758,7 +760,7 @@ function vSerier(){
   const cConf = infos.filter(n => n.k === "date" || n.k === "conf").length, cUn = infos.filter(n => n.k === "unconf").length;
   let h = `<div class="sum"><div class="hl" data-go="now,wait"><b>${data.serier.length}</b><span>Serier nå</span></div><div data-go="now"><b>${data.serier.filter(s => s.nå).length}</b><span>Ser nå</span></div><div data-go="wait"><b>${infos.length}</b><span>Venter på</span><small>${cConf} bekreftet · ${cUn} ikke bekreftet</small></div>
     <div class="hl" data-go="oversikt:ov-ny"><b>${newSeasons().length}</b><span>Ny sesong på serier sett</span></div></div>`;
-  h += `<div class="controls"><select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${TJ.map(t => opt(t[0],t[0],F.tj)).join("")}${opt("Andre","Andre",F.tj)}</select>
+  h += `<div class="controls"><select class="ctl${F.tj ? " on" : ""}" data-k="tj" aria-label="Tjeneste">${opt("","Alle tjenester",F.tj)}${[...new Set(data.serier.map(tjNavn))].sort((a,b) => a.localeCompare(b,"nb")).map(t => opt(t,t,F.tj)).join("")}</select>
     <select class="ctl${F.st ? " on" : ""}" data-k="st" aria-label="Status">${opt("","Alle statuser",F.st)}${opt("date","Bekreftet, med dato",F.st)}${opt("conf","Bekreftet, ingen dato",F.st)}${opt("unconf","Ikke bekreftet",F.st)}${opt("notv","Uten TVmaze",F.st)}</select>
     </div>${resetBtn(["tj","st","so"], true)}` + merkRow();
   if(edit) h += `<div class="acts" style="margin-bottom:4px"><button class="btn pri" data-a="ny">Legg til serie</button></div>`;
@@ -772,9 +774,8 @@ function vSerier(){
     body += sect("w-" + k, label, ant(g.length, g.length, "serier"), `${sortRow}<div class="cards">${g.map(([s,i]) => card(s,i)).join("")}</div>`, 3); });
   h += sect("wait", "Venter på", groups.filter(([k]) => by[k]).length || ant(0, 0, "serier"), body || `<div class="empty">Ingen serier her.</div>`, 2);
   /* Alle tjenestene står i grafen, også de med 0 etter søk og filter */
-  const tjNavn = s => { const t = TJ.find(t => t[1].test(s.tj)); return t ? t[0] : "Andre"; };
   const tjc = Object.fromEntries(all.map(x => [tjNavn(x[0]), 0])); all.map(x => x[0]).filter(s => mS(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => tjc[tjNavn(s)]++);
-  if(Object.keys(tjc).length) h += sect("fordeling", "Fordeling", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 10)}</div>`, 2);
+  if(Object.keys(tjc).length) h += sect("fordeling", "Fordeling", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 99)}</div>`, 2);
   return h;
 }
 
@@ -797,9 +798,9 @@ function vOversikt(){
   const ny = newSeasons().filter(([e,k]) => k === "sett" ? mF(e) : mT(e)).sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
   h += sect("ov-ny", "Ny sesong på serier sett", ant(ny.length, ny.length, "serier"), ny.length ? `<div class="list">${ny.map(([e,k,ns]) => `<div class="row d"><span class="n">${k === "topp" ? "Topp" : "Sett"}</span><div><div class="tt">${esc(e.t)}</div><div class="sub">Sett ${esc(e.n != null ? "S1" + (e.s > 1 ? "-" + e.s : "") : e.s)} · ${esc(ns.txt)}</div>${edit ? `<div class="acts"><button class="btn pri" data-a="tilvent" data-k="${k}" data-t="${esc(e.t)}">Til Venter på</button><button class="btn" data-a="endresett" data-k="${k}" data-t="${esc(e.t)}">Endre</button></div>` : ""}</div></div>`).join("")}</div>` : `<div class="empty">Ingen nye sesonger funnet.</div>`, 2);
   const st = {"Ser nå":Sq.length - ventQ.length, "Venter, bekreftet":infQ.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":infQ.filter(n => n.k === "unconf").length, "Serier sett":Fq.length, "Topp serier sett":Tq.length};
-  const tj = {}; Sq.forEach(s => { const t = TJ.find(t => t[1].test(s.tj)); const k = t ? t[0] : "Andre"; tj[k] = (tj[k]||0) + 1; });
+  const tj = count(Sq, tjNavn);
   const sc = count(Fq, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
-  if(Sq.length || Fq.length || Tq.length) h += sect("ov-graf", "Fordeling", null, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 10, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", count(Tq, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
+  if(Sq.length || Fq.length || Tq.length) h += sect("ov-graf", "Fordeling", null, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 99, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", count(Tq, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
   return h;
 }
 
