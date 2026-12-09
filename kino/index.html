@@ -278,7 +278,9 @@ input.ctl{-webkit-appearance:none;appearance:none}
 /* Liggende mobil: større kolonnenavn */
 @media (min-width:721px) and (max-height:500px){.thead>span:not(.h-rt):not(.h-imdb){font-size:1rem}}
 mark:not(.gsel){background:#dbeafe;color:inherit;border-radius:2px;padding:0 1px}
-body.sok #days,body.sok #genre,body.sok #age,body.sok #when,body.sok .checks{display:none}
+body.sok #days,body.sok #genre,body.sok #age,body.sok #when,body.sok .checks,body.sok .sortwrap,body.sok #count,body.sok #thead,body.sok .foot{display:none}
+.qstat{margin:6px 2px 0;font-size:.9rem;color:var(--muted)}
+.qstat.none{font-weight:600;color:inherit}
 </style>
 <script>try{if(window.self===window.top)document.documentElement.classList.add("top")}catch(e){}</script>
 </head>
@@ -342,6 +344,7 @@ body.sok #days,body.sok #genre,body.sok #age,body.sok #when,body.sok .checks{dis
     <button type="button" class="dir" id="dir" aria-label="Snu rekkefølgen">↑</button>
     </div>
   </div>
+  <p class="qstat" id="qStat" hidden></p>
   <div class="checks">
     <label><input type="checkbox" id="hidePast" checked> Skjul visninger som har startet</label>
     <label><input type="checkbox" id="hideSpecial"> Skjul seniorkino og babykino</label>
@@ -494,12 +497,15 @@ function render(){
     const c = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "nb");
     return (c * dir) || a.first.localeCompare(b.first) || a.f.title.localeCompare(b.f.title,"nb"); });
 
-  /* Mens du søker: antall treff, og treffet markert i tittel, originaltittel og beskrivelse */
-  $("count").textContent = rows.length ? (q ? `${rows.length} treff` : `${rows.length} ${rows.length===1?"film":"filmer"}`) : "";
+  /* Treffet markeres i tittel, originaltittel og beskrivelse */
+  $("count").textContent = rows.length ? `${rows.length} ${rows.length===1?"film":"filmer"}` : "";
+  /* Mens du søker: antall treff i liten skrift rett under søket, og sortering, kolonneoverskrifter og forklaringene nederst er borte */
+  $("qStat").hidden = !q; $("qStat").classList.toggle("none", !rows.length); if(q) $("qStat").textContent = rows.length ? `${rows.length} treff` : `Ingen treff på «${$("q").value.trim()}»`;
   const hq = t => { t = String(t || ""); const i = q ? t.toLowerCase().indexOf(q) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + `<mark>${esc(t.slice(i, i + q.length))}</mark>` + esc(t.slice(i + q.length)); };
   if(!rows.length){
     /* Tom liste: teksten sier hvorfor; «Nullstill alt» står bare på sin vanlige plass under avkrysningene */
-    const why = q ? `Ingen treff på «${esc($("q").value.trim())}».` : searchOn() ? "Ingen filmer passer med filtrene for denne dagen." : day === firstDay ? "Ingen flere visninger i dag." : "Ingen visninger denne dagen.";
+    if(q){ $("list").innerHTML = ""; return; }
+    const why = searchOn() ? "Ingen filmer passer med filtrene for denne dagen." : day === firstDay ? "Ingen flere visninger i dag." : "Ingen visninger denne dagen.";
     $("list").innerHTML = `<div class="empty">${why}</div>`;
     return;
   }

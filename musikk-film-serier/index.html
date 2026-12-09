@@ -76,8 +76,8 @@ button,select,input{font:inherit;color:inherit}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
 .nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .nullrow[hidden]{display:none}
-.treffh{font-size:1.25rem;margin:6px 0 4px}
-.treffh small{font-weight:400;color:var(--muted);font-size:.8em}
+.qstat{margin:6px 2px 0;font-size:.9rem;color:var(--muted)}
+.qstat.none{font-weight:600;color:inherit}
 .ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
 .controls .sw{grid-column:1/-1;position:relative;display:block;min-width:0}
 .controls input[type="search"]{padding-right:40px;-webkit-appearance:none;appearance:none;border:1.5px solid var(--faint);padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%;background-size:16px}
@@ -700,7 +700,8 @@ function treffVis(){
   ].filter(g => g[2].length);
   const n = groups.reduce((t,g) => t + g[2].length, 0);
   const body = groups.map(([v, name, rows]) => sect("hit-" + v, name, rows.length + " treff", `<div class="list">${rows.map(([t, sub, secs]) => `<div class="row f" data-go="${esc(v + ":" + secs)}" role="button" tabindex="0"><div><div class="tt">${hlq(t)}</div><div class="sub">${hlq(sub)}</div></div></div>`).join("")}</div>`, 2)).join("");
-  return resetBtn([]) + `<h2 class="treffh">Treff i alle faner <small>(${n === 1 ? "1 treff" : n + " treff"})</small></h2>` + (body || `<div class="empty">Ingen treff på «${esc(F.gq.trim())}».</div>`);
+  /* Antall treff i liten skrift rett under søket, som på de andre sidene; deretter «Nullstill alt» og treffene per fane */
+  return `<p class="qstat${n ? "" : " none"}">${n ? n + " treff" : `Ingen treff på «${esc(F.gq.trim())}»`}</p>` + resetBtn([]) + body;
 }
 function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
 /* Stolpediagram. key: trykk på en stolpe filtrerer lista og åpner den (se FLIST); go(k): trykk går til lista stolpen gjelder (se goTo); ingen av dem: bare visning.
