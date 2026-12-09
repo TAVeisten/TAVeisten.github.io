@@ -250,6 +250,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .lrow .ln{font-weight:600;flex:1 1 auto}
 .lrow .tag{flex:none;border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .wrap>.note{text-align:center}
+.qstat{margin:6px 2px 0;font-size:.9rem;color:var(--muted)}
+.qstat.none{font-weight:600;color:inherit}
+mark{background:#dbeafe;color:inherit;border-radius:2px;padding:0 1px}
 </style>
 <script>try{if(window.self===window.top)document.documentElement.classList.add("top")}catch(e){}</script>
 </head>
@@ -306,7 +309,7 @@ const TYPETXT = {Jobb:"Jobb", Privat:"Privat", Begge:"Jobb og privat"};
 /* Når siden åpnes er Kart, Alle land og Fordeling åpne og verdensdelene lukket */
 const LUKKET0 = DELER.map(d => "d-" + d);
 /* Med søk eller filter åpnes verdensdelene med treff; uten søk og filter lukkes de igjen */
-function delerEtterFilter(){ const på = !!(F.q.trim() || F.del || F.type); DELER.forEach(d => på ? shut.delete("d-" + d) : shut.add("d-" + d)); }
+function delerEtterFilter(){ const på = !!(F.q.trim() || F.del || F.type); DELER.forEach(d => på ? shut.delete("d-" + d) : shut.add("d-" + d)); if(F.q.trim()){ shut.delete("liste"); shut.delete("fordeling"); } }
 let data = null, loadedAt = new Date(), shut = new Set(LUKKET0), valgt = "";
 let edit = false, toastT = null;
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "land/data.json";
@@ -391,39 +394,43 @@ function render(){
   const deler = DELER.filter(d => cDel[d]).length;
   $("tot").innerHTML = `<span><b>${L.length}</b> land i <b>${deler}</b> av 6 verdensdeler</span>`;
 
-  $("alleBtn").textContent = shut.size ? "Åpne alle" : "Lukk alle";
+  allRow.querySelector("button").textContent = shut.size ? "Åpne alle" : "Lukk alle";
   let h = "";
+  /* Mens du søker, står bare seksjonene med treff: lista, og Fordeling når søket passer med en verdensdel eller jobb/privat */
+  const sok = F.q.trim();
   /* Kart */
-  h += sec("kart", "Kart", null,
+  if(!sok) h += sec("kart", "Kart", null,
     `<div id="mapslot"></div>
      <div class="legend">${TYPER.map(t => `<span><i class="sw t-${t}"></i>${TYPETXT[t]} (${cType[t] || 0})</span>`).join("")}</div>
      <p class="maptip" id="maptip">${valgt && data.land.find(l => l.navn === valgt) ? tipFor(data.land.find(l => l.navn === valgt)) : "Knip eller + og − for å zoome · trykk på et land"}</p>`);
 
   /* Liste */
   const q = F.q.trim().toLowerCase();
-  const qOk = x => !q || x.navn.toLowerCase().includes(q) || x.excel.toLowerCase().includes(q);
+  const qOk = x => !q || x.navn.toLowerCase().includes(q) || x.excel.toLowerCase().includes(q) || x.del.toLowerCase().startsWith(q);
   const hits = L.filter(x => (!F.del || x.del === F.del) && (!F.type || x.type === F.type) && qOk(x));
   const on = k => F[k] ? " on" : "";
   /* Søk, filtre og «Nullstill alt» står over seksjonene, så de er der også når «Alle land» er lukket */
   let top = `<div class="controls">
-      <input class="ctl" type="search" data-k="q" placeholder="Søk etter land" value="${esc(F.q)}" aria-label="Søk etter land">
+      <input class="ctl" type="search" data-k="q" placeholder="Søk etter land eller verdensdel" value="${esc(F.q)}" aria-label="Søk etter land eller verdensdel">
       <select class="ctl${on("del")}" data-k="del" aria-label="Verdensdel"><option value="">Alle verdensdeler</option>${DELER.filter(d => cDel[d]).map(d => `<option${F.del === d ? " selected" : ""}>${d}</option>`).join("")}</select>
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>
     </div>`;
+  if(sok) top += `<p class="qstat${hits.length ? "" : " none"}">${hits.length ? hits.length + " treff" : `Ingen treff på «${esc(sok)}»`}</p>`;
   top += `<div class="nullrow" id="nullRow" hidden><button class="btn" type="button" data-a="nullstill">Nullstill alt</button></div>`;
   let lb = (edit ? `<div class="addrow"><button class="btn pri" type="button" data-a="ny">Legg til land</button></div>` : "") + `<p class="listhint">Trykk på et land for å se det på kartet.</p>`;
-  const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${esc(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
+  const hlq = t => { if(!q) return esc(t); const i = t.toLowerCase().indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + `<mark>${esc(t.slice(i, i + q.length))}</mark>` + esc(t.slice(i + q.length)); };
+  const row = x => `<div class="lrow" data-n="${esc(x.kart)}"><span class="ln">${hlq(x.navn)}</span><span class="tag t-${x.type}">${TYPETXT[x.type]}${x.merknad ? " (" + esc(x.merknad) + ")" : ""}</span>${edit ? `<button class="btn sm" type="button" data-a="endre" data-k="${esc(x.kart)}">Endre</button>` : ""}</div>`;
   /* Hver verdensdel er en egen undergruppe; «Alle land» viser antall verdensdeler med treff */
   const grp = DELER.filter(d => hits.some(x => x.del === d));
-  if(!hits.length) lb += `<p class="empty">Ingen land passer til filteret.</p>`;
+  if(!hits.length && !sok) lb += `<p class="empty">Ingen land passer til filteret.</p>`;
   grp.forEach(d => { const g = hits.filter(x => x.del === d).sort(sortNavn);
     lb += sec("d-" + d, d, (g.length === cDel[d] ? g.length : g.length + " av " + cDel[d]) + " land", `<div class="list">${g.map(row).join("")}</div>`, true); });
-  h += sec("liste", "Alle land", grp.length, lb);
+  if(!sok || hits.length) h += sec("liste", "Alle land", grp.length, lb);
   h = top + h;
 
   /* Fordeling: hver graf teller landene som passer med søket og det andre filteret; valget i grafen selv vises som markert stolpe */
   const gDel = count(L.filter(x => qOk(x) && (!F.type || x.type === F.type)), "del"), gType = count(L.filter(x => qOk(x) && (!F.del || x.del === F.del)), "type");
-  h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", gDel, DELER)}${bars("Jobb eller privat", "type", gType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
+  if(!sok || [...DELER, ...TYPER.map(t => TYPETXT[t])].some(k => k.toLowerCase().includes(q))) h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", gDel, DELER)}${bars("Jobb eller privat", "type", gType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
 
   const y = window.scrollY, act = document.activeElement, ak = act && act.tagName === "INPUT" && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
   $("view").innerHTML = h;
@@ -498,7 +505,7 @@ function toggleSec(s){
   if(open) shut.delete(id); else shut.add(id);
   syncNull();
   if(open && id === "kart" && map){ map.invalidateSize(); if(map.getZoom() <= homeZ + .05) home(); }
-  $("alleBtn").textContent = shut.size ? "Åpne alle" : "Lukk alle";
+  allRow.querySelector("button").textContent = shut.size ? "Åpne alle" : "Lukk alle";
   if(!open && s.getBoundingClientRect().top < 0) s.scrollIntoView({block:"start"});
 }
 /* Kart: bakgrunnskart fra OpenStreetMap med Leaflet (mørk modus: fargefilter på kartbildene); landgrensene er Natural Earth 1:50m fra world-atlas.

@@ -255,6 +255,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
   .row .r{grid-column:2;text-align:left;white-space:normal}
   .br{grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 2em}
 }
+mark{background:var(--hl, #dbeafe);color:inherit;border-radius:2px;padding:0 1px}
 </style>
 <script>try{if(window.self===window.top)document.documentElement.classList.add("top")}catch(e){}</script>
 </head>
@@ -676,6 +677,8 @@ const tjOk = s => !F.tj || tjNavn(s) === F.tj;
 /* Felles søk under fanene (F.gq): alle ordene må finnes i tittel, artist, album, sjanger, land, år, sesong eller tjeneste.
    Søket filtrerer listene og grafene på alle fanene; tallboksene og totalene øverst viser alltid alt */
 const words = () => F.gq.toLowerCase().split(/\s+/).filter(Boolean);
+/* Treffordene markeres med lyseblå bakgrunn */
+const hlq = t => { const w = words(); if(!w.length) return esc(t); const re = new RegExp("(" + w.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi"); return String(t).split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join(""); };
 const gOk = parts => { const w = words(); if(!w.length) return true; const t = parts.filter(x => x != null && x !== "").join(" ").toLowerCase(); return w.every(x => t.includes(x)); };
 const mS = s => gOk([s.t, s.tj, s.s]), mF = f => gOk([f.t, f.s]), mT = s => gOk([s.t, s.g, s.l, s.tid]);
 const mM = f => gOk([f.t, f.g, f.l, String(f.d).slice(0,4), ...f.f.map(x => x.t)]), mA = x => gOk([x.t, x.a, x.al, x.g, x.org, x.l, x.y]);
@@ -696,14 +699,15 @@ function treffVis(){
     ["ballader", "Topp 50 power ballads", data.ballader.filter(mA).map(x => [x.t, `plass ${x.n} · ${x.a} · ${x.y}`, "ballader-liste"])]
   ].filter(g => g[2].length);
   const n = groups.reduce((t,g) => t + g[2].length, 0);
-  const body = groups.map(([v, name, rows]) => sect("hit-" + v, name, rows.length + " treff", `<div class="list">${rows.map(([t, sub, secs]) => `<div class="row f" data-go="${esc(v + ":" + secs)}" role="button" tabindex="0"><div><div class="tt">${esc(t)}</div><div class="sub">${esc(sub)}</div></div></div>`).join("")}</div>`, 2)).join("");
-  return resetBtn([]) + `<h2 class="treffh">Treff i alle faner <small>(${n})</small></h2>` + (body || `<div class="empty">Ingen treff.</div>`);
+  const body = groups.map(([v, name, rows]) => sect("hit-" + v, name, rows.length + " treff", `<div class="list">${rows.map(([t, sub, secs]) => `<div class="row f" data-go="${esc(v + ":" + secs)}" role="button" tabindex="0"><div><div class="tt">${hlq(t)}</div><div class="sub">${hlq(sub)}</div></div></div>`).join("")}</div>`, 2)).join("");
+  return resetBtn([]) + `<h2 class="treffh">Treff i alle faner <small>(${n === 1 ? "1 treff" : n + " treff"})</small></h2>` + (body || `<div class="empty">Ingen treff på «${esc(F.gq.trim())}».</div>`);
 }
 function opt(v, label, cur){ return `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`; }
 /* Stolpediagram. key: trykk på en stolpe filtrerer lista og åpner den (se FLIST); go(k): trykk går til lista stolpen gjelder (se goTo); ingen av dem: bare visning.
    En graf du kan trykke i (act) lukker aldri seksjonen sin */
 function bars(title, counts, key, cur, max, go){
-  const list = Object.entries(counts).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],"nb")).slice(0, max || 8);
+  /* Grafer du kan trykke i, viser alle stolpene (0 når ingenting passer); bare topplister uten trykk kuttes ved max */
+  const list = Object.entries(counts).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],"nb")).slice(0, key || go ? undefined : (max || 8));
   const top = Math.max(1, ...list.map(x => x[1]));
   const attr = k => key ? ` data-f="${key}" data-v="${esc(k)}" role="button" tabindex="0" title="Filtrer på ${esc(k)}"` : go ? ` data-go="${esc(go(k))}" role="button" tabindex="0" title="Vis ${esc(k)}"` : "";
   return `<div class="chart${key || go ? " act" : ""}"><h4>${esc(title)}</h4>` + list.map(([k,v]) =>
@@ -711,6 +715,8 @@ function bars(title, counts, key, cur, max, go){
 }
 const decade = y => y ? Math.floor(y/10)*10 + "-tallet" : "Ukjent";
 const count = (arr, fn) => arr.reduce((m,x) => { [].concat(fn(x)).forEach(k => { if(k) m[k] = (m[k]||0) + 1; }); return m; }, {});
+/* Teller utvalget, men tar med alle verdiene i hele lista med 0, så ingen stolpe forsvinner */
+const countAll = (all, sub, fn) => Object.assign(Object.fromEntries(Object.keys(count(all, fn)).map(k => [k, 0])), count(sub, fn));
 const lands = l => String(l||"").split(/\s+-\s+/).map(x => x.trim()).filter(Boolean);
 
 function card(s, i){
@@ -803,9 +809,9 @@ function vOversikt(){
   const ny = newSeasons().filter(([e,k]) => k === "sett" ? mF(e) : mT(e)).sort((a,b) => a[0].t.localeCompare(b[0].t,"nb"));
   h += sect("ov-ny", "Ny sesong på serier sett", ant(ny.length, ny.length, "serier"), ny.length ? `<div class="list">${ny.map(([e,k,ns]) => `<div class="row d"><span class="n">${k === "topp" ? "Topp" : "Sett"}</span><div><div class="tt">${esc(e.t)}</div><div class="sub">Sett ${esc(e.n != null ? "S1" + (e.s > 1 ? "-" + e.s : "") : e.s)} · ${esc(ns.txt)}</div>${edit ? `<div class="acts"><button class="btn pri" data-a="tilvent" data-k="${k}" data-t="${esc(e.t)}">Til Venter på</button><button class="btn" data-a="endresett" data-k="${k}" data-t="${esc(e.t)}">Endre</button></div>` : ""}</div></div>`).join("")}</div>` : `<div class="empty">Ingen nye sesonger funnet.</div>`, 2);
   const st = {"Ser nå":Sq.length - ventQ.length, "Venter, bekreftet":infQ.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":infQ.filter(n => n.k === "unconf").length, "Serier sett":Fq.length, "Topp serier sett":Tq.length};
-  const tj = count(Sq, tjNavn);
-  const sc = count(Fq, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
-  if(Sq.length || Fq.length || Tq.length) h += sect("ov-graf", "Fordeling", null, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 99, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", count(Tq, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
+  const tj = countAll(S, Sq, tjNavn);
+  const sc = countAll(data.ferdig, Fq, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
+  if(Sq.length || Fq.length || Tq.length) h += sect("ov-graf", "Fordeling", null, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 99, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", countAll(T, Tq, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
   return h;
 }
 
@@ -823,7 +829,7 @@ function vFerdig(){
     if(L !== last){ body += `<div class="letter">${esc(L)}</div>`; last = L; }
     const ns = newSeason(f);
     body += `<div class="it">${esc(f.t)}${f.s ? `<span>${esc(f.s)}</span>` : ""}${ns && MV.ny ? ` <span class="tag hl">${esc(ns.txt)}</span>` : ""}${f.tv || !MV.tv ? "" : ` <span class="tag">Uten TVmaze</span>`}</div>`; });
-  const sc = count(data.ferdig.filter(fq), sGr);
+  const sc = countAll(data.ferdig, data.ferdig.filter(fq), sGr);
   if(!Object.keys(sc).length) return h + sect("fe-liste", "Serier", ant(0, data.ferdig.length, "serier"), body, 2);
   return h + sect("fe-liste", "Serier", ant(list.length, data.ferdig.length, "serier"), `<div class="fs">${body}</div>`, 2) + sect("fe-graf", "Fordeling", null, `<div class="charts">${bars("Antall sesonger", sc, "fs", F.fs, 6)}</div>`, 2);
 }
@@ -840,7 +846,7 @@ function vTopp(){
     <select class="ctl${F.tv2 ? " on" : ""}" data-k="tv2" aria-label="Status">${opt("","Alle statuser",F.tv2)}${opt("ny","Med ny sesong",F.tv2)}${opt("notv","Uten TVmaze",F.tv2)}</select>
     </div>${resetBtn(["tl","tg","tv2"], true)}` + merkRow();
   h += sect("tp-liste", "Serier", ant(list.length, T.length, "serier"), list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${T.indexOf(s) + 1}</span><div><div class="tt">${esc(s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div>${(ns => ns && MV.ny ? `<div class="tags" style="margin-top:3px"><span class="tag hl">${esc(ns.txt)}</span></div>` : "")(newSeason(s))}${s.tv || !MV.tv ? "" : `<div class="tags" style="margin-top:3px"><span class="tag">Uten TVmaze</span></div>`}</div><span class="r">S1${s.s > 1 ? "-" + s.s : ""} · ${s.ep} ep.<br>${esc(s.tid)}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  const cL = count(T.filter(s => fq(s) && fg(s)), s => lands(s.l)), cG = count(T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid)));
+  const cL = countAll(T, T.filter(s => fq(s) && fg(s)), s => lands(s.l)), cG = countAll(T, T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid)));
   if(Object.keys(cL).length || Object.keys(cG).length) h += sect("tp-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, "tl", F.tl, 8)}${bars("Startet", cG, "tg", F.tg, 6)}</div>`, 2);
   return h;
 }
@@ -850,10 +856,10 @@ function vFilmer(){
   const fq = mM, fl = f => !F.ml || lands(f.l).includes(F.ml), fd = f => !F.md || decade(yr(f)) === F.md;
   const list = M.filter(f => fq(f) && fl(f) && fd(f));
   let h = `<div class="sum"><div data-go="fi-liste"><b>${M.length}</b><span>Filmer på lista</span></div><div data-go="fi-liste"><b>${M.reduce((t,f)=>t+f.f.length,0)}</b><span>Oppfølgere</span></div></div>`;
-  h += `<div class="controls"><select class="ctl${F.ml ? " on" : ""}" data-k="ml" aria-label="Land">${opt("","Alle land",F.ml)}${Object.keys(count(M, f => lands(f.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.ml)).join("")}</select>
+  h += `<div class="controls"><select class="ctl${F.ml ? " on" : ""}" data-k="ml" aria-label="Land">${opt("","Alle land",F.ml)}${Object.keys(count(M, f => lands(f.l))).sort((a,b)=>a.localeCompare(b,"nb")).map(l => opt(l,l,F.ml)).join("")}</select><select class="ctl${F.md ? " on" : ""}" data-k="md" aria-label="Tiår">${opt("","Alle tiår",F.md)}${Object.keys(count(M, f => decade(yr(f)))).sort().map(d => opt(d,d,F.md)).join("")}</select>
     </div>${resetBtn(["ml","md"])}`;
   h += sect("fi-liste", "Filmer", ant(list.length, M.length, "filmer"), list.length ? `<div class="list">${list.map(f => `<div class="row"><span class="n">${f.n}</span><div><div class="tt">${esc(f.t)}</div><div class="sub">${esc(f.g)} · ${esc(f.l)}</div>${f.f.length ? `<details class="seq"><summary>${f.f.length} oppfølger${f.f.length > 1 ? "e" : ""}</summary><ul>${f.f.map(x => `<li>${esc(x.t)} (${esc(String(x.d).slice(0,4))})</li>`).join("")}</ul></details>` : ""}</div><span class="r">${esc(String(f.d).slice(0,4))}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  const cL = count(M.filter(f => fq(f) && fd(f)), f => lands(f.l)), cD = count(M.filter(f => fq(f) && fl(f)), f => decade(yr(f)));
+  const cL = countAll(M, M.filter(f => fq(f) && fd(f)), f => lands(f.l)), cD = countAll(M, M.filter(f => fq(f) && fl(f)), f => decade(yr(f)));
   if(Object.keys(cL).length || Object.keys(cD).length) h += sect("fi-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, "ml", F.ml, 8)}${bars("Tiår", cD, "md", F.md, 8)}</div>`, 2);
   return h;
 }
@@ -870,7 +876,7 @@ function vMusikk(kind){
   h += `<div class="controls"><select class="ctl${F[kL] ? " on" : ""}" data-k="${kL}" aria-label="Land">${opt("","Alle land",F[kL])}${lOpt.map(l => opt(l,l,F[kL])).join("")}</select><select class="ctl${F[kD] ? " on" : ""}" data-k="${kD}" aria-label="Tiår">${opt("","Alle tiår",F[kD])}${dOpt.map(d => opt(d,d,F[kD])).join("")}</select></div>`;
   h += resetBtn([kL, kD]);
   h += sect(kind + "-liste", bal ? "Låter" : "Album", ant(list.length, A.length, bal ? "låter" : "album"), list.length ? `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span></div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
-  const cL = count(A.filter(x => fq(x) && fd(x)), x => x.l), cD = count(A.filter(x => fq(x) && fl(x)), x => decade(x.y));
+  const cL = countAll(A, A.filter(x => fq(x) && fd(x)), x => x.l), cD = countAll(A, A.filter(x => fq(x) && fl(x)), x => decade(x.y));
   if(Object.keys(cL).length || Object.keys(cD).length) h += sect(kind + "-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, kL, F[kL], 8)}${bars("Tiår", cD, kD, F[kD], 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
   return h;
 }

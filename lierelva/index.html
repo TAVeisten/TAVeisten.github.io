@@ -171,6 +171,10 @@ tr.ny td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .hits{margin:-4px 0 6px;font-size:.82rem;color:var(--muted)}
 /* Felles søk øverst, full bredde som «Nytt siden sist» */
 .gsok{margin:10px 0 0}
+.qstat{margin:6px 2px 0;font-size:.9rem;color:var(--muted, #555)}
+.qstat.none{font-weight:600;color:inherit}
+nav[hidden],section[hidden]{display:none}
+mark{background:#dbeafe;color:inherit;border-radius:2px;padding:0 1px}
 .th3{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px}
 .resetTop .more{margin-top:0;font-size:.8rem;padding:4px 10px}
 .moreRow{display:flex;gap:6px;flex-wrap:wrap}
@@ -261,7 +265,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
   <section class="news" id="news" hidden role="button" tabindex="0" aria-expanded="false" title="Trykk for å se hele">
     <span class="nl">Nytt siden sist <span id="newsWhen"></span></span><div class="nt" id="newsBody"></div><div class="ns" id="newsList"></div><span class="nm" id="newsMore" role="button" aria-label="Åpne"></span>
   </section>
-  <div class="gsok"><span class="sw"><input type="search" id="gQ" placeholder="Søk etter navn i topplister og fangster …" autocomplete="off" aria-label="Søk etter navn i topplister og fangster"><button type="button" class="sx" aria-label="Tøm søket" hidden>×</button></span></div>
+  <div class="gsok"><span class="sw"><input type="search" id="gQ" placeholder="Søk etter navn i topplister og fangster …" autocomplete="off" aria-label="Søk etter navn i topplister og fangster"><button type="button" class="sx" aria-label="Tøm søket" hidden>×</button></span><p class="qstat" id="qStat" hidden></p></div>
   <nav>
     <a href="#sesong">Sesong</a><a href="#alle">Alle år</a><a href="#aar">År for år</a><a href="#topp">Topplister</a><a href="#fangster">Fangster</a>
   </nav>
@@ -894,7 +898,28 @@ document.addEventListener("click", function(e){
 document.addEventListener("keydown", function(e){ var sh = e.target.closest && e.target.closest("section.fold>h2"); if (sh && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleSec(sh.parentNode); } });
 document.getElementById("sesongAar").addEventListener("change", function(e){ state.sesong = e.target.value; renderSesong(); });
 document.addEventListener("input", function(e){ if (e.target.closest(".sw")) syncX(); });
-/* Felles søk øverst: navnet filtrerer både Topplister og Fangster, og de to seksjonene åpnes */
+/* Felles søk øverst: navnet filtrerer både Topplister og Fangster, og de to seksjonene åpnes. Mens du søker, er Sesong, Alle år og
+   År for år borte, navnene er markert, og under søket står antall treff eller «Ingen treff» */
+function sokStatus(){
+  var q = document.getElementById("gQ").value.trim(), st = document.getElementById("qStat"), qw = norm(q).split(" ").filter(Boolean);
+  var treffF = qw.length ? ALL.filter(function(o){ return qw.every(function(w){ return o.n.indexOf(w) >= 0; }); }) : [];
+  var fiskere = {}; treffF.forEach(function(o){ fiskere[o.n] = 1; });
+  ["sesong","alle","aar"].forEach(function(id){ document.getElementById(id).hidden = !!q; });
+  ["topp","fangster"].forEach(function(id){ document.getElementById(id).hidden = !!q && !treffF.length; });
+  document.querySelector("nav").hidden = !!q;
+  st.hidden = !q; st.classList.toggle("none", !!q && !treffF.length);
+  if (!q) return;
+  var nF = Object.keys(fiskere).length;
+  st.textContent = treffF.length ? treffF.length + (treffF.length === 1 ? " fangst" : " fangster") + " · " + nF + (nF === 1 ? " fisker" : " fiskere") : "Ingen treff på «" + q + "»";
+  var re = new RegExp("(" + qw.map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "gi");
+  document.querySelectorAll("#toppStor td, #toppFlest td, #fTab td").forEach(function(td){
+    var tw = document.createTreeWalker(td, NodeFilter.SHOW_TEXT), n, ns = [];
+    while ((n = tw.nextNode())) { re.lastIndex = 0; if (!n.parentElement.closest("mark") && re.test(n.nodeValue)) ns.push(n); }
+    ns.forEach(function(n){ var f = document.createDocumentFragment(); n.nodeValue.split(re).forEach(function(part, i){ if (i % 2) { var m = document.createElement("mark"); m.textContent = part; f.appendChild(m); } else if (part) f.appendChild(document.createTextNode(part)); }); n.replaceWith(f); });
+  });
+}
+var renderTopp0 = renderTopp; renderTopp = function(){ renderTopp0(); sokStatus(); };
+var renderFangster0 = renderFangster; renderFangster = function(){ renderFangster0(); sokStatus(); };
 var tq; document.getElementById("gQ").addEventListener("input", function(e){ clearTimeout(tq); tq = setTimeout(function(){ var v = e.target.value; state.toppQ = v; renderTopp(); setF("q", v); if (v.trim()) { openSec("topp"); openSec("fangster"); } }, 150); });
 document.getElementById("toppAar").addEventListener("change", function(e){ state.toppAar = e.target.value; renderTopp(); });
 document.getElementById("fAar").addEventListener("change", function(e){ setF("aar", e.target.value); });
