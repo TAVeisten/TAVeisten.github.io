@@ -175,7 +175,9 @@ tr.ny td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .qstat.none{font-weight:600;color:inherit}
 nav[hidden],section[hidden]{display:none}
 body.sok #toppAar,body.sok [data-key="toppArt"],body.sok #fAar,body.sok #fArt,body.sok #fRed{display:none}
-mark{background:#dbeafe;color:inherit;border-radius:2px;padding:0 1px}
+/* Søketreff: tydelig blå merkelapp med fet skrift, lik på alle sidene */
+mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-color-scheme:dark){mark{background:#2E6FD0;color:#FFFFFF}}
 .th3{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px}
 .resetTop .more{margin-top:0;font-size:.8rem;padding:4px 10px}
 .moreRow{display:flex;gap:6px;flex-wrap:wrap}

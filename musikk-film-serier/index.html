@@ -255,7 +255,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
   .row .r{grid-column:2;text-align:left;white-space:normal}
   .br{grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 2em}
 }
-mark{background:var(--hl, #dbeafe);color:inherit;border-radius:2px;padding:0 1px}
+/* Søketreff: tydelig blå merkelapp med fet skrift, lik på alle sidene */
+mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-color-scheme:dark){mark{background:#2E6FD0;color:#FFFFFF}}
 </style>
 <script>try{if(window.self===window.top)document.documentElement.classList.add("top")}catch(e){}</script>
 </head>
