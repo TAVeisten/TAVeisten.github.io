@@ -278,6 +278,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 /* Liggende mobil: større kolonnenavn */
 @media (min-width:721px) and (max-height:500px){.thead>span:not(.h-rt):not(.h-imdb){font-size:1rem}}
 mark:not(.gsel){background:#dbeafe;color:inherit;border-radius:2px;padding:0 1px}
+body.sok #days,body.sok #genre,body.sok #age,body.sok #when,body.sok .checks{display:none}
 </style>
 <script>try{if(window.self===window.top)document.documentElement.classList.add("top")}catch(e){}</script>
 </head>
@@ -459,7 +460,16 @@ function render(){
   document.querySelectorAll(".thead button").forEach(b => { if(b.dataset.sort === sort) b.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending"); else b.removeAttribute("aria-sort"); });
   $("dir").textContent = dir > 0 ? "↑" : "↓"; $("dir").title = dir > 0 ? "Stigende – trykk for synkende" : "Synkende – trykk for stigende";
   const rows = [];
+  /* Søket leter i alle kommende visninger, alle dager, uansett filtre; dag, sjanger, alder, tidspunkt og avkrysningene er borte mens du søker */
+  document.body.classList.toggle("sok", !!q);
   for(const f of data.films){
+    if(q){
+      const hay = [f.title, f.orig, genres(f).join(" "), (f.genre||[]).join(" "), f.director, (f.actors||[]).join(" "), f.lang, f.plot].join(" ").toLowerCase(); if(!hay.includes(q)) continue;
+      const shows = f.shows.filter(s => s.d > now.date || (s.d === now.date && s.t > now.time)); if(!shows.length) continue;
+      const imdb = f.imdb && f.imdb.rating != null ? +f.imdb.rating : null;
+      const crit = f.rt && f.rt.critics != null ? f.rt.critics : null, aud = f.rt && f.rt.audience != null ? f.rt.audience : null;
+      rows.push({f, shows, imdb, crit, aud, first: shows[0].d + " " + shows[0].t, isToday: false}); continue;
+    }
     let shows = f.shows.filter(s => s.d === day);
     if(hideSpecial) shows = shows.filter(s => !s.tags.some(t => SPECIAL.test(t)));
     if(when === "before17") shows = shows.filter(s => s.t < "17:00");
@@ -474,7 +484,6 @@ function render(){
     const imdb = f.imdb && f.imdb.rating != null ? +f.imdb.rating : null;
     const crit = f.rt && f.rt.critics != null ? f.rt.critics : null, aud = f.rt && f.rt.audience != null ? f.rt.audience : null;
     if(scored && imdb == null && crit == null) continue;
-    if(q){ const hay = [f.title, f.orig, genres(f).join(" "), (f.genre||[]).join(" "), f.director, (f.actors||[]).join(" "), f.lang, f.plot].join(" ").toLowerCase(); if(!hay.includes(q)) continue; }
     rows.push({f, shows, imdb, crit, aud, first: (upcoming[0]||shows[0]).t, isToday});
   }
   // Stigende/synkende etter valgt kolonne. Filmer uten verdi havner alltid sist.
@@ -490,7 +499,7 @@ function render(){
   const hq = t => { t = String(t || ""); const i = q ? t.toLowerCase().indexOf(q) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + `<mark>${esc(t.slice(i, i + q.length))}</mark>` + esc(t.slice(i + q.length)); };
   if(!rows.length){
     /* Tom liste: teksten sier hvorfor; «Nullstill alt» står bare på sin vanlige plass under avkrysningene */
-    const why = q ? `Ingen treff på «${esc($("q").value.trim())}» denne dagen.` : searchOn() ? "Ingen filmer passer med filtrene for denne dagen." : day === firstDay ? "Ingen flere visninger i dag." : "Ingen visninger denne dagen.";
+    const why = q ? `Ingen treff på «${esc($("q").value.trim())}».` : searchOn() ? "Ingen filmer passer med filtrene for denne dagen." : day === firstDay ? "Ingen flere visninger i dag." : "Ingen visninger denne dagen.";
     $("list").innerHTML = `<div class="empty">${why}</div>`;
     return;
   }
@@ -504,7 +513,7 @@ function render(){
       const last = s.d === f.endsSoon && s === f.shows.filter(x => x.d === f.endsSoon).slice(-1)[0];
       const cls = ["stub", last?"last":"", past?"past":"", /few/.test(s.avail||"")?"few":"", /sold|full/.test(s.avail||"")?"sold":""].join(" ");
       const info = esc(s.room) + (tags ? ", " + esc(tags) : "") + (/sold|full/.test(s.avail||"") ? ", utsolgt" : /few/.test(s.avail||"") ? ", få plasser" : "");
-      return `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc((last?"Siste visning – kinoen har ikke flere visninger av filmen etter denne. ":"")+s.room+", "+s.tags.join(", "))}"><b>${esc(s.t.replace(":","."))}</b>${last?`<span class="lastx">Siste visning</span>`:""}<small data-full="${info}" data-lines="1"><span class="tx">${info}</span>${MORE}</small></a>`;
+      return `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc((last?"Siste visning – kinoen har ikke flere visninger av filmen etter denne. ":"")+s.room+", "+s.tags.join(", "))}"><b>${q ? esc(dagKort(s.d)) + " " : ""}${esc(s.t.replace(":","."))}</b>${last?`<span class="lastx">Siste visning</span>`:""}<small data-full="${info}" data-lines="1"><span class="tx">${info}</span>${MORE}</small></a>`;
     }).join("");
     const iv = f.imdb && f.imdb.rating != null ? Number(f.imdb.rating).toFixed(1).replace(".",",") : null, vt = f.imdb && f.imdb.votes != null ? f.imdb.votes : null, weak = vt != null && vt < 100 ? (vt < 10 ? "weak weak2" : "weak") : "";
     return `<div class="row">
@@ -528,6 +537,8 @@ addEventListener("resize", fitRtHead); document.fonts && document.fonts.ready.th
 
 const MORE = `<span class="tmore" role="button" tabindex="0" aria-expanded="false">Vis alt</span>`;
 function markCut(){ requestAnimationFrame(() => document.querySelectorAll("#list [data-full]:not(.open)").forEach(fitEl)); }
+/* Dato foran klokkeslettet når søket viser visninger fra flere dager, for eksempel «fre 12.12.» */
+const dagKort = d => { const t = new Date(d + "T12:00:00"); return ["søn","man","tir","ons","tor","fre","lør"][t.getDay()] + " " + t.getDate() + "." + (t.getMonth() + 1) + "."; };
 /* Søketreffet markeres også i tekst som er kortet eller åpnet */
 function markTx(tx){ const q = $("q").value.trim().toLowerCase(), t = tx.textContent, i = q ? t.toLowerCase().indexOf(q) : -1;
   if(i >= 0) tx.innerHTML = esc(t.slice(0, i)) + `<mark>${esc(t.slice(i, i + q.length))}</mark>` + esc(t.slice(i + q.length)); }

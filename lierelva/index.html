@@ -174,6 +174,7 @@ tr.ny td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .qstat{margin:6px 2px 0;font-size:.9rem;color:var(--muted, #555)}
 .qstat.none{font-weight:600;color:inherit}
 nav[hidden],section[hidden]{display:none}
+body.sok #toppAar,body.sok [data-key="toppArt"],body.sok #fAar,body.sok #fArt,body.sok #fRed{display:none}
 mark{background:#dbeafe;color:inherit;border-radius:2px;padding:0 1px}
 .th3{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px}
 .resetTop .more{margin-top:0;font-size:.8rem;padding:4px 10px}
@@ -751,7 +752,8 @@ function renderAar(){
 }
 function renderTopp(){
   document.getElementById("tNull").innerHTML = state.toppQ || state.toppAar !== "alle" || state.toppArt !== "B" || state.sortStor !== "r+" || state.sortFlest !== "r+" || state.stor !== 10 || state.flest !== 10 ? '<button type="button" id="tReset">Nullstill alt</button>' : '';
-  var f = state.toppArt, y = state.toppAar, rows = rowsOf(y).filter(function(r){ return f === "B" || r[1] === f; });
+  /* Mens du søker, gjelder topplistene alle år og begge arter */
+  var sok = !!state.toppQ.trim(), f = sok ? "B" : state.toppArt, y = sok ? "alle" : state.toppAar, rows = rowsOf(y).filter(function(r){ return f === "B" || r[1] === f; });
   var stor = rows.filter(function(r){ return !IGN[key(r)]; }).sort(function(a,b){ return b[2]-a[2] || (a[0] < b[0] ? -1 : 1); }).map(function(r,i){ return [r, i+1]; });
   // Navnesøk: filtrerer hele rangeringen, men beholder plassnummeret
   var qw = norm(state.toppQ).split(" ").filter(Boolean);
@@ -814,7 +816,9 @@ var ALL = [], fState = {q:"", aar:"", art:"", red:"", sort:"d-", vis:10};
 function renderFangster(){
   var qw = norm(fState.q).split(" ").filter(Boolean);
   var rows = ALL.filter(function(o){ var r = o.r;
-    return (!fState.aar || r[0].slice(0,4) === fState.aar) && (!fState.art || r[1] === fState.art) && (!fState.red || r[4] === fState.red) && (!qw.length || qw.every(function(w){ return o.n.indexOf(w) >= 0; }));
+    /* Mens du søker, gjelder fangstlisten alle år, arter og redskap */
+    if (qw.length) return qw.every(function(w){ return o.n.indexOf(w) >= 0; });
+    return (!fState.aar || r[0].slice(0,4) === fState.aar) && (!fState.art || r[1] === fState.art) && (!fState.red || r[4] === fState.red);
   });
   var s = fState.sort[0], dir = fState.sort[1] === "+" ? 1 : -1;
   var idx = {d:0, f:1, k:2, n:3, r:4}[s];
@@ -898,13 +902,14 @@ document.addEventListener("click", function(e){
 document.addEventListener("keydown", function(e){ var sh = e.target.closest && e.target.closest("section.fold>h2"); if (sh && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleSec(sh.parentNode); } });
 document.getElementById("sesongAar").addEventListener("change", function(e){ state.sesong = e.target.value; renderSesong(); });
 document.addEventListener("input", function(e){ if (e.target.closest(".sw")) syncX(); });
-/* Felles søk øverst: navnet filtrerer både Topplister og Fangster, og de to seksjonene åpnes. Mens du søker, er Sesong, Alle år og
-   År for år borte, navnene er markert, og under søket står antall treff eller «Ingen treff» */
+/* Felles søk øverst: navnet filtrerer både Topplister og Fangster i alle år, arter og redskap, og de to seksjonene åpnes. Mens du søker, er
+   filtrene, Sesong, Alle år og År for år borte, navnene er markert, og under søket står antall treff eller «Ingen treff» */
 function sokStatus(){
   var q = document.getElementById("gQ").value.trim(), st = document.getElementById("qStat"), qw = norm(q).split(" ").filter(Boolean);
   var treffF = qw.length ? ALL.filter(function(o){ return qw.every(function(w){ return o.n.indexOf(w) >= 0; }); }) : [];
   var fiskere = {}; treffF.forEach(function(o){ fiskere[o.n] = 1; });
   ["sesong","alle","aar"].forEach(function(id){ document.getElementById(id).hidden = !!q; });
+  document.body.classList.toggle("sok", !!q);
   ["topp","fangster"].forEach(function(id){ document.getElementById(id).hidden = !!q && !treffF.length; });
   document.querySelector("nav").hidden = !!q;
   st.hidden = !q; st.classList.toggle("none", !!q && !treffF.length);

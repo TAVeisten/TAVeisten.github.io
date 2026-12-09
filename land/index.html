@@ -407,13 +407,14 @@ function render(){
   /* Liste */
   const q = F.q.trim().toLowerCase();
   const qOk = x => !q || x.navn.toLowerCase().includes(q) || x.excel.toLowerCase().includes(q) || x.del.toLowerCase().startsWith(q);
-  const hits = L.filter(x => (!F.del || x.del === F.del) && (!F.type || x.type === F.type) && qOk(x));
+  /* Søket leter i alle landene uansett filtre; verdensdel og jobb/privat er borte mens du søker */
+  const hits = L.filter(x => sok ? qOk(x) : (!F.del || x.del === F.del) && (!F.type || x.type === F.type));
   const on = k => F[k] ? " on" : "";
   /* Søk, filtre og «Nullstill alt» står over seksjonene, så de er der også når «Alle land» er lukket */
   let top = `<div class="controls">
       <input class="ctl" type="search" data-k="q" placeholder="Søk etter land eller verdensdel" value="${esc(F.q)}" aria-label="Søk etter land eller verdensdel">
-      <select class="ctl${on("del")}" data-k="del" aria-label="Verdensdel"><option value="">Alle verdensdeler</option>${DELER.filter(d => cDel[d]).map(d => `<option${F.del === d ? " selected" : ""}>${d}</option>`).join("")}</select>
-      <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>
+      ${sok ? "" : `<select class="ctl${on("del")}" data-k="del" aria-label="Verdensdel"><option value="">Alle verdensdeler</option>${DELER.filter(d => cDel[d]).map(d => `<option${F.del === d ? " selected" : ""}>${d}</option>`).join("")}</select>
+      <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>`}
     </div>`;
   if(sok) top += `<p class="qstat${hits.length ? "" : " none"}">${hits.length ? hits.length + " treff" : `Ingen treff på «${esc(sok)}»`}</p>`;
   top += `<div class="nullrow" id="nullRow" hidden><button class="btn" type="button" data-a="nullstill">Nullstill alt</button></div>`;
@@ -428,8 +429,8 @@ function render(){
   if(!sok || hits.length) h += sec("liste", "Alle land", grp.length, lb);
   h = top + h;
 
-  /* Fordeling: hver graf teller landene som passer med søket og det andre filteret; valget i grafen selv vises som markert stolpe */
-  const gDel = count(L.filter(x => qOk(x) && (!F.type || x.type === F.type)), "del"), gType = count(L.filter(x => qOk(x) && (!F.del || x.del === F.del)), "type");
+  /* Fordeling: hver graf teller landene som passer med søket, eller med det andre filteret når du ikke søker; valget i grafen selv vises som markert stolpe */
+  const gDel = count(L.filter(x => sok ? qOk(x) : !F.type || x.type === F.type), "del"), gType = count(L.filter(x => sok ? qOk(x) : !F.del || x.del === F.del), "type");
   if(!sok || [...DELER, ...TYPER.map(t => TYPETXT[t])].some(k => k.toLowerCase().includes(q))) h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", gDel, DELER)}${bars("Jobb eller privat", "type", gType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
 
   const y = window.scrollY, act = document.activeElement, ak = act && act.tagName === "INPUT" && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
