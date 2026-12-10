@@ -1099,24 +1099,25 @@ $("gq").addEventListener("input", e => { F.gq = e.target.value; sokVis = true; b
 $("gq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); e.target.blur(); } });
 $("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; sokVis = false; render(); });
 view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; render(); } });
-/* Tallboks trykket: åpner seksjonene den gjelder med alle listene inni (i en annen fane om nødvendig) og ruller til den første.
+/* Tallboks trykket: åpner seksjonene den gjelder, med undergruppene lukket (i en annen fane om nødvendig), og ruller til den første.
    Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, til samme sted. Bytter du fane i stedet, fjernes filteret hoppet satte */
 let back = null;
 /* Lista en filterstolpe gjelder; åpnes og rulles til når filteret settes */
 const FLIST = {tj:["now","wait"], fs:["fe-liste"], tl:["tp-liste"], tg:["tp-liste"], ml:["fi-liste"], md:["fi-liste"], bl:["album-liste"], bd:["album-liste"], pl:["ballader-liste"], pd:["ballader-liste"]};
-function goTo(spec){
+function goTo(spec, boks){
   const [path, q] = spec.split("?"), [v, list] = path.includes(":") ? path.split(":") : [view, path], ids = list.split(",");
   if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back.ids = ids; } else back = {view, shut:[...shut], F:{...F}, ids, y:scrollY, sok:sokVis};
+  back.boks = boks;
   sokVis = false;
   if(q){ const [k, val] = q.split("="); F[k] = decodeURIComponent(val); }
   if(v !== view){ view = v; history.replaceState(null, "", "#" + view); }
-  openSecs(ids);
+  openSecs(ids, boks);
 }
-/* Åpner seksjonene (med underseksjoner, om ingen av dem er nevnt) og ruller til den første, med overskriften synlig */
-function openSecs(ids){
+/* Åpner seksjonene (med underseksjoner, om ingen av dem er nevnt; fra en tallboks er de lukket) og ruller til den første, med overskriften synlig */
+function openSecs(ids, boks){
   render();
   ids.forEach(id => { shut.delete(id); const inner = [...view$.querySelectorAll(`[data-sec="${id}"] .sec`)];
-    if(!inner.some(x => ids.includes(x.dataset.sec))) inner.forEach(x => shut.delete(x.dataset.sec)); });
+    if(boks) inner.forEach(x => shut.add(x.dataset.sec)); else if(!inner.some(x => ids.includes(x.dataset.sec))) inner.forEach(x => shut.delete(x.dataset.sec)); });
   render();
   const sec = view$.querySelector(`[data-sec="${ids[0]}"]`); if(!sec) return;
   /* Luft under siden så seksjonen kan rulles helt opp, også når den er nær bunnen */
@@ -1125,7 +1126,7 @@ function openSecs(ids){
   sec.scrollIntoView({block:"start"});
 }
 view$.addEventListener("click", e => {
-  const go = e.target.closest(".sum>[data-go],.br[data-go],.row[data-go]"); if(go){ goTo(go.dataset.go); return; }
+  const go = e.target.closest(".sum>[data-go],.br[data-go],.row[data-go]"); if(go){ goTo(go.dataset.go, go.matches(".sum>*")); return; }
   const br = e.target.closest(".br[data-f]"); if(br && br.dataset.f){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v; if(F[k]) openSecs(FLIST[k]); else render(); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
   const a = e.target.closest("[data-a]"); if(a){ const i = a.dataset.i == null ? null : +a.dataset.i;
@@ -1157,7 +1158,7 @@ function goBack(){
 }
 function toggleSec(sec){
   const id = sec.dataset.sec, open = !sec.classList.contains("open");
-  if(!open && back && back.ids.some(x => sec.closest(`[data-sec="${x}"]`))){ goBack(); return; }
+  if(!open && back && (back.boks ? back.ids.includes(id) : back.ids.some(x => sec.closest(`[data-sec="${x}"]`)))){ goBack(); return; }
   sec.classList.toggle("open", open); sec.firstElementChild.setAttribute("aria-expanded", String(open));
   if(open) shut.delete(id); else shut.add(id);
   if(open && id === "nytt") nyttSeen();
