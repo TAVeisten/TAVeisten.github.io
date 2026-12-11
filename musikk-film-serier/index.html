@@ -234,6 +234,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .form input.ctl,.form select.ctl{height:42px}
 .form input[type=date].ctl{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;line-height:24px;text-align:left}
 .form input[type=date].ctl::-webkit-date-and-time-value{text-align:left;margin:0}
+.form .clr{align-self:flex-start;padding:3px 9px;font-size:.8rem}
 .cand{margin-top:6px;font-size:.85rem}.cand button{display:block;width:100%;text-align:left;margin:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);background:var(--band);color:var(--band-ink);padding:9px 14px;border-radius:10px;font-size:.9rem;z-index:50;max-width:92vw}
 .toast.err{background:var(--err);color:var(--err-ink)}
@@ -952,7 +953,8 @@ function doSett(i){
   const def = s.topp ? "topp" : done ? "sett" : "vent", pos = s.topp ? s.topp.n : data.toppserier.length + 1;
   const o = dialog(`<h3>Ferdig med ${esc(s.t)} ${esc(s.s)}</h3><p>Hvor skal serien nå?</p>
     <div class="form" style="grid-template-columns:1fr">
-    <label class="ck"><input type="radio" name="hv" value="vent"${def === "vent" ? " checked" : ""}> Venter på S${cur+1}${nextKnown ? " (bekreftet)" : " (ikke bekreftet)"}</label>
+    <label class="ck"><input type="radio" name="hv" value="vent"${def === "vent" && nextKnown ? " checked" : ""}> Venter på S${cur+1} (bekreftet)</label>
+    <label class="ck"><input type="radio" name="hv" value="ventU"${def === "vent" && !nextKnown ? " checked" : ""}> Venter på S${cur+1} (ikke bekreftet)</label>
     <label class="ck"><input type="radio" name="hv" value="sett"${def === "sett" ? " checked" : ""}> Serier sett</label>
     <label class="ck"><input type="radio" name="hv" value="topp"${def === "topp" ? " checked" : ""}> Topp serier sett</label></div>
     <div class="form" id="tp"${def === "topp" ? "" : " hidden"}>
@@ -970,11 +972,11 @@ function doSett(i){
         n = Math.max(1, Math.min(data.toppserier.length + 1, +v("#tN") || data.toppserier.length + 1));
         entry = {n, t:s.t, s:+v("#tS") || upTo, ep:+v("#tE") || null, g:v("#tG"), l:v("#tL"), tid:v("#tT"), tv:s.tv || null};
       }
-      const where = hv === "topp" ? `Topp serier sett, plass ${n}` : hv === "sett" ? "Serier sett" : `Venter på S${cur+1}`;
+      const where = hv === "topp" ? `Topp serier sett, plass ${n}` : hv === "sett" ? "Serier sett" : `Venter på S${cur+1}${hv === "vent" ? " (bekreftet)" : " (ikke bekreftet)"}`;
       return save(`${s.t}: ${s.s} sett, til ${where}`, d => {
         const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false;
         const z = d.serier[j];
-        if(hv === "vent"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:!nextKnown, pd:null, ne:null, ned:null, slutt:false, mini:false}); return; }
+        if(hv === "vent" || hv === "ventU"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:hv === "ventU", pd:null, ne:null, ned:null, slutt:false, mini:false}); return; }
         d.serier.splice(j,1);
         if(hv === "sett"){ d.ferdig.push({t:z.t, s: upTo > 1 ? `S1-${upTo}` : "S1", tv:z.tv || null}); return; }
         d.toppserier.forEach(t => { if(t.n >= entry.n) t.n++; });
@@ -1031,9 +1033,9 @@ function doEndre(i){
     <label>Tjenester<input class="ctl" id="fJ" value="${esc(s.tj)}"></label>
     <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
     <label>Ny sesong<select class="ctl" id="fQ"><option value="nei"${s.q ? " selected" : ""}>Ikke bekreftet</option><option value="ja"${s.q ? "" : " selected"}>Bekreftet</option></select></label>
-    <label>Premiere i Norge<input class="ctl" id="fP" type="date" value="${esc(s.pd || "")}"></label>
+    <label>Premiere i Norge<input class="ctl" id="fP" type="date" value="${esc(s.pd || "")}"><button class="btn clr" type="button" data-clr="fP"${s.pd ? "" : " hidden"}>Fjern dato</button></label>
     <label>Neste episode<input class="ctl" id="fNe" type="number" min="1" inputmode="numeric" value="${s.ne || ""}"></label>
-    <label>Neste episode i Norge<input class="ctl" id="fNd" type="date" value="${esc(s.ned || "")}"></label>
+    <label>Neste episode i Norge<input class="ctl" id="fNd" type="date" value="${esc(s.ned || "")}"><button class="btn clr" type="button" data-clr="fNd"${s.ned ? "" : " hidden"}>Fjern dato</button></label>
     <label>TVmaze-ID<input class="ctl" id="fV" type="number" inputmode="numeric" value="${s.tv || ""}"></label>
     <label class="ck"><input type="checkbox" id="fN"${s.nå ? " checked" : ""}> Ser nå</label>
 
@@ -1060,6 +1062,9 @@ function doEndre(i){
         if(j < 0) return false; d.serier[j] = z; }).then(ok => { if(ok) nyttAck(t); return ok; });
     });
   tvFind(o, () => o.querySelector("#fT").value.trim());
+  /* «Fjern dato»: iPhone-velgeren kan ikke tømme et datofelt */
+  o.addEventListener("click", e => { const b = e.target.closest("[data-clr]"); if(!b) return; e.preventDefault(); o.querySelector("#" + b.dataset.clr).value = ""; b.hidden = true; });
+  o.addEventListener("input", e => { if(e.target.type === "date"){ const b = o.querySelector(`[data-clr="${e.target.id}"]`); if(b) b.hidden = !e.target.value; } });
 }
 /* «Finn i TVmaze» i en dialog: knapp #fFind, treff i #fCand, valgt ID i #fV */
 function tvFind(o, query){
