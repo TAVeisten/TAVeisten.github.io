@@ -675,7 +675,9 @@ function info(s){
       tags.push([`Neste: E${out + 1} – dato ukjent`,""]);
     }
     if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1, true).tag, "ny"]);
-    return {k:"now", tags, dag: done ? null : s.dag};
+    /* Ukedagen vises bare når neste episode kommer førstkommende ukedag (i dag til og med om seks dager) */
+    const uke = osloDate(new Date(new Date(today + "T12:00:00").getTime() + 6 * 864e5));
+    return {k:"now", tags, dag: !done && nx && nx.nd >= today && nx.nd <= uke ? s.dag : null};
   }
   /* I Venter på står status i gruppeoverskriften, så merket viser bare datoen */
   const n = nextInfo(s, x, Math.min(...s.sn));
