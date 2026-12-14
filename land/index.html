@@ -282,7 +282,7 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
       <div class="gs">
         <h2>GitHub-nøkkel</h2>
         <p id="keyStat"></p>
-        <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Lim inn nøkkelen (github_pat_…)" aria-label="GitHub-nøkkel"><button class="btn pri" type="button" id="keySave">Lagre</button></div>
+        <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" aria-label="GitHub-nøkkel"><button class="btn pri" type="button" id="keySave">Lagre</button></div>
         <p class="err" id="keyErr" role="status"></p>
         <p id="keyHelp">For å endre lista trengs en GitHub-nøkkel. Én nøkkel gjelder alle sidene dine. Lag eller rediger den på <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com</a>: velg repoene <b>konsertkalender</b> og <b>TAVeisten.github.io</b> og tilgangene <b>Contents: Read and write</b> og <b>Actions: Read and write</b>.</p>
         <button class="linkbtn" type="button" id="keyRm">Fjern nøkkelen fra denne enheten (alle sidene)</button>
@@ -421,7 +421,7 @@ function render(){
   const on = k => F[k] ? " on" : "";
   /* Søk, filtre og «Nullstill alt» står over seksjonene, så de er der også når «Alle land» er lukket */
   let top = `<div class="controls">
-      <input class="ctl" type="search" data-k="q" placeholder="Søk etter land eller verdensdel" value="${esc(F.q)}" aria-label="Søk etter land eller verdensdel">
+      <input class="ctl" type="search" data-k="q" value="${esc(F.q)}" aria-label="Søk etter land eller verdensdel">
       ${sok ? "" : `<select class="ctl${on("del")}" data-k="del" aria-label="Verdensdel"><option value="">Alle verdensdeler</option>${DELER.filter(d => cDel[d]).map(d => `<option${F.del === d ? " selected" : ""}>${d}</option>`).join("")}</select>
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>`}
     </div>`;
@@ -624,11 +624,11 @@ function dialog(kart){
   o.innerHTML = `<div class="dlg" role="dialog" aria-modal="true" style="max-width:460px;width:100%">
     <h3 style="margin:0 0 6px">${x ? "Endre " + esc(x.navn) : "Legg til land"}</h3>
     <div class="form">
-      <label style="grid-column:1/-1">Land<input class="ctl" id="dLand" list="dNames" autocomplete="off" value="${x ? esc(NAMES.find(n => n[0] === x.kart) ? NAMES.find(n => n[0] === x.kart)[1] : x.navn) : ""}" placeholder="Skriv og velg fra lista"${x ? " disabled" : ""}></label>
-      <label>Navn på siden<input class="ctl" id="dNavn" value="${x ? esc(x.navn) : ""}" placeholder="som landet heter i lista"></label>
+      <label style="grid-column:1/-1">Land<input class="ctl" id="dLand" list="dNames" autocomplete="off" value="${x ? esc(NAMES.find(n => n[0] === x.kart) ? NAMES.find(n => n[0] === x.kart)[1] : x.navn) : ""}"${x ? " disabled" : ""}></label>
+      <label>Navn på siden<input class="ctl" id="dNavn" value="${x ? esc(x.navn) : ""}"></label>
       <label>Verdensdel<select class="ctl" id="dDel"><option value="">Velg</option>${DELER.map(d => `<option${x && x.del === d ? " selected" : ""}>${d}</option>`).join("")}</select></label>
       <label>Jobb eller privat<select class="ctl" id="dType">${TYPER.map(t => `<option value="${t}"${x && x.type === t ? " selected" : ""}>${TYPETXT[t]}</option>`).join("")}</select></label>
-      <label>Merknad<input class="ctl" id="dMerk" value="${x ? esc(x.merknad || "") : ""}" placeholder="valgfritt"></label>
+      <label>Merknad<input class="ctl" id="dMerk" value="${x ? esc(x.merknad || "") : ""}"></label>
     </div>
     <datalist id="dNames">${NAMES.filter(n => !data.land.some(l => l.kart === n[0])).map(n => `<option value="${esc(n[1])}">`).join("")}</datalist>
     <p class="err" id="dErr"></p>

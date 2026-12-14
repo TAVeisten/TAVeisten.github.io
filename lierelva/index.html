@@ -267,7 +267,7 @@ body.sok .allrow{margin-top:10px}
     <div class="gs">
       <h2>GitHub-nøkkel</h2>
       <p id="keyStat"></p>
-      <div class="kr" id="keyRow"><input id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Lim inn nøkkelen (github_pat_…)" aria-label="GitHub-nøkkel"><button type="button" id="keySave">Lagre og oppdater</button></div>
+      <div class="kr" id="keyRow"><input id="keyIn" type="password" autocomplete="off" spellcheck="false" aria-label="GitHub-nøkkel"><button type="button" id="keySave">Lagre og oppdater</button></div>
       <p class="err" id="keyErr" role="status"></p>
       <p id="keyHelp">↻-knappen trenger en GitHub-nøkkel. Én nøkkel gjelder alle sidene dine. Lag eller rediger den på <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com</a>: velg repoene <b>konsertkalender</b> og <b>TAVeisten.github.io</b> og tilgangene <b>Contents: Read and write</b> og <b>Actions: Read and write</b>.</p>
       <p id="keyManual">Du kan også starte hentingen selv: <a href="https://github.com/TAVeisten/TAVeisten.github.io/actions/workflows/lierelva.yml" target="_blank" rel="noopener">åpne den på GitHub</a> og trykk «Run workflow».</p>
@@ -278,7 +278,7 @@ body.sok .allrow{margin-top:10px}
   <section class="news" id="news" hidden role="button" tabindex="0" aria-expanded="false" title="Trykk for å se hele">
     <span class="nl">Nytt siden sist <span id="newsWhen"></span></span><div class="nt" id="newsBody"></div><div class="ns" id="newsList"></div><span class="nm" id="newsMore" role="button" aria-label="Åpne"></span>
   </section>
-  <div class="gsok"><span class="sw"><input type="search" id="gQ" placeholder="Søk etter navn i topplister og fangster …" autocomplete="off" aria-label="Søk etter navn i topplister og fangster"><button type="button" class="sx" aria-label="Tøm søket" hidden>×</button></span><p class="qstat" id="qStat" hidden></p><div class="nullrow" id="gNull" hidden><button type="button" id="gReset">Nullstill alt</button></div></div>
+  <div class="gsok"><span class="sw"><input type="search" id="gQ" autocomplete="off" aria-label="Søk etter navn i topplister og fangster"><button type="button" class="sx" aria-label="Tøm søket" hidden>×</button></span><p class="qstat" id="qStat" hidden></p><div class="nullrow" id="gNull" hidden><button type="button" id="gReset">Nullstill alt</button></div></div>
   <nav>
     <a href="#sesong">Sesong</a><a href="#alle">Alle år</a><a href="#aar">År for år</a><a href="#topp">Topplister</a><a href="#fangster">Fangster</a>
   </nav>

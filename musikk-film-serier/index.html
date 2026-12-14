@@ -241,6 +241,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .form input[type=date].ctl{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;line-height:24px;text-align:left}
 .form input[type=date].ctl::-webkit-date-and-time-value{text-align:left;margin:0}
 .form .clr{align-self:flex-start;padding:3px 9px;font-size:.8rem}
+.form .hint{font-size:.74rem;color:var(--faint)}
 .cand{margin-top:6px;font-size:.85rem}.cand button{display:block;width:100%;text-align:left;margin:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);background:var(--band);color:var(--band-ink);padding:9px 14px;border-radius:10px;font-size:.9rem;z-index:50;max-width:92vw}
 .toast.err{background:var(--err);color:var(--err-ink)}
@@ -294,7 +295,7 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
       <div class="gs">
         <h2>GitHub-nøkkel</h2>
         <p id="keyStat"></p>
-        <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Lim inn nøkkelen (github_pat_…)" aria-label="GitHub-nøkkel"><button class="btn pri" type="button" id="keySave">Lagre</button></div>
+        <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" aria-label="GitHub-nøkkel"><button class="btn pri" type="button" id="keySave">Lagre</button></div>
         <p class="err" id="keyErr" role="status"></p>
         <p id="keyHelp">For å endre listene trengs en GitHub-nøkkel. Én nøkkel gjelder alle sidene dine. Lag eller rediger den på <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com</a>: velg repoene <b>konsertkalender</b> og <b>TAVeisten.github.io</b> og tilgangene <b>Contents: Read and write</b> og <b>Actions: Read and write</b>.</p>
         <button class="linkbtn" type="button" id="keyRm">Fjern nøkkelen fra denne enheten (alle sidene)</button>
@@ -314,7 +315,7 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
     <button class="tab musikk" role="tab" data-v="ballader">Topp 50 power ballads</button>
   </nav>
 
-  <div class="controls" id="gsok"><span class="sw"><input class="ctl" id="gq" type="search" placeholder="Søk tittel, artist, sjanger, land, år …" aria-label="Søk i alle fanene" autocomplete="off" enterkeyhint="search"><button type="button" class="sx" id="gqX" aria-label="Tøm søket" hidden>×</button></span></div>
+  <div class="controls" id="gsok"><span class="sw"><input class="ctl" id="gq" type="search" aria-label="Søk i alle fanene" autocomplete="off" enterkeyhint="search"><button type="button" class="sx" id="gqX" aria-label="Tøm søket" hidden>×</button></span></div>
 
   <div class="allrow" id="allRow" hidden><button class="btn" type="button" id="alleBtn">Åpne alle</button></div>
 
@@ -976,8 +977,8 @@ function doSett(i){
     <label>Sesonger<input class="ctl" id="tS" type="number" min="1" inputmode="numeric" value="${s.topp ? s.topp.s : upTo}"></label>
     <label>Episoder<input class="ctl" id="tE" type="number" min="1" inputmode="numeric" value="${s.topp ? s.topp.ep : (s.ep || "")}"></label>
     <label>Sjanger<input class="ctl" id="tG" value="${esc(s.topp ? s.topp.g : "")}"></label>
-    <label>Land<input class="ctl" id="tL" value="${esc(s.topp ? s.topp.l : "")}"></label>
-    <label>Tid<input class="ctl" id="tT" value="${esc(s.topp ? s.topp.tid : "")}" placeholder="2020–2024"></label></div>
+    <label>Land<input class="ctl" id="tL" value="${esc(s.topp ? s.topp.l : "")}"><small class="hint">To land skrives «USA - England»</small></label>
+    <label>Tid<input class="ctl" id="tT" value="${esc(s.topp ? s.topp.tid : "")}"><small class="hint">Skrives 2020–2024, eller bare 2024</small></label></div>
     <div class="acts" style="margin-top:10px"><button class="btn pri" data-ok="1">Lagre</button><button class="btn" data-x>Avbryt</button></div>`,
     o => {
       const hv = o.querySelector('input[name="hv"]:checked').value, v = id => o.querySelector(id).value.trim();
@@ -1042,7 +1043,7 @@ function doEndre(i){
   const neu = i == null, s = neu ? {t:"",s:"S1",sn:[1],ep:null,q:true,nå:false,dag:null,slutt:false,mini:false,tj:"",tv:null} : data.serier[i];
   const o = dialog(`<h3>${neu ? "Legg til serie" : "Endre " + esc(s.t)}</h3>
     <div class="form"><label>Tittel<input class="ctl" id="fT" value="${esc(s.t)}"></label>
-    <label>Sesong<input class="ctl" id="fS" value="${esc(s.s)}" placeholder="S2"></label>
+    <label>Sesong<input class="ctl" id="fS" value="${esc(s.s)}"><small class="hint">Skrives S1, S2 …</small></label>
     <label>Episoder<input class="ctl" id="fE" type="number" min="1" inputmode="numeric" value="${s.ep || ""}"></label>
     <label>Tjenester<input class="ctl" id="fJ" value="${esc(s.tj)}"></label>
     <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
@@ -1113,9 +1114,9 @@ function doEndreSett(kind, title){
     ${topp ? `<label>Sesonger<input class="ctl" id="eS" type="number" min="1" inputmode="numeric" value="${e.s || ""}"></label>
     <label>Episoder<input class="ctl" id="eE" type="number" min="1" inputmode="numeric" value="${e.ep || ""}"></label>
     <label>Sjanger<input class="ctl" id="eG" value="${esc(e.g)}"></label>
-    <label>Land<input class="ctl" id="eL" value="${esc(e.l)}" placeholder="USA - England"></label>
-    <label>Tid<input class="ctl" id="eT" value="${esc(e.tid)}" placeholder="2020–2024"></label>`
-    : `<label>Sesonger sett<input class="ctl" id="eS" value="${esc(e.s)}" placeholder="S1-3"></label>`}
+    <label>Land<input class="ctl" id="eL" value="${esc(e.l)}"><small class="hint">To land skrives «USA - England»</small></label>
+    <label>Tid<input class="ctl" id="eT" value="${esc(e.tid)}"><small class="hint">Skrives 2020–2024, eller bare 2024</small></label>`
+    : `<label>Sesonger sett<input class="ctl" id="eS" value="${esc(e.s)}"><small class="hint">Skrives S1 eller S1-3</small></label>`}
     <label>TVmaze-ID (tom = ingen kobling)<input class="ctl" id="fV" type="number" inputmode="numeric" value="${e.tv || ""}"></label></div>
     <div class="acts" style="margin-top:8px"><button class="btn" type="button" id="fFind">Finn i TVmaze</button><button class="btn" type="button" id="eNo">Fjern kobling</button></div><div class="cand" id="fCand"></div>
     <div class="acts" style="margin-top:10px"><button class="btn pri" data-ok="lagre">Lagre</button>${fjernKnapp(neu)}<button class="btn" data-x>Avbryt</button></div>`,
@@ -1173,13 +1174,13 @@ function doRank(kind, i){
     <div class="form"><label>Plass (1–${max})<input class="ctl" id="rN" type="number" min="1" max="${max}" inputmode="numeric" value="${pos}"></label>
     <label>Tittel<input class="ctl" id="rT" value="${esc(e.t)}"></label>
     ${film ? `<label>Sjanger<input class="ctl" id="rG" value="${esc(e.g)}"></label>
-      <label>Land<input class="ctl" id="rL" value="${esc(e.l)}" placeholder="USA - England"></label>
+      <label>Land<input class="ctl" id="rL" value="${esc(e.l)}"><small class="hint">To land skrives «USA - England»</small></label>
       <label>Premiere<input class="ctl" id="rD" type="date" value="${esc(e.d)}"></label>`
     : `<label>Artist<input class="ctl" id="rA" value="${esc(e.a)}"></label>
       ${bal ? `<label>Album<input class="ctl" id="rAl" value="${esc(e.al)}"></label>` : `<label>Sjanger<input class="ctl" id="rG" value="${esc(e.g)}"></label>`}
-      <label>Land<input class="ctl" id="rL" value="${esc(e.l)}" placeholder="USA - England"></label>
+      <label>Land<input class="ctl" id="rL" value="${esc(e.l)}"><small class="hint">To land skrives «USA - England»</small></label>
       <label>År<input class="ctl" id="rY" type="number" min="1900" max="2100" inputmode="numeric" value="${esc(e.y)}"></label>
-      ${bal ? `<label class="wide">Original (bare for coverlåter)<input class="ctl" id="rO" value="${esc(e.org || "")}" placeholder="Artist · Album · Land · År"></label>` : ""}`}</div>
+      ${bal ? `<label class="wide">Original (bare for coverlåter)<input class="ctl" id="rO" value="${esc(e.org || "")}"><small class="hint">Skrives Artist · Album · Land · År</small></label>` : ""}`}</div>
     ${film ? `<div class="form" style="grid-template-columns:1fr" id="rSeq">${e.f.map(seqRow).join("")}</div><div class="acts" style="margin-top:6px"><button class="btn" type="button" id="rSeqNy">Legg til oppfølger</button></div>` : ""}
     <div class="acts" style="margin-top:10px"><button class="btn pri" data-ok="lagre">Lagre</button>${fjernKnapp(neu)}<button class="btn" data-x>Avbryt</button></div>`,
     async (o, what) => {

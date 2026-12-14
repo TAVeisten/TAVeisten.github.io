@@ -309,7 +309,7 @@ body.sok #resetRow{margin-top:-4px}
       <div class="gs">
         <h2>GitHub-nøkkel</h2>
         <p id="keyStat"></p>
-        <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Lim inn nøkkelen (github_pat_…)" aria-label="GitHub-nøkkel"><button type="button" id="keySave">Lagre og oppdater</button></div>
+        <div class="kr" id="keyRow"><input class="ctl" id="keyIn" type="password" autocomplete="off" spellcheck="false" aria-label="GitHub-nøkkel"><button type="button" id="keySave">Lagre og oppdater</button></div>
         <p class="err" id="keyErr" role="status"></p>
         <p id="keyHelp">↻-knappen trenger en GitHub-nøkkel. Én nøkkel gjelder alle sidene dine. Lag eller rediger den på <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com</a>: velg repoene <b>konsertkalender</b> og <b>TAVeisten.github.io</b> og tilgangene <b>Contents: Read and write</b> og <b>Actions: Read and write</b>.</p>
         <p id="keyManual">Du kan også starte oppdateringen selv: <a href="https://github.com/TAVeisten/TAVeisten.github.io/actions/workflows/kino.yml" target="_blank" rel="noopener">åpne den på GitHub</a> og trykk «Run workflow».</p>
@@ -325,7 +325,7 @@ body.sok #resetRow{margin-top:-4px}
   <nav class="days" id="days" aria-label="Velg dag"></nav>
 
   <div class="controls">
-    <input class="ctl search" id="q" type="search" placeholder="Søk etter film, sjanger, regissør eller skuespiller" aria-label="Søk">
+    <input class="ctl search" id="q" type="search" aria-label="Søk">
     <select class="ctl" id="genre" aria-label="Sjanger"><option value="">Alle sjangre</option></select>
     <select class="ctl" id="age" aria-label="Aldersgrense">
       <option value="99">Alle filmer</option>
