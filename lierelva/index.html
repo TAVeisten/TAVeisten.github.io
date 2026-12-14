@@ -230,7 +230,7 @@ td.nm a.pn{color:inherit;text-decoration:none}td.nm a.pn:hover{text-decoration:u
 .news.open .nm::after{transform:rotate(45deg) translate(-2px,-2px)}
 .news[hidden]{display:none}
 .news .nl{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.news .nl span{letter-spacing:0;text-transform:none;font-weight:500}
+.news .nl span{letter-spacing:.06em}
 .news:hover{border-color:var(--muted)}
 .news:not(.open) .nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden}
 .news:not(.open) .ns{display:none}
@@ -976,8 +976,6 @@ fetch("data.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ if (!r.
   var chk = d.checked ? new Date(d.checked) : null;
   // Klokkeslett med sekunder når tidsstempelet har sekunder (eldre data har bare minutter)
   function hms(dt, sec){ return dt.toLocaleTimeString("nb-NO", sec ? {hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"} : {hour:"2-digit",minute:"2-digit",timeZone:"Europe/Oslo"}); }
-  function stamp(dt, sec){ var now = new Date(), t = hms(dt, sec);
-    return dt.toLocaleDateString("nb-NO",{timeZone:"Europe/Oslo"}) === now.toLocaleDateString("nb-NO",{timeZone:"Europe/Oslo"}) ? "i dag kl. " + t : dt.toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:dt.getFullYear() === now.getFullYear() ? undefined : "numeric",timeZone:"Europe/Oslo"}) + " kl. " + t; }
   /* Bare dato og klokkeslett i fet skrift, dato som 02.12.2026 (likt på alle de dynamiske sidene) */
   function stampB(dt, sec){ return "<span class=\"nw\"><b>" + dt.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(dt, sec) + "</b></span>"; }
   /* Hentingen går 15. mai–31. oktober (fiskesesongen er 15. mai–15. september) */
@@ -989,7 +987,9 @@ fetch("data.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ if (!r.
   var nyt = d.nytt;
   if (nyt && nyt.punkter && nyt.punkter.length) {
     var nb = document.getElementById("news");
-    document.getElementById("newsWhen").textContent = "· " + stamp(new Date(nyt.tid));
+    // Når beskjeden ble skrevet, som 28.10.2026 kl. 15:03 (beskjeden står til det kommer noe nytt, så ingen «ikke fra i dag»)
+    var tw = /^(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(new Date(nyt.tid).toLocaleString("sv-SE",{timeZone:"Europe/Oslo"}));
+    document.getElementById("newsWhen").textContent = tw ? "· " + tw[3] + "." + tw[2] + "." + tw[1] + " kl. " + tw[4] : "";
     document.getElementById("newsBody").innerHTML = nyt.punkter.map(function(s){ return "<p>" + esc(s) + "</p>"; }).join("");
     document.getElementById("newsList").innerHTML = (nyt.nye && nyt.nye.length) ? "<b>Nye fangster</b><ul>" + nyt.nye.map(function(r){ return "<li>" + r[0].slice(8,10) + "." + r[0].slice(5,7) + " · " + ART[r[1]] + " " + nf1.format(r[2]) + " kg · " + esc(navn(r[3])) + " · " + GNAME[r[4]] + "</li>"; }).join("") + "</ul>" : "";
     if (!(nyt.nye && nyt.nye.length)) document.getElementById("newsList").remove();

@@ -376,7 +376,7 @@ def rt_scores(path):
     c, a = j.get("criticsScore") or {}, j.get("audienceScore") or {}
 
     def num(d):
-        # RT endret i nov. 2026 fra "score": 83 til "scorePercent": "83%" – godta begge
+        # Rotten Tomatoes gir prosenten som "score": 83 eller "scorePercent": "83%" – godta begge
         for v in (d.get("score"), d.get("scorePercent")):
             m = re.search(r"\d+", str(v)) if v is not None else None
             if m:
@@ -448,9 +448,7 @@ def find_changes(old_data, films, today, now):
           "newFilms": new_films, "newShows": new_shows, "scores": scores, "gone": gone, "ended": ended}
     keys = ("newFilms", "newShows", "scores", "gone", "ended")
     if not any(ch[k] for k in keys) and prev and not prev.get("first") and any(prev.get(k) for k in keys):
-        prev = dict(prev)
-        prev["quietSince"] = now.isoformat(timespec="seconds")   # ingen endringer nå; viser forrige
-        return prev
+        return prev   # ingen endringer nå: forrige beskjed står
     return ch
 
 

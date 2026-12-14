@@ -15,7 +15,7 @@
   --bg:#F3F5F8; --card:#FFFFFF; --ink:#1A1F2B; --muted:#5A6272; --faint:#8A92A0; --line:#DCE1E8;
   --salong:#123B4A; --salong-ink:#FFFFFF; --salong-sub:#BCD3DB;
   --chip:#E6EEFC; --chip-ink:#2A52B8; --chip-line:#C9D8F5;
-  --imdb:#2C3A4E; --imdb-bg:#DCE4EE; --warn:#BBA65E; --pale:#B4BAC4; --warn2:#C24E00; --crit:#3A414C; --crit-bg:#E9ECF0; --aud:#3A414C; --aud-bg:#E9ECF0;
+  --imdb:#2C3A4E; --imdb-bg:#DCE4EE; --warn:#BBA65E; --old:#b7791f; --pale:#B4BAC4; --warn2:#C24E00; --crit:#3A414C; --crit-bg:#E9ECF0; --aud:#3A414C; --aud-bg:#E9ECF0;
   --imdb-band:#ECF1F7; --rt-band:#F4F5F7;
   --past:#EEF0F3;
   --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -24,7 +24,7 @@
   --bg:#0E1218; --card:#161B23; --ink:#E8ECF2; --muted:#9AA3B2; --faint:#6F7886; --line:#2A313C;
   --salong:#163A47; --salong-ink:#F2F6FB; --salong-sub:#A9C3CC;
   --chip:#1C2A44; --chip-ink:#A9C4F5; --chip-line:#2D3E5E;
-  --imdb:#D6E0EC; --imdb-bg:#2B3749; --warn:#A3956A; --pale:#525A66; --warn2:#FF7A1A; --crit:#D8DDE4; --crit-bg:#272B32; --aud:#D8DDE4; --aud-bg:#272B32;
+  --imdb:#D6E0EC; --imdb-bg:#2B3749; --warn:#A3956A; --old:#e2b155; --pale:#525A66; --warn2:#FF7A1A; --crit:#D8DDE4; --crit-bg:#272B32; --aud:#D8DDE4; --aud-bg:#272B32;
   --imdb-band:#1C2533; --rt-band:#1B1E23;
   --past:#1A2029; color-scheme:dark}}
 *{box-sizing:border-box}
@@ -116,7 +116,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .news:hover{border-color:var(--muted)}
 .news:focus-visible{outline:2px solid var(--chip-ink);outline-offset:2px}
 .news:not(.open) .nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden}
-.news:not(.open) .ns,.news:not(.open) .nw-when{display:none}
+.news:not(.open) .ns{display:none}
 .news .nh{font-weight:600}
 .news.open{display:block;cursor:default}
 .news.open:hover{border-color:var(--line)}
@@ -138,7 +138,10 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .news .nxall button::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;transform:rotate(-45deg)}
 .news .nxall button.on::after{transform:rotate(45deg) translate(-2px,-2px)}
 .news .nxall button:hover{text-decoration:underline;text-underline-offset:3px}
-.news .nw-when{color:var(--muted);font-size:12px;margin:10px 0 0}
+.news .nl{padding-right:26px}
+.news .nl:has(.nold){letter-spacing:.03em}
+.news .nl .nw{letter-spacing:0}
+.news .nl .nold{color:var(--old);font-weight:700;white-space:nowrap}
 /* Felles pil: mot høyre lukket, ned åpen – øverst til høyre i boksen */
 .news{position:relative}
 .news .nm{position:absolute;top:7px;right:6px;width:32px;height:20px;display:grid;place-items:center;cursor:pointer}
@@ -578,13 +581,6 @@ function showUpdated(){
   $("status").innerHTML = "<span class=\"sl\">Oppdatert " + stamp(d, t) + "</span>"
     + (loadedAt ? "<span class=\"sl\">Siden lastet " + stamp(loadedAt, hms(loadedAt, true)) + "</span>" : "");
 }
-function when(iso){
-  if(!iso) return "";
-  const d = new Date(iso), today = osloNow().date, ds = iso.slice(0,10);
-  const t = d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Oslo"}).replace(":",".");
-  const diff = Math.round((new Date(today+"T12:00") - new Date(ds+"T12:00"))/864e5);
-  return (diff === 0 ? "i dag" : diff === 1 ? "i går" : d.toLocaleDateString("nb-NO",{day:"numeric",month:"numeric",timeZone:"Europe/Oslo"})) + " kl. " + t;
-}
 function dshort(iso){ const [a,b] = dayLabel(iso, osloNow().date); return a.toLowerCase() + (a === "I dag" || a === "I morgen" ? "" : " " + b); }
 // Merket under tittelen vises bare dagene før siste visning; på selve dagen står «Siste visning» i tidsboksen
 function endsNote(f){
@@ -594,6 +590,10 @@ function endsNote(f){
 function renderNews(){
   const c = data.changes, box = $("news"), body = $("newsBody"), more = $("newsMore");
   if(!c){ box.hidden = true; return; }
+  // Overskriften viser når beskjeden ble skrevet; «– ikke fra i dag» bare når siden ikke ble oppdatert i dag
+  const at = /^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(new Date(c.at || 0).toLocaleString("sv-SE",{timeZone:"Europe/Oslo"}).replace(" ","T"));
+  const old = String(data.updated || "").slice(0,10) !== osloNow().date;
+  box.querySelector(".nl").innerHTML = 'Nytt siden sist' + (c.at && at ? ' <span class="nw">· ' + at[3] + "." + at[2] + "." + at[1] + " kl. " + at[4] + (old ? ' <span class="nold">– ikke fra i dag</span>' : "") + "</span>" : "");
   const nf = c.newFilms||[], ns = c.newShows||[], sc = c.scores||[], gn = c.gone||[], en = c.ended||[];
   const today = osloNow().date, soon = data.films.filter(f => f.endsSoon && f.endsSoon >= today).sort((a,b) => a.endsSoon.localeCompare(b.endsSoon));
   const nShows = ns.reduce((a,x)=>a+x.n,0);
@@ -619,7 +619,6 @@ function renderNews(){
   let h = `<span class="nh">${esc(head)}</span>`;
   if(top.length) h += `<div class="ns">${top.map(x => `<div><b>${esc(x[0])}</b>${ul(x[1])}</div>`).join("")}</div>`;
   if(dd.length) h += `<div class="ns nx">${dd.length > 1 ? `<div class="nxall"><button type="button" aria-expanded="false">Åpne alle</button></div>` : ""}${dd.map(x => `<details><summary>${esc(x[0])} <span class="cn">(${x[1].length})</span></summary>${ul(x[1])}</details>`).join("")}</div>`;
-  if(c.at) h += `<p class="nw-when">Gjelder oppdateringen ${esc(when(c.at))}${c.quietSince ? esc(", ingen endringer " + when(c.quietSince)) : ""}.</p>`;
   body.innerHTML = h;
   box.hidden = false;
   const ds = [...body.querySelectorAll(".nx details")], ab = body.querySelector(".nxall button");
