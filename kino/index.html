@@ -111,7 +111,11 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .news{background:var(--card);border:1px solid var(--line);padding:10px 12px 10px 14px;border-radius:8px;font-size:14px;line-height:1.4;cursor:pointer;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 12px}
 .news[hidden]{display:none}
 .news>.nt{flex:1 1 0;min-width:0}
-.news .nl{flex:0 0 100%;display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* Felles beskjedboks (likt på alle sidene, i sidens egen skrift): linje 1 navn og når den ble skrevet, linje 2 oppsummeringen, med varselet først når siden ikke er oppdatert i dag */
+.news .nl{flex:0 0 100%;display:block;font-size:16px;font-weight:700;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--ink);padding-right:26px}
+.news .nl .nw,.news .nl span{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.news:not(.open) .nt,.news:not(.open) .nh,.news:not(.open) .nt p{font-size:14px;font-weight:400;color:var(--muted)}
+.news .nold{color:var(--old);font-weight:700}
 .news.open .nl{margin-bottom:4px}
 .news:hover{border-color:var(--muted)}
 .news:focus-visible{outline:2px solid var(--chip-ink);outline-offset:2px}
@@ -138,10 +142,6 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .news .nxall button::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;transform:rotate(-45deg)}
 .news .nxall button.on::after{transform:rotate(45deg) translate(-2px,-2px)}
 .news .nxall button:hover{text-decoration:underline;text-underline-offset:3px}
-.news .nl{padding-right:26px}
-.news .nl:has(.nold){letter-spacing:.03em}
-.news .nl .nw{letter-spacing:0}
-.news .nl .nold{color:var(--old);font-weight:700;white-space:nowrap}
 /* Felles pil: mot høyre lukket, ned åpen – øverst til høyre i boksen */
 .news{position:relative}
 .news .nm{position:absolute;top:7px;right:6px;width:32px;height:20px;display:grid;place-items:center;cursor:pointer}
@@ -590,10 +590,10 @@ function endsNote(f){
 function renderNews(){
   const c = data.changes, box = $("news"), body = $("newsBody"), more = $("newsMore");
   if(!c){ box.hidden = true; return; }
-  // Overskriften viser når beskjeden ble skrevet; «– ikke fra i dag» bare når siden ikke ble oppdatert i dag
+  // Overskriften viser når beskjeden ble skrevet; «Ikke oppdatert i dag» står først i oppsummeringen når siden ikke ble oppdatert i dag
   const at = /^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(new Date(c.at || 0).toLocaleString("sv-SE",{timeZone:"Europe/Oslo"}).replace(" ","T"));
   const old = String(data.updated || "").slice(0,10) !== osloNow().date;
-  box.querySelector(".nl").innerHTML = 'Nytt siden sist' + (c.at && at ? ' <span class="nw">· ' + at[3] + "." + at[2] + "." + at[1] + " kl. " + at[4] + (old ? ' <span class="nold">– ikke fra i dag</span>' : "") + "</span>" : "");
+  box.querySelector(".nl").innerHTML = 'Nytt siden sist' + (c.at && at ? ' <span class="nw">· ' + at[3] + "." + at[2] + "." + at[1] + " kl. " + at[4] + "</span>" : "");
   const nf = c.newFilms||[], ns = c.newShows||[], sc = c.scores||[], gn = c.gone||[], en = c.ended||[];
   const today = osloNow().date, soon = data.films.filter(f => f.endsSoon && f.endsSoon >= today).sort((a,b) => a.endsSoon.localeCompare(b.endsSoon));
   const nShows = ns.reduce((a,x)=>a+x.n,0);
@@ -616,7 +616,7 @@ function renderNews(){
   ].filter(x => x[1].length);
   const ul = items => `<ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
   const top = secs.filter(x => x[2]), dd = secs.filter(x => !x[2]);
-  let h = `<span class="nh">${esc(head)}</span>`;
+  let h = `<span class="nh">${old ? '<span class="nold">Ikke oppdatert i dag</span> · ' : ""}${esc(head)}</span>`;
   if(top.length) h += `<div class="ns">${top.map(x => `<div><b>${esc(x[0])}</b>${ul(x[1])}</div>`).join("")}</div>`;
   if(dd.length) h += `<div class="ns nx">${dd.length > 1 ? `<div class="nxall"><button type="button" aria-expanded="false">Åpne alle</button></div>` : ""}${dd.map(x => `<details><summary>${esc(x[0])} <span class="cn">(${x[1].length})</span></summary>${ul(x[1])}</details>`).join("")}</div>`;
   body.innerHTML = h;

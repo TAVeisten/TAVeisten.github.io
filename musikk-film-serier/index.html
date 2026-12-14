@@ -148,15 +148,16 @@ h3.sh.sub{font-weight:800;font-size:17.5px;line-height:1.15;margin:20px 0 10px;p
 .row .n{color:var(--faint);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .row .tt{font-weight:600}
 .row[data-go]{cursor:pointer}
-.nybox{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
-.nybox>.sh{font-size:1.05rem;font-weight:700;letter-spacing:0;margin:0;padding:10px 12px;align-items:center;flex-wrap:wrap}
+/* Felles beskjedboks (likt på alle sidene, i sidens egen skrift): linje 1 navn og når siste melding kom, linje 2 oppsummeringen (ingen varsel: seriene sjekkes hver gang siden åpnes) */
+.nybox{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 12px}
+.nybox>.sh{font-size:16px;line-height:1.35;font-weight:700;letter-spacing:0;margin:0;padding:10px 12px 10px 14px;align-items:center;flex-wrap:wrap}
 .nybox>.sh .nt{white-space:nowrap}
-.nybox>.sh .nwt{font-size:.88rem;font-weight:400;color:var(--muted)}
+.nybox>.sh .nwt{font-size:14px;font-weight:400;color:var(--muted)}
 /* Lukket: to linjer – overskriften, så merkene og den nyeste meldingen (eller «Ikke noe nytt») på én linje */
 .nybox>.sh::after{order:1}
 .nybox>.sh .nl2{order:2;flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
 .nybox>.sh .nl2 .bdg{flex:0 0 auto}
-.nybox>.sh .nlt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.88rem;font-weight:400;color:var(--muted)}
+.nybox>.sh .nlt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:400;color:var(--muted)}
 .nybox.open>.sh .nlt{display:none}
 .nybox.open>.sh .nl2:not(:has(.bdg)){display:none}
 .nybox>.sb{padding:0 10px 10px}
@@ -545,7 +546,7 @@ function nyttBox(){
   if(uten.length || gone.length || fail.length) b += `<div class="nyh">Nytt</div>`;
   b += items.length ? `<div class="list">${items.map(i => `<div class="row d${i.t > seen ? " no" : ""}" data-go="${esc(i.go)}" role="button" tabindex="0"><span class="n">${dd(i.t)}</span><div><div class="tt">${esc(i.tt)}</div><div class="sub">${esc(i.txt)}</div></div></div>`).join("")}</div>` : `<div class="empty">Ikke noe nytt.</div>`;
   const open = !shut.has("nytt");
-  // Overskriften viser når den nyeste meldingen kom (siden sjekkes hver gang den åpnes, så ingen «ikke fra i dag»)
+  // Overskriften viser når den nyeste meldingen kom
   const last = items.reduce((m, i) => i.t > m ? i.t : m, ""), lw = last && /^(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(new Date(last).toLocaleString("sv-SE",{timeZone:"Europe/Oslo"}));
   return `<section class="sec nybox${open ? " open" : ""}" data-sec="nytt"><h2 class="sh" role="button" tabindex="0" aria-expanded="${open}"><span class="nt">Nytt siden sist${lw ? `<span class="nwt"> · ${lw[3]}.${lw[2]}.${lw[1]} kl. ${lw[4]}</span>` : ""}</span><span class="nl2">${badges}<span class="nlt">${items.length ? esc(items[0].tt + ": " + items[0].txt) : "Ikke noe nytt"}</span></span></h2><div class="sb">${b}</div></section>`;
 }
