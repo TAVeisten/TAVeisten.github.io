@@ -468,11 +468,10 @@ async function nyttSave(msg, change){
 /* Status nå for alt boksen følger med på */
 const allSeries = () => [...data.serier.map(s => [s,"Serier nå"]), ...data.ferdig.map(s => [s,"Serier sett"]), ...data.toppserier.map(s => [s,"Topp serier sett"])];
 function nyttSnap(){
-  const today = osloDate(new Date()), snap = {_tv:1}, ok = s => s.pd || (s.tv && tvm[s.tv] && !tvFail.has(s.tv));
+  const snap = {_tv:1}, ok = s => s.pd || (s.tv && tvm[s.tv] && !tvFail.has(s.tv));
   data.serier.forEach(s => {
     if(!ok(s)) return;
-    if(s.nå){ const n = nextEp(s); if(n.nx && n.nx.nd === today) snap["ep|" + s.t + "|S" + n.cur + "E" + n.nx.e] = today; }
-    else { const n = info(s); snap["v|" + s.t] = n.k + (n.d ? "|" + n.d : ""); }
+    if(!s.nå){ const n = info(s); snap["v|" + s.t] = n.k + (n.d ? "|" + n.d : ""); }
   });
   [...data.ferdig, ...data.toppserier].forEach(e => { if(e.tv && tvm[e.tv] && !tvFail.has(e.tv)){ const ns = newSeason(e); snap["n|" + e.t] = ns ? ns.n : 0; } });
   allSeries().forEach(([s]) => { if(!s.tv) snap["tv|" + s.t] = 1; });
@@ -482,8 +481,7 @@ function nyttSnap(){
 function nyttDiff(old, snap){
   const out = [], ser = t => data.serier.find(x => x.t === t) || {}, season = t => ser(t).s || "", where = t => ser(t).pd ? "premiere i Norge" : "int. premiere";
   Object.entries(snap).forEach(([key, val]) => {
-    const [k, t, ep] = key.split("|"), prev = old[key];
-    if(k === "ep"){ if(prev == null) out.push({id:key, tt:t, txt:`Ny episode i dag: ${ep}`, go:"serier:now?gq=" + encodeURIComponent(t)}); return; }
+    const [k, t] = key.split("|"), prev = old[key];
     if(k === "tv" || prev == null || prev === val) return;
     if(k === "n"){ if(val > prev) out.push({id:key + "|" + val, tt:t, txt:`Ny sesong på serie du har sett: S${val} bekreftet`, go:"oversikt:ov-ny"}); return; }
     const [pk] = String(prev).split("|"), [ck, d] = String(val).split("|"), go = "serier:wait,w-" + ck + "?gq=" + encodeURIComponent(t);
@@ -522,7 +520,7 @@ async function nyttRun(){
     });
     if(cur.snap._tv) Object.keys(snap).forEach(k => { if(k.startsWith("tv|") && !cur.snap[k]) cur.varsel[k.slice(3)] = now; });
     Object.keys(cur.varsel).forEach(t => { if(!notv.has(t)) delete cur.varsel[t]; });
-    const keep = Object.assign({}, cur.snap); Object.keys(keep).forEach(k => { if(k.startsWith("ep|") || k.startsWith("tv|")) delete keep[k]; });
+    const keep = Object.assign({}, cur.snap); Object.keys(keep).forEach(k => { if(k.startsWith("tv|")) delete keep[k]; });
     cur.snap = Object.assign(keep, snap); if(first && !cur.sett) cur.sett = now;
     if(JSON.stringify(cur) === before) return false;
   });
