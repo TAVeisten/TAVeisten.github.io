@@ -616,9 +616,18 @@ async function checkTVmaze(){
 /* Status for en serie ut fra TVmaze. TVmaze kjenner bare premieren utenfor Norge, og «avsluttet» der er ikke til å stole på,
    så siden viser bare om neste sesong er bekreftet og eventuell premiere utenfor Norge. */
 /* Ny sesong hos TVmaze utover det du har sett (Serier sett og Topp serier sett) */
+/* TVmaze-data i seriens egen sesongnummerering: tvo = sesong hos TVmaze minus sesongen på siden */
+const tvShift = new WeakMap();
+function tvx(s){
+  const x = s.tv ? tvm[s.tv] : null, o = s.tvo || 0; if(!x || !o) return x || null;
+  const c = tvShift.get(x); if(c && c.o === o) return c.y;
+  const sh = z => z ? Object.assign({}, z, {s:z.s - o}) : z;
+  const y = Object.assign({}, x, {ss:x.ss.map(z => Object.assign({}, z, {n:z.n - o})), eps:x.eps && x.eps.map(sh), pv:sh(x.pv), nx:sh(x.nx)});
+  tvShift.set(x, {o, y}); return y;
+}
 function seenMax(e){ return Math.max(1, e.n != null ? e.s : maxSeason(e.s)); }
 function newSeason(e){
-  const x = e.tv && tvm[e.tv]; if(!x) return null;
+  const x = tvx(e); if(!x) return null;
   const seen = seenMax(e), ns = x.ss.filter(z => z.n > seen).sort((a,b) => a.n - b.n)[0]; if(!ns) return null;
   const today = osloDate(new Date());
   return {n:ns.n, d:ns.p, txt: ns.p ? (ns.p < today ? `S${ns.n} vist int. ${dLong(ns.p)}` : `S${ns.n} bekreftet · int. premiere ${dLong(ns.p)}`) : `S${ns.n} bekreftet`};
@@ -649,7 +658,7 @@ function nextEp(s){
 }
 /* Med «Premiere i Norge»: E1 den dagen og én episode i uka etter. Ellers: første valgte ukedag fra sendingen i USA */
 function nextEpAuto(s){
-  const x = s.tv ? tvm[s.tv] : null, cur = Math.max(...s.sn), today = osloDate(new Date());
+  const x = tvx(s), cur = Math.max(...s.sn), today = osloDate(new Date());
   if(s.pd){
     const sz = x && x.ss.find(z => z.n === cur), n = Math.max(sz && sz.c || 0, s.ep || 0, x && x.eps ? x.eps.filter(e => e.s === cur).length : 0);
     const us = e => (x && x.eps && (x.eps.find(z => z.s === cur && z.e === e) || {}).a) || "";
@@ -665,7 +674,7 @@ function nextEpAuto(s){
   return {cur, list:null, nx: x && x.nx && x.nx.s === cur ? {e:x.nx.e, a:x.nx.a, nd:noDate(x.nx.a, s.dag)} : null};
 }
 function info(s){
-  const x = s.tv ? tvm[s.tv] : null;
+  const x = tvx(s);
   if(s.nå){
     const {cur, list, nx, pd, out} = nextEp(s), tags = [], today = osloDate(new Date());
     /* Antall episoder du har lagt inn går foran TVmaze når det er høyere; da teller ikke sluttdatoen hos TVmaze */
@@ -960,7 +969,7 @@ function dialog(html, onOk){
   return o;
 }
 function doSett(i){
-  const s = data.serier[i], cur = Math.max(...s.sn), x = s.tv && tvm[s.tv];
+  const s = data.serier[i], cur = Math.max(...s.sn), x = tvx(s);
   const nextKnown = x && x.ss.some(z => z.n === cur + 1);
   const done = s.mini || s.slutt, upTo = s.mini ? 1 : cur;
   const def = s.topp ? "topp" : done ? "sett" : "vent", pos = s.topp ? s.topp.n : data.toppserier.length + 1;
@@ -983,7 +992,7 @@ function doSett(i){
       let entry = null, n = 0;
       if(hv === "topp"){
         n = Math.max(1, Math.min(data.toppserier.length + 1, +v("#tN") || data.toppserier.length + 1));
-        entry = {n, t:s.t, s:+v("#tS") || upTo, ep:+v("#tE") || null, g:v("#tG"), l:v("#tL"), tid:v("#tT"), tv:s.tv || null};
+        entry = {n, t:s.t, s:+v("#tS") || upTo, ep:+v("#tE") || null, g:v("#tG"), l:v("#tL"), tid:v("#tT"), tv:s.tv || null, tvo:s.tvo || undefined};
       }
       const where = hv === "topp" ? `Topp serier sett, plass ${n}` : hv === "sett" ? "Serier sett" : `Venter på S${cur+1}${hv === "vent" ? " (bekreftet)" : " (ikke bekreftet)"}`;
       return save(`${s.t}: ${s.s} sett, til ${where}`, d => {
@@ -991,7 +1000,7 @@ function doSett(i){
         const z = d.serier[j];
         if(hv === "vent" || hv === "ventU"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:hv === "ventU", pd:null, ne:null, ned:null, slutt:false, mini:false}); return; }
         d.serier.splice(j,1);
-        if(hv === "sett"){ d.ferdig.push({t:z.t, s: upTo > 1 ? `S1-${upTo}` : "S1", tv:z.tv || null}); return; }
+        if(hv === "sett"){ d.ferdig.push({t:z.t, s: upTo > 1 ? `S1-${upTo}` : "S1", tv:z.tv || null, tvo:z.tvo || undefined}); return; }
         d.toppserier.forEach(t => { if(t.n >= entry.n) t.n++; });
         d.toppserier.push(entry); d.toppserier.sort((a,b) => a.n - b.n); d.toppserier.forEach((t,k) => t.n = k + 1);
       });
@@ -1050,6 +1059,7 @@ function doEndre(i){
     <label>Neste episode<input class="ctl" id="fNe" type="number" min="1" inputmode="numeric" value="${s.ne || ""}"></label>
     <label>Neste episode i Norge<input class="ctl" id="fNd" type="date" value="${esc(s.ned || "")}"><button class="btn clr" type="button" data-clr="fNd"${s.ned ? "" : " hidden"}>Fjern dato</button></label>
     <label>TVmaze-ID<input class="ctl" id="fV" type="number" inputmode="numeric" value="${s.tv || ""}"></label>
+    <label>Sesong hos TVmaze<input class="ctl" id="fO" type="number" min="1" inputmode="numeric" value="${s.tvo ? Math.max(...s.sn) + s.tvo : ""}"><small class="hint">Bare når TVmaze nummererer sesongen annerledes</small></label>
     <label class="ck"><input type="checkbox" id="fN"${s.nå ? " checked" : ""}> Ser nå</label>
 
     <label class="ck"><input type="checkbox" id="fA"${s.slutt ? " checked" : ""}> Siste sesong (avsluttet)</label>
@@ -1065,6 +1075,7 @@ function doEndre(i){
       const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").value === "nei" && !v("#fP").value, pd:v("#fP").value || null, nå:v("#fN").checked, dag:v("#fD").value || null,
         slutt:v("#fA").checked, mini:v("#fM").checked, tj:v("#fJ").value.trim(), tv:+v("#fV").value || null,
         ne:+v("#fNe").value || null, ned:v("#fNd").value || null};
+      const tvo = v("#fO").value ? +v("#fO").value - Math.max(...z.sn) : 0; if(tvo) z.tvo = tvo;
       const old = neu ? null : data.serier.find(y => y.t === s.t && y.s === s.s), dup = whereIs(data, t, old);
       if(dup){ toast(`${t} står allerede i ${dup}. En serie kan bare stå ett sted.`, true); return false; }
       if(old && old.topp) z.topp = old.topp;
