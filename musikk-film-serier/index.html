@@ -100,12 +100,12 @@ input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appea
 /* Tallboksene: én felles ramme som på Jobbtavla; trykk går til seksjonen boksen gjelder */
 .sum{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;margin:0 0 12px;background:var(--band);border:2px solid var(--band);border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgb(0 0 0 / .06)}
 @media (max-width:560px){.sum{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.sum>div:last-child:nth-child(odd){grid-column:1/-1}}
-.sum>div{background:var(--card);padding:8px 10px;min-width:0}
+.sum>div{background:var(--card);padding:9px 8px 10px;min-width:0}
 .sum>[data-go]{cursor:pointer}
 .sum>[data-go]:hover{filter:brightness(.97)}
-.sum b{display:block;font-size:1.6rem;line-height:1.1;font-weight:800}
-.sum span{display:block;color:var(--ink);font-size:19.5px;font-weight:600;line-height:1.25;margin-top:2px}
-.sum small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+.sum b{display:block;font-size:1.6rem;line-height:1.1;font-weight:800;white-space:nowrap}
+.sum span{display:block;color:var(--ink);font-size:21px;font-weight:600;line-height:1.25;margin-top:2px;white-space:nowrap}
+.sum small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
 .sum .hl{background:var(--hl);border-color:var(--hl-line)}
 .sum .hl b,.sum .hl span,.sum .hl small{color:var(--hl-ink)}
 
@@ -374,6 +374,22 @@ async function loadSavedAt(){
     if(r.ok){ const j = await r.json(); if(j[0]) savedAt = new Date(j[0].commit.committer.date); } }catch(e){}
   showStatus();
 }
+/* Tallboksene: tall og navn står på én linje. Får de ikke plass, blir alle navnene (og alle tallene) i samme ramme like mye mindre; et navn som er for langt selv i minste størrelse, brytes over to linjer */
+const SUMFIT = [[":scope > div > span", 17], [":scope > div > b", 15]];
+function fitSum(){
+  document.querySelectorAll(".sum").forEach(s => { if(!s.offsetParent) return;
+    SUMFIT.forEach(([sel, min]) => {
+      const els = [...s.querySelectorAll(sel)]; if(!els.length) return;
+      els.forEach(e => { e.style.fontSize = min + "px"; e.style.whiteSpace = ""; });
+      const lang = els.filter(e => e.scrollWidth > e.clientWidth + 1), rest = els.filter(e => !lang.includes(e));   // for lange selv i minste størrelse: brytes og teller ikke med
+      els.forEach(e => e.style.fontSize = "");
+      let size = parseFloat(getComputedStyle(els[0]).fontSize);
+      while(size > min && rest.some(e => e.scrollWidth > e.clientWidth + 1)){ size -= .5; els.forEach(e => e.style.fontSize = size + "px"); }
+      lang.forEach(e => e.style.whiteSpace = "normal");
+    });
+  });
+}
+addEventListener("resize", fitSum);
 function showStatus(){
   if(!data) return;
   const line = t => `<span class="sl">${t}</span>`;
@@ -957,7 +973,7 @@ function render(){
   gq.classList.toggle("on", !!F.gq); $("gqX").hidden = !F.gq;
   v.innerHTML = sokNå() ? treffVis() : (view === "oversikt" ? vOversikt() : view === "serier" ? vSerier() : view === "ferdig" ? vFerdig() : view === "toppserier" ? vTopp() : view === "filmer" ? vFilmer() : vMusikk(view));
   $("nyttTop").innerHTML = nyttBox();
-  syncAll(); showTab();
+  syncAll(); showTab(); fitSum();
   if(!shut.has("nytt")) nyttSeen();
   if(focusK){ const el = v.querySelector(`[data-k="${focusK}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
 }
