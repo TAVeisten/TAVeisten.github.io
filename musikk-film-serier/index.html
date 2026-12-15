@@ -646,13 +646,15 @@ function nextInfo(s, x, n, utenPd){
   return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
 }
 /* Neste episode hos deg i sesongen du ser; en episode er «neste» til og med dagen den kommer.
-   «Neste episode» fra «Endre» går foran TVmaze: episodene før den regnes som ute; med dato vises den som neste til dagen er passert, og etter det regnes også den som ute.
+   «Neste episode» fra «Endre» går alltid foran TVmaze: episodene før den regnes som ute; med dato vises den som neste til dagen er passert, og etter det regnes også den som ute.
+   TVmaze brukes da bare til datoen for episoden rett etter.
    out = høyeste episode som er kjent ute; dato = ukjent når sesongen har flere episoder enn det som er kjent */
 function nextEp(s){
   const r = nextEpAuto(s), today = osloDate(new Date());
+  r.man = !!s.ne;
   if(s.ne && s.ned && s.ned >= today){ r.nx = {e:s.ne, a:"", nd:s.ned}; return r; }
-  const out = Math.max(s.ne ? (s.ned ? s.ne : s.ne - 1) : 0, r.list ? Math.max(0, ...r.list.filter(e => e.nd < today).map(e => e.e)) : 0);
-  if(r.nx && r.nx.e <= out) r.nx = null;
+  const out = s.ne ? (s.ned ? s.ne : s.ne - 1) : r.list ? Math.max(0, ...r.list.filter(e => e.nd < today).map(e => e.e)) : 0;
+  if(r.nx && (s.ne ? r.nx.e !== out + 1 || r.nx.nd < today : r.nx.e <= out)) r.nx = null;
   r.out = out;
   return r;
 }
@@ -676,7 +678,7 @@ function nextEpAuto(s){
 function info(s){
   const x = tvx(s);
   if(s.nå){
-    const {cur, list, nx, pd, out} = nextEp(s), tags = [], today = osloDate(new Date());
+    const {cur, list, nx, pd, out, man} = nextEp(s), tags = [], today = osloDate(new Date());
     /* Antall episoder du har lagt inn går foran TVmaze når det er høyere; da teller ikke sluttdatoen hos TVmaze */
     const sz = x && x.ss.find(z => z.n === cur), tvOk = !s.ep || !!(sz && sz.c && s.ep <= sz.c), last = Math.max(sz && sz.c || 0, s.ep || 0) || null;
     let done = false;
@@ -685,9 +687,9 @@ function info(s){
       const same = list ? list.filter(e => e.nd === nx.nd).length : 0;
       tags.push(nx.e === last ? [`Siste episode: E${last} ${dShort(nx.nd)}`,"hl"] : last && last > nx.e && same === last - nx.e + 1 && list.some(e => e.e === last && e.nd === nx.nd) ? [`Siste episoder: E${nx.e}–E${last} ${dShort(nx.nd)}`,"hl"] : [`Neste: E${nx.e} ${dShort(nx.nd)}`,""]);
       if(s.dag && nx.a && nx.a.length > 10 && dayName(nx.a) !== s.dag) tags.push([`Originalt ${dayName(nx.a).toLowerCase()}`,""]);
-    } else if(pd ? list && last : (last && out >= last) || s.dag && x && ((x.pv && x.pv.s > cur) || (list ? (last ? list.some(e => e.e >= last) : tvOk && sz && sz.e && sz.e < today) : ((x.pv && x.pv.s === cur && last && x.pv.e >= last) || (tvOk && sz && sz.e && sz.e < today))))){
+    } else if(man ? last && out >= last : pd ? list && last : (last && out >= last) || s.dag && x && ((x.pv && x.pv.s > cur) || (list ? (last ? list.some(e => e.e >= last) : tvOk && sz && sz.e && sz.e < today) : ((x.pv && x.pv.s === cur && last && x.pv.e >= last) || (tvOk && sz && sz.e && sz.e < today))))){
       done = true; tags.push(["Alle episodene er ute","hl"]);
-    } else if(!pd && s.dag && last && out && out < last){
+    } else if(man || (!pd && s.dag && last && out && out < last)){
       tags.push([`Neste: E${out + 1} – dato ukjent`,""]);
     }
     if(!s.slutt && !s.mini) tags.push([...nextInfo(s, x, cur + 1, true).tag, "ny"]);
