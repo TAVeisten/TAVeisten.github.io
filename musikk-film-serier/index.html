@@ -334,7 +334,7 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261209173227";
+const BUILD = "20261215201310";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -1313,16 +1313,17 @@ view$.addEventListener("click", e => {
     else if(a.dataset.a === "sett") doSett(i); else if(a.dataset.a === "start") doStart(i); else if(a.dataset.a === "endre") doEndre(i); else if(a.dataset.a === "ny") doEndre(null);
     return; }
   /* En åpen nedtrekksboks eller seksjon lukkes når du trykker inni den, også i lister og grafer som bare viser tall (ikke på lenker, knapper, felt eller i grafer du kan trykke i) */
-  if(e.target.closest("a,button,input,select,label,summary,.chart.act")) return;
+  if(e.target.closest("a,button,input,select,label,summary,.chart.act") || tekstMerket()) return;
   const d = e.target.closest("details[open]"); if(d){ d.open = false; return; }
   const sec = e.target.closest(".sec.open"); if(sec) toggleSec(sec);
 });
+const tekstMerket = () => !!(window.getSelection && String(getSelection()).trim());   /* markert tekst: et klikk-slipp etter markering skal ikke lukke eller åpne noe */
 /* «Nytt siden sist» står over fanene: samme trykk som i lista under */
 $("nyttTop").addEventListener("click", e => {
   const a = e.target.closest("[data-a]"); if(a){ if(a.dataset.a === "endre") doEndre(+a.dataset.i); else doEndreSett(a.dataset.k, a.dataset.t); return; }
-  const go = e.target.closest(".row[data-go]"); if(go){ goTo(go.dataset.go); return; }
+  const go = e.target.closest(".row[data-go]"); if(go){ if(!tekstMerket()) goTo(go.dataset.go); return; }
   const sh = e.target.closest(".sh"); if(sh){ toggleSec(sh.parentElement); return; }
-  if(e.target.closest("a,button,input,select,label")) return;
+  if(e.target.closest("a,button,input,select,label") || tekstMerket()) return;
   const sec = e.target.closest(".sec.open"); if(sec) toggleSec(sec);
 });
 $("nyttTop").addEventListener("keydown", e => { const el = e.target.closest(".sh,.row[data-go]"); if(el && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); el.click(); } });

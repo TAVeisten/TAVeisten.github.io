@@ -988,7 +988,7 @@ fetch("data.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ if (!r.
     if (!(nyt.nye && nyt.nye.length)) document.getElementById("newsList").remove();
     nb.hidden = false;
     var more = document.getElementById("newsMore");
-    nb.addEventListener("click", function(e){ if (e.target.closest("a")) return; var o = nb.classList.toggle("open"); nb.setAttribute("aria-expanded", o); more.setAttribute("aria-label", o ? "Lukk" : "Åpne"); });
+    nb.addEventListener("click", function(e){ if (e.target.closest("a")) return; if (nb.classList.contains("open") && !e.target.closest(".nm,.more") && window.getSelection && String(window.getSelection()).trim()) return; var o = nb.classList.toggle("open"); nb.setAttribute("aria-expanded", o); more.setAttribute("aria-label", o ? "Lukk" : "Åpne"); });
     nb.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nb.click(); } });
   }
   var dob = (d.dobbel || []).map(function(r){ return nf1.format(r[2]) + " kg " + ART[r[1]].toLowerCase() + " " + dato(r[0]) + " (" + navn(r[3]) + ")"; }).join(", ");

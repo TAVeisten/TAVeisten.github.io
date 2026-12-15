@@ -248,7 +248,7 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261203145304";
+const BUILD = "20261215201310";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -433,6 +433,7 @@ function zoomDel(){
   if(F.del) $("mapbox").scrollIntoView({behavior:"smooth", block:"center"});
 }
 view$.addEventListener("change", e => { const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ e.target.blur(); F[k] = e.target.value; delerEtterFilter(); render(); if(k === "del") zoomDel(); } });
+const tekstMerket = () => !!(window.getSelection && String(getSelection()).trim());   /* markert tekst: et klikk-slipp etter markering skal ikke lukke eller åpne noe */
 view$.addEventListener("click", e => {
   const br = e.target.closest(".br[data-f]"); if(br){ const k = br.dataset.f; F[k] = F[k] === br.dataset.v ? "" : br.dataset.v;
     /* Jobb/privat: «Alle land» åpnes og siden ruller dit. Verdensdel: se zoomDel */
@@ -448,9 +449,10 @@ view$.addEventListener("click", e => {
     else if(a.dataset.a === "endre") dialog(a.dataset.k);
     return; }
   if(e.target.closest("#mapbox")) return;
-  const lr = e.target.closest(".lrow[data-n]"); if(lr && !e.target.closest("button")){ showOnMap(lr.dataset.n); return; }
+  const lr = e.target.closest(".lrow[data-n]"); if(lr && !e.target.closest("button") && !tekstMerket()){ showOnMap(lr.dataset.n); return; }
   /* En åpen seksjon lukkes når du trykker inni den (ikke på lenker, knapper eller felt) */
   if(e.target.closest("a,button,input,select,label,.chart")) return;
+  if(tekstMerket()) return;
   const s = e.target.closest(".sec.open"); if(s) toggleSec(s);
 });
 view$.addEventListener("keydown", e => { const sh = e.target.closest(".sh"); if(sh && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleSec(sh.parentElement); return; } const br = e.target.closest(".br[data-f]"); if(br && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); br.click(); } });
