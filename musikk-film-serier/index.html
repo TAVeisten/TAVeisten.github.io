@@ -692,7 +692,9 @@ function info(s){
     /* Antall episoder du har lagt inn går foran TVmaze når det er høyere; da teller ikke sluttdatoen hos TVmaze */
     const sz = x && x.ss.find(z => z.n === cur), tvOk = !s.ep || !!(sz && sz.c && s.ep <= sz.c), last = Math.max(sz && sz.c || 0, s.ep || 0) || null;
     let done = false;
-    if(nx){
+    if(s.ute){
+      done = true; tags.push(["Alle episodene er ute","hl"]);
+    } else if(nx){
       /* «Siste episoder» bare når TVmaze har lagt inn hver av de gjenværende episodene med samme dag */
       const same = list ? list.filter(e => e.nd === nx.nd).length : 0;
       tags.push(nx.e === last ? [`Siste episode: E${last} ${dShort(nx.nd)}`,"hl"] : last && last > nx.e && same === last - nx.e + 1 && list.some(e => e.e === last && e.nd === nx.nd) ? [`Siste episoder: E${nx.e}–E${last} ${dShort(nx.nd)}`,"hl"] : [`Neste: E${nx.e} ${dShort(nx.nd)}`,""]);
@@ -1013,7 +1015,7 @@ function doSett(i){
       return save(`${s.t}: ${s.s} sett, til ${where}`, d => {
         const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false;
         const z = d.serier[j];
-        if(hv === "vent" || hv === "ventU"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:hv === "ventU", pd:null, ne:null, ned:null, slutt:false, mini:false}); return; }
+        if(hv === "vent" || hv === "ventU"){ Object.assign(z, {nå:false, dag:null, s:`S${cur+1}`, sn:[cur+1], ep:null, q:hv === "ventU", pd:null, ne:null, ned:null, slutt:false, mini:false}); delete z.ute; return; }
         d.serier.splice(j,1);
         if(hv === "sett"){ d.ferdig.push({t:z.t, s: upTo > 1 ? `S1-${upTo}` : "S1", tv:z.tv || null, tvo:z.tvo || undefined}); return; }
         d.toppserier.forEach(t => { if(t.n >= entry.n) t.n++; });
@@ -1055,11 +1057,11 @@ function tjFromShow(sh){
 }
 function doStart(i){
   const s = data.serier[i];
-  dialog(`<h3>Ser nå: ${esc(s.t)}</h3><div class="form"><label>Nye episoder på<select class="ctl" id="dDag"><option value="">Alle episodene er ute</option>${DAGER.map(d => `<option>${d}</option>`).join("")}</select></label>
+  dialog(`<h3>Ser nå: ${esc(s.t)}</h3><div class="form"><label>Nye episoder på<select class="ctl" id="dDag"><option value="ute">Alle episodene er ute</option>${DAGER.map(d => `<option>${d}</option>`).join("")}</select></label>
     <label>Antall episoder i ${esc(s.s)}<input class="ctl" id="dEp" type="number" min="1" inputmode="numeric" value="${s.ep || ""}"></label></div>
     <div class="acts" style="margin-top:10px"><button class="btn pri" data-ok="1">Lagre</button><button class="btn" data-x>Avbryt</button></div>`,
-    o => { const dag = o.querySelector("#dDag").value || null, ep = +o.querySelector("#dEp").value || null;
-      return save(`${s.t}: ser nå`, d => { const z = d.serier.find(z => z.t === s.t && z.s === s.s); if(!z) return false; Object.assign(z, {nå:true, dag, ep}); }); });
+    o => { const valg = o.querySelector("#dDag").value, ute = valg === "ute", dag = ute ? null : valg || null, ep = +o.querySelector("#dEp").value || null;
+      return save(`${s.t}: ser nå`, d => { const z = d.serier.find(z => z.t === s.t && z.s === s.s); if(!z) return false; Object.assign(z, {nå:true, dag, ep}); if(ute) Object.assign(z, {ute:true, ne:null, ned:null}); else delete z.ute; }); });
 }
 function doEndre(i){
   const neu = i == null, s = neu ? {t:"",s:"S1",sn:[1],ep:null,q:true,nå:false,dag:null,slutt:false,mini:false,tj:"",tv:null} : data.serier[i];
@@ -1068,7 +1070,7 @@ function doEndre(i){
     <label>Sesong<input class="ctl" id="fS" value="${esc(s.s)}"><small class="hint">Skrives S1, S2 …</small></label>
     <label>Episoder<input class="ctl" id="fE" type="number" min="1" inputmode="numeric" value="${s.ep || ""}"></label>
     <label>Tjenester<input class="ctl" id="fJ" value="${esc(s.tj)}"></label>
-    <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+    <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option><option value="ute"${s.ute ? " selected" : ""}>Alle episodene er ute</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
     <label>Ny sesong<select class="ctl" id="fQ"><option value="nei"${s.q ? " selected" : ""}>Ikke bekreftet</option><option value="ja"${s.q ? "" : " selected"}>Bekreftet</option></select></label>
     <label>Premiere i Norge<input class="ctl" id="fP" type="date" value="${esc(s.pd || "")}"><button class="btn clr" type="button" data-clr="fP"${s.pd ? "" : " hidden"}>Fjern dato</button></label>
     <label>Neste episode<input class="ctl" id="fNe" type="number" min="1" inputmode="numeric" value="${s.ne || ""}"></label>
@@ -1086,10 +1088,12 @@ function doEndre(i){
         return save(`${s.t}: fjernet`, d => { const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false; d.serier.splice(j,1); }); }
       const v = id => o.querySelector(id), t = v("#fT").value.trim(), st = v("#fS").value.trim().toUpperCase();
       if(!t || !/^S\d/.test(st)){ toast("Tittel og sesong (f.eks. S2) må fylles ut.", true); return false; }
-      if(v("#fNd").value && !v("#fNe").value){ toast("Fyll inn hvilken episode datoen gjelder.", true); return false; }
-      const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").value === "nei" && !v("#fP").value, pd:v("#fP").value || null, nå:v("#fN").checked, dag:v("#fD").value || null,
+      const ute = v("#fD").value === "ute";
+      if(!ute && v("#fNd").value && !v("#fNe").value){ toast("Fyll inn hvilken episode datoen gjelder.", true); return false; }
+      const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:v("#fQ").value === "nei" && !v("#fP").value, pd:v("#fP").value || null, nå:v("#fN").checked, dag:ute ? null : v("#fD").value || null,
         slutt:v("#fA").checked, mini:v("#fM").checked, tj:v("#fJ").value.trim(), tv:+v("#fV").value || null,
-        ne:+v("#fNe").value || null, ned:v("#fNd").value || null};
+        ne:ute ? null : +v("#fNe").value || null, ned:ute ? null : v("#fNd").value || null};
+      if(ute) z.ute = true;
       const tvo = v("#fO").value ? +v("#fO").value - Math.max(...z.sn) : 0; if(tvo) z.tvo = tvo;
       const old = neu ? null : data.serier.find(y => y.t === s.t && y.s === s.s), dup = whereIs(data, t, old);
       if(dup){ toast(`${t} står allerede i ${dup}. En serie kan bare stå ett sted.`, true); return false; }
