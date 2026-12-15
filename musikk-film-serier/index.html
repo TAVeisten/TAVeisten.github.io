@@ -646,14 +646,24 @@ function nextInfo(s, x, n, utenPd){
   return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
 }
 /* Neste episode hos deg i sesongen du ser; en episode er «neste» til og med dagen den kommer.
-   «Neste episode» fra «Endre» går alltid foran TVmaze: episodene før den regnes som ute; med dato vises den som neste til dagen er passert, og etter det regnes også den som ute.
-   TVmaze brukes da bare til datoen for episoden rett etter.
+   «Neste episode» fra «Endre» går alltid foran TVmaze: episodene før den regnes som ute.
+   Med dato kommer den episoden den dagen og én episode i uka etter det, til sesongens siste episode.
+   Uten dato brukes TVmaze bare til datoen for akkurat den episoden.
    out = høyeste episode som er kjent ute; dato = ukjent når sesongen har flere episoder enn det som er kjent */
 function nextEp(s){
   const r = nextEpAuto(s), today = osloDate(new Date());
   r.man = !!s.ne;
-  if(s.ne && s.ned && s.ned >= today){ r.nx = {e:s.ne, a:"", nd:s.ned}; return r; }
-  const out = s.ne ? (s.ned ? s.ne : s.ne - 1) : r.list ? Math.max(0, ...r.list.filter(e => e.nd < today).map(e => e.e)) : 0;
+  if(s.ne && s.ned){
+    const x = tvx(s), sz = x && x.ss.find(z => z.n === r.cur), last = Math.max(sz && sz.c || 0, s.ep || 0);
+    const nd = e => osloDate(new Date(new Date(s.ned + "T12:00:00").getTime() + (e - s.ne) * 7 * 864e5));
+    const weeks = Math.max(0, Math.ceil((new Date(today + "T12:00:00") - new Date(s.ned + "T12:00:00")) / (7 * 864e5)));
+    const upTo = last >= s.ne ? last : s.ne + weeks;
+    r.list = Array.from({length:upTo - s.ne + 1}, (_, i) => ({e:s.ne + i, a:"", nd:nd(s.ne + i)}));
+    r.nx = r.list.find(e => e.nd >= today) || null;
+    r.out = r.list.filter(e => e.nd < today).reduce((m, e) => Math.max(m, e.e), s.ne - 1);
+    return r;
+  }
+  const out = s.ne ? s.ne - 1 : r.list ? Math.max(0, ...r.list.filter(e => e.nd < today).map(e => e.e)) : 0;
   if(r.nx && (s.ne ? r.nx.e !== out + 1 || r.nx.nd < today : r.nx.e <= out)) r.nx = null;
   r.out = out;
   return r;
