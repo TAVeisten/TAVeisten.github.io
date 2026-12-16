@@ -1122,6 +1122,24 @@ fetch("data.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ if (!r.
   }, {passive:true});
   addEventListener("touchcancel", function(){ y0 = null; d = 0; hide(); }, {passive:true});
 })();
+
+/* Knappraden skal stå på én linje: får den ikke plass (stor tekst på telefonen eller smal skjerm), krympes teksten og luften i knappene trinnvis til den får det, men aldri under 9 px tekst */
+function fitRow(row){
+  const kids = [...row.children].filter(e => e.offsetParent !== null);
+  kids.forEach(e => { e.style.fontSize = ""; e.style.paddingLeft = ""; e.style.paddingRight = ""; });
+  if(kids.length < 2) return;
+  const one = () => { const b = kids[0].getBoundingClientRect().bottom; return kids.every(e => e.getBoundingClientRect().top < b); };
+  let f = parseFloat(getComputedStyle(kids[0]).fontSize);
+  while(!one() && f > 9){ f -= .5; const p = Math.max(3, Math.round(f * .4)) + "px"; kids.forEach(e => { e.style.fontSize = f + "px"; e.style.paddingLeft = e.style.paddingRight = p; }); }
+}
+function fitRows(sel){
+  const rows = [...document.querySelectorAll(sel)], run = () => rows.forEach(fitRow);
+  let w = 0; const ro = new ResizeObserver(en => { const nw = Math.round(en[0].contentRect.width); if(nw !== w){ w = nw; run(); } });
+  rows.forEach(r => ro.observe(r));
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  return run;
+}
+fitRows("nav");
 </script>
 <!--/ptr-->
 </body>
