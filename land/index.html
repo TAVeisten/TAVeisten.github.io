@@ -398,11 +398,12 @@ function render(){
   window.scrollTo(0, y);
   syncNull(); grpBtns();
 }
-/* Åpne alle / Lukk alle i en gruppe: liten knapp til høyre rett over første undergruppe i hver åpen gruppe med minst to undergrupper; den åpner eller lukker alle nivåene under gruppa. Vises ikke mens du søker */
+/* Åpne alle / Lukk alle i en hovedgruppe: liten knapp til høyre rett over første undergruppe i hver åpen hovedgruppe med minst to undergrupper; den åpner eller lukker alle nivåene under gruppa. Undergrupper får ingen egen knapp. Vises ikke mens du søker */
 function grpBtns(){
   view$.querySelectorAll(".grow").forEach(r => r.remove());
   if(F.q.trim()) return;
   view$.querySelectorAll(".sec.open").forEach(s => {
+    if(s.parentElement.closest(".sec")) return;
     const kids = [...s.querySelectorAll(".sec")].filter(k => k.parentElement.closest(".sec") === s && k.offsetParent !== null);
     if(kids.length < 2) return;
     const alle = [...s.querySelectorAll(".sec")], r = document.createElement("div");
