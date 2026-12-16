@@ -271,7 +271,8 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
 #view > .qstat + #nullRow{margin-top:-4px}
 #nullRow{margin-bottom:10px}
 #allRow{margin-top:0}
-#nullRow .btn,#allRow .btn{height:33px;min-height:33px;padding:0 12px;font-size:14px;font-weight:600;border-radius:8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.grow{display:flex;justify-content:flex-end;margin:0 0 8px}
+#nullRow .btn,#allRow .btn,.grow .btn{height:33px;min-height:33px;padding:0 12px;font-size:14px;font-weight:600;border-radius:8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 
 </style>
 <script>try{if(window.self===window.top)document.documentElement.classList.add("top")}catch(e){}</script>
@@ -814,7 +815,19 @@ function syncAll(){
   const mrk = view$.querySelector(".mrk");
   if(mrk) mrk.append(allRow); else if(secs.length) secs[0].before(allRow);
   $("editDone").parentElement.hidden = !edit;
-  syncNull();
+  syncNull(); grpBtns();
+}
+/* Åpne alle / Lukk alle i en gruppe: liten knapp til høyre rett over første undergruppe i hver åpen gruppe med minst to undergrupper; den åpner eller lukker alle nivåene under gruppa. Vises ikke mens du søker */
+function grpBtns(){
+  view$.querySelectorAll(".grow").forEach(r => r.remove());
+  if(sokNå()) return;
+  view$.querySelectorAll(".sec.open").forEach(s => {
+    const kids = [...s.querySelectorAll(".sec")].filter(k => k.parentElement.closest(".sec") === s && k.offsetParent !== null);
+    if(kids.length < 2) return;
+    const alle = [...s.querySelectorAll(".sec")], r = document.createElement("div");
+    r.className = "grow"; r.innerHTML = `<button class="btn" type="button">${alle.every(x => x.classList.contains("open")) ? "Lukk alle" : "Åpne alle"}</button>`;
+    kids[0].before(r);
+  });
 }
 /* Tallet bak overskriften: en liste viser antall rader med ord («12 av 92 serier»), en gruppe med undergrupper antall undergrupper, Fordeling ingen tall (null) */
 const ENT = {serier:"serie", filmer:"film", låter:"låt", grupper:"gruppe"};
@@ -1265,6 +1278,13 @@ function doRank(kind, i){
 /* ---------- hendelser ---------- */
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; if(back){ shut = new Set(back.shut); Object.assign(F, back.F); back = null; } sokVis = false; view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo({top:0}); });
 const view$ = $("view");
+/* Gruppeknappen Åpne alle / Lukk alle (se grpBtns) */
+view$.addEventListener("click", e => {
+  const b = e.target.closest(".grow button"); if(!b) return;
+  e.stopImmediatePropagation();
+  const alle = [...b.closest(".sec").querySelectorAll(".sec")], lukk = alle.every(x => x.classList.contains("open")); back = null;
+  alle.forEach(x => lukk ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); render();
+}, true);
 /* Felles søk: gjelder alle fanene; Enter lukker tastaturet, × tømmer søket */
 /* Treff-lista åpnes når søket endres, så treffene alltid synes */
 $("gq").addEventListener("input", e => { F.gq = e.target.value; sokVis = true; back = null; [...shut].forEach(id => { if(id.startsWith("hit-")) shut.delete(id); }); render(); });

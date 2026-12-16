@@ -205,7 +205,8 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
 #view > .qstat + #nullRow{margin-top:-4px}
 #nullRow{margin-bottom:10px}
 #allRow{margin-top:0}
-#nullRow .btn,#allRow .btn{height:33px;min-height:33px;padding:0 12px;font-size:14px;font-weight:600;border-radius:8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.grow{display:flex;justify-content:flex-end;margin:0 0 8px}
+#nullRow .btn,#allRow .btn,.grow .btn{height:33px;min-height:33px;padding:0 12px;font-size:14px;font-weight:600;border-radius:8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 
 </style>
 <script>try{if(window.self===window.top)document.documentElement.classList.add("top")}catch(e){}</script>
@@ -395,7 +396,19 @@ function render(){
   markMap();
   if(ak){ const el = $("view").querySelector(`[data-k="${ak}"]`); if(el){ el.focus(); if(pos != null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }
   window.scrollTo(0, y);
-  syncNull();
+  syncNull(); grpBtns();
+}
+/* Åpne alle / Lukk alle i en gruppe: liten knapp til høyre rett over første undergruppe i hver åpen gruppe med minst to undergrupper; den åpner eller lukker alle nivåene under gruppa. Vises ikke mens du søker */
+function grpBtns(){
+  view$.querySelectorAll(".grow").forEach(r => r.remove());
+  if(F.q.trim()) return;
+  view$.querySelectorAll(".sec.open").forEach(s => {
+    const kids = [...s.querySelectorAll(".sec")].filter(k => k.parentElement.closest(".sec") === s && k.offsetParent !== null);
+    if(kids.length < 2) return;
+    const alle = [...s.querySelectorAll(".sec")], r = document.createElement("div");
+    r.className = "grow"; r.innerHTML = `<button class="btn" type="button">${alle.every(x => x.classList.contains("open")) ? "Lukk alle" : "Åpne alle"}</button>`;
+    kids[0].before(r);
+  });
 }
 /* «Nullstill alt»: søk, filtre, seksjonene, valgt land og kartzoom tilbake slik siden er første gang den åpnes.
    Knappen vises når søk, filtre, valgt land eller kartzoom er endret; åpne og lukke alene viser den ikke */
@@ -424,6 +437,13 @@ function markMap(){
   Object.entries(LAYERS).forEach(([n, l]) => { l.setStyle(st(n)); if(valgt && byKart[n] && byKart[n].navn === valgt) l.bringToFront(); });
 }
 const view$ = $("view");
+/* Gruppeknappen Åpne alle / Lukk alle (se grpBtns) */
+view$.addEventListener("click", e => {
+  const b = e.target.closest(".grow button"); if(!b) return;
+  e.stopImmediatePropagation();
+  const alle = [...b.closest(".sec").querySelectorAll(".sec")], lukk = alle.every(x => x.classList.contains("open"));
+  alle.forEach(x => lukk ? shut.add(x.dataset.sec) : shut.delete(x.dataset.sec)); render();
+}, true);
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ const før = !!F.q.trim(); F[k] = e.target.value; if(før !== !!F.q.trim()) delerEtterFilter(); render(); } });
 /* Verdensdel (fra nedtrekkslista eller en stolpe under Fordeling): kartet åpnes, zoomer dit og siden ruller opp til kartet.
    Velges verdensdelen bort, går kartet tilbake til hele verden */
@@ -462,7 +482,7 @@ function toggleSec(s){
   if(open) shut.delete(id); else shut.add(id);
   syncNull();
   if(open && id === "kart" && map){ map.invalidateSize(); if(map.getZoom() <= homeZ + .05) home(); }
-  allRow.querySelector("button").textContent = shut.size ? "Åpne alle" : "Lukk alle";
+  allRow.querySelector("button").textContent = shut.size ? "Åpne alle" : "Lukk alle"; grpBtns();
   if(!open && s.getBoundingClientRect().top < 0) s.scrollIntoView({block:"start"});
 }
 /* Kart: bakgrunnskart fra OpenStreetMap med Leaflet (mørk modus: fargefilter på kartbildene); landgrensene er Natural Earth 1:50m fra world-atlas.
