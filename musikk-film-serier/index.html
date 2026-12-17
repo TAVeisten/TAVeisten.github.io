@@ -123,6 +123,9 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 #view .sec:not(.sub)>h2.sh{margin-top:14px}
 .sec.sub{margin-left:4px;padding-left:12px;border-left:3px solid var(--line)}
 .sec.sub>.sh{font-weight:500;font-size:16px;line-height:1.15;margin:10px 0 6px;color:var(--ink)}
+/* Inni en undergruppe er ingenting større eller fetere enn overskriften over */
+.sec.sub>.sb :is(b,strong,th,tfoot td,h3,h4,h5,.t,.v,.bv,.bt,.tag,.tt,a.tvl,.ln):not(mark){font-weight:500}
+.sec.sub>.sb :is(h3,h4){font-size:15px}
 .sh:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px;border-radius:4px}
 
 /* Seriekort */
