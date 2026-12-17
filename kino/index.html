@@ -344,6 +344,7 @@ body.sok #resetRow{margin-top:-4px}
       <option value="">Alle stoler</option>
       <option value="Gullrekka">Gullrekka</option>
       <option value="Recliner">Recliner</option>
+      <option value="begge">Gullrekka eller recliner</option>
     </select>
     <div class="sortwrap">
     <select class="ctl" id="sort" aria-label="Sorter etter">
@@ -494,7 +495,7 @@ function render(){
     if(when === "before17") shows = shows.filter(s => s.t < "17:00");
     if(when === "after17") shows = shows.filter(s => s.t >= "17:00");
     if(when === "after20") shows = shows.filter(s => s.t >= "20:00");
-    if(seat) shows = shows.filter(s => SEATS[s.room] === seat);
+    if(seat) shows = shows.filter(s => seat === "begge" ? !!SEATS[s.room] : SEATS[s.room] === seat);
     const isToday = day === now.date;
     const upcoming = shows.filter(s => !isToday || s.t > now.time);
     if(hidePast) shows = upcoming;
