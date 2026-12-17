@@ -340,6 +340,11 @@ body.sok #resetRow{margin-top:-4px}
       <option value="after17">Fra kl. 17</option>
       <option value="after20">Fra kl. 20</option>
     </select>
+    <select class="ctl" id="seat" aria-label="Stoler">
+      <option value="">Alle stoler</option>
+      <option value="Gullrekka">Gullrekka</option>
+      <option value="Recliner">Recliner</option>
+    </select>
     <div class="sortwrap">
     <select class="ctl" id="sort" aria-label="Sorter etter">
       <option value="time">Sorter: tidspunkt</option>
@@ -403,6 +408,8 @@ const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.
 let data = null, day = null, dir = 1, firstDay = null;
 const DEFDIR = {imdb:-1, crit:-1, aud:-1};
 const SPECIAL = /seniorkino|babykino/i;
+/* Stoltype per sal: én gullrekke i sal 1, 3 og 4, recliner i hele sal 5 og 6, bare standardstoler i sal 2 */
+const SEATS = {"Sal 1":"Gullrekka","Sal 3":"Gullrekka","Sal 4":"Gullrekka","Sal 5":"Recliner","Sal 6":"Recliner"};
 
 function osloNow(){
   const p = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
@@ -455,19 +462,19 @@ function short(n){ if(n == null || n === "") return ""; let plus = "";
   const t = n >= 999500 ? (n >= 9950000 ? String(Math.round(n/1e6)) : r1(n, 1e5)) + " mill." : n >= 1000 ? (n >= 9950 ? String(Math.round(n/1000)) : r1(n, 100)) + "k" : String(n);
   return t.replace(",0 "," ").replace(",0k","k") + plus; }
 
-/* Standard for filtrene: søk tomt, alle sjangre, alle filmer, hele dagen, «Skjul visninger som har startet» på, de to andre av */
-function searchOn(){ return $("q").value.trim() !== "" || $("genre").value !== "" || $("age").value !== "99" || $("when").value !== ""
+/* Standard for filtrene: søk tomt, alle sjangre, alle filmer, hele dagen, alle stoler, «Skjul visninger som har startet» på, de to andre av */
+function searchOn(){ return $("q").value.trim() !== "" || $("genre").value !== "" || $("age").value !== "99" || $("when").value !== "" || $("seat").value !== ""
   || !$("hidePast").checked || $("hideSpecial").checked || $("scored").checked || $("sort").value !== "time" || dir !== 1; }
 function filtersOn(){ return searchOn() || day !== firstDay; }
-function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; $("sort").value="time"; dir=1; day=firstDay; renderDays();
+function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("seat").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; $("sort").value="time"; dir=1; day=firstDay; renderDays();
   const nb = $("news"); nb.querySelectorAll("details[open]").forEach(d => d.open = false); if(nb.classList.contains("open")) togNews(); render(); }
 
 function render(){
   if(!data) return;
   const now = osloNow(), q = $("q").value.trim().toLowerCase(), genre = $("genre").value, maxAge = +$("age").value,
-        when = $("when").value, sort = $("sort").value, hidePast = $("hidePast").checked, hideSpecial = $("hideSpecial").checked, scored = $("scored").checked;
+        when = $("when").value, seat = $("seat").value, sort = $("sort").value, hidePast = $("hidePast").checked, hideSpecial = $("hideSpecial").checked, scored = $("scored").checked;
   document.querySelectorAll(".day").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === day));
-  [["q",""],["genre",""],["age","99"],["when",""]].forEach(([k,v]) => $(k).classList.toggle("on", $(k).value.trim() !== v));
+  [["q",""],["genre",""],["age","99"],["when",""],["seat",""]].forEach(([k,v]) => $(k).classList.toggle("on", $(k).value.trim() !== v));
   $("resetRow").hidden = !filtersOn();
   document.querySelectorAll(".thead button").forEach(b => { if(b.dataset.sort === sort) b.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending"); else b.removeAttribute("aria-sort"); });
   $("dir").textContent = dir > 0 ? "↑" : "↓"; $("dir").title = dir > 0 ? "Stigende – trykk for synkende" : "Synkende – trykk for stigende";
@@ -487,6 +494,7 @@ function render(){
     if(when === "before17") shows = shows.filter(s => s.t < "17:00");
     if(when === "after17") shows = shows.filter(s => s.t >= "17:00");
     if(when === "after20") shows = shows.filter(s => s.t >= "20:00");
+    if(seat) shows = shows.filter(s => SEATS[s.room] === seat);
     const isToday = day === now.date;
     const upcoming = shows.filter(s => !isToday || s.t > now.time);
     if(hidePast) shows = upcoming;
@@ -527,8 +535,8 @@ function render(){
       const tags = s.tags.filter(t => !/^(norsk tekst)$/i.test(t)).map(t => t.replace(/ tale$/i,"").replace(/^Eng\.$/,"Engelsk")).join(", ");
       const last = s.d === f.endsSoon && s === f.shows.filter(x => x.d === f.endsSoon).slice(-1)[0];
       const cls = ["stub", last?"last":"", past?"past":"", /few/.test(s.avail||"")?"few":"", /sold|full/.test(s.avail||"")?"sold":""].join(" ");
-      const info = esc(s.room) + (tags ? ", " + esc(tags) : "") + (/sold|full/.test(s.avail||"") ? ", utsolgt" : /few/.test(s.avail||"") ? ", få plasser" : "");
-      return `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc((last?"Siste visning – kinoen har ikke flere visninger av filmen etter denne. ":"")+s.room+", "+s.tags.join(", "))}"><b>${q ? esc(dagKort(s.d)) + " " : ""}${esc(s.t.replace(":","."))}</b>${last?`<span class="lastx">Siste visning</span>`:""}<small data-full="${info}" data-lines="1"><span class="tx">${info}</span>${MORE}</small></a>`;
+      const info = esc(s.room) + (SEATS[s.room] ? " · " + SEATS[s.room] : "") + (tags ? ", " + esc(tags) : "") + (/sold|full/.test(s.avail||"") ? ", utsolgt" : /few/.test(s.avail||"") ? ", få plasser" : "");
+      return `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc((last?"Siste visning – kinoen har ikke flere visninger av filmen etter denne. ":"")+s.room+(SEATS[s.room]?" · "+SEATS[s.room]:"")+", "+s.tags.join(", "))}"><b>${q ? esc(dagKort(s.d)) + " " : ""}${esc(s.t.replace(":","."))}</b>${last?`<span class="lastx">Siste visning</span>`:""}<small data-full="${info}" data-lines="1"><span class="tx">${info}</span>${MORE}</small></a>`;
     }).join("");
     const iv = f.imdb && f.imdb.rating != null ? Number(f.imdb.rating).toFixed(1).replace(".",",") : null, vt = f.imdb && f.imdb.votes != null ? f.imdb.votes : null, weak = vt != null && vt < 100 ? (vt < 10 ? "weak weak2" : "weak") : "";
     return `<div class="row">
@@ -712,7 +720,7 @@ $("thead").addEventListener("click", e => { const b = e.target.closest("button")
   if($("sort").value === b.dataset.sort) dir = -dir; else { $("sort").value = b.dataset.sort; dir = DEFDIR[b.dataset.sort] || 1; }
   render(); });
 $("dir").addEventListener("click", () => { dir = -dir; render(); });
-["q","genre","age","when","sort","hidePast","hideSpecial","scored"].forEach(k => $(k).addEventListener(k === "q" ? "input" : "change", () => { if(k === "sort") dir = DEFDIR[$("sort").value] || 1; render(); }));
+["q","genre","age","when","seat","sort","hidePast","hideSpecial","scored"].forEach(k => $(k).addEventListener(k === "q" ? "input" : "change", () => { if(k === "sort") dir = DEFDIR[$("sort").value] || 1; render(); }));
 load();
 // Hold «har startet» riktig hvis siden står åpen
 setInterval(render, 60e3);
