@@ -44,7 +44,7 @@ button,select,input{font:inherit;color:inherit}
 /* ↻-knappen til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
 .screen .meta{display:flex;align-items:center;gap:8px;margin-top:10px}
 .meta .refresh{flex:none;padding:2px 9px;font-size:1.15rem;line-height:1.3}
-.meta .status{flex:1 1 auto;min-width:0;font-size:.8rem;line-height:1.4}
+.meta .status{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.4}
 .refresh{background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--salong-ink)}
 .refresh:hover,.refresh:focus-visible{background:rgba(255,255,255,.26);outline:none}
 /* Mens ↻ jobber, er knappen låst og symbolet snurrer */
@@ -67,7 +67,7 @@ select.day{padding-right:28px;background:var(--card);-webkit-appearance:menulist
 /* Søk og filter */
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px}
 .controls .search{grid-column:1/-1}
-.ctl{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;min-width:0}
+.ctl{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;min-width:0;font-size:16px}
 input.ctl{-webkit-appearance:none;appearance:none}
 /* Filter som ikke står på «alle» er lyseblå, så du ser at noe fortsatt er valgt */
 .ctl.on{background:var(--chip);color:var(--chip-ink);border-color:var(--chip-line);font-weight:600}
@@ -158,9 +158,9 @@ input.ctl{-webkit-appearance:none;appearance:none}
 .film h3 .tmore,.plot .tmore{background:none;padding:0;font-size:.8rem;font-weight:500;vertical-align:0}
 .stub small .tmore{font-size:.6rem;padding:0 5px;margin-left:4px;vertical-align:0;background:var(--card);opacity:1}
 .film h3 a{text-decoration:underline dotted var(--faint);text-decoration-thickness:1px;text-underline-offset:3px}
-.facts{color:var(--muted);font-size:.84rem;margin-top:3px}
+.facts{color:var(--muted);font-size:13px;margin-top:3px}
 .facts span+span::before{content:", "}
-.orig{color:var(--faint);font-size:.8rem;margin-top:2px;font-style:italic}
+.orig{color:var(--faint);font-size:13px;margin-top:2px;font-style:italic}
 .ends{display:inline-block;margin-top:5px;background:var(--chip);color:var(--chip-ink);border:1px solid var(--chip-line);border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
 .shows{display:flex;flex-wrap:wrap;gap:4px}
 /* Billett: tidspunkt med perforert kant */

@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15p
 @media (min-width:760px) and (prefers-color-scheme:dark){body{background:#080B10}}
 h1{font-size:1.75rem;line-height:1.15;margin:4px 0 4px;letter-spacing:-.01em}
 .lead{color:var(--muted);font-size:.9rem;margin:0 0 10px}
-.info{font-size:.92rem;margin:2px 0 6px;color:var(--ink);max-width:62em}
+.info{font-size:13.6px;margin:2px 0 6px;color:var(--ink);max-width:62em}
 .info a{color:var(--accent)}
 /* Grønt toppfelt i samme farge som Lierelva-kortet på Mine sider */
 header.top{background:#1F4433;border-top:4px solid #5DBB86;color:#fff;margin:0 0 12px;padding:16px 16px 14px;border-radius:14px}
@@ -46,7 +46,7 @@ header.top{position:relative}
 .btop h1{flex:1 1 auto;min-width:0}
 /* ↻-knappen til venstre for status. En lang linje brytes mellom teksten og dato/klokkeslett (.nw), aldri inni dem, og kuttes aldri */
 header.top .meta{display:flex;align-items:center;gap:8px;margin:0 0 4px}
-header.top .meta .lead{flex:1 1 auto;min-width:0;font-size:.8rem;line-height:1.4}
+header.top .meta .lead{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.4}
 header.top .meta .lead .sl{display:block}
 header.top .meta .lead .nw{white-space:nowrap}
 .refresh{flex:none;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:2px 9px;font:600 1.15rem/1.3 var(--body);cursor:pointer;color:#fff}
@@ -93,7 +93,7 @@ header.top .gearpanel p.ok{color:var(--ink)}
 h2{font-size:1.3rem;margin:34px 0 4px;letter-spacing:-.01em}
 /* Seksjoner som kan lukkes: trykk på overskriften. Sesong er åpen, de andre lukket når siden åpnes */
 section.fold{border-top:2px solid var(--line);margin-top:22px;scroll-margin-top:var(--navh,48px)}
-section.fold>h2{display:flex;align-items:center;gap:12px;margin:0 -16px;padding:14px 16px 8px;font-size:clamp(1.45rem,1.05rem + 2vw,2.1rem);line-height:1.15;letter-spacing:-.01em;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--sheet)}
+section.fold>h2{display:flex;align-items:center;gap:12px;margin:0 -16px;padding:14px 16px 8px;font-size:18.5px;line-height:1.15;letter-spacing:-.01em;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--sheet)}
 section.fold>h2::after{content:"›";order:3;flex:none;margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--accent);display:grid;place-items:center;font-size:1.6rem;font-weight:700;line-height:1;transform:rotate(90deg);transition:transform .2s}
 section.fold.shut>h2::after{transform:none}
 /* Åpen seksjon: overskriften blir hengende under menyen, så den alltid kan lukkes med ett trykk */
@@ -120,7 +120,7 @@ nav a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.88rem;
 .seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
-select{font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);background:var(--chip);border:0;border-radius:999px;padding:6px 12px}
+select{font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--chip);border:0;border-radius:999px;padding:6px 12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:700px){.grid2{grid-template-columns:1fr}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
@@ -183,7 +183,7 @@ input[type=search]{font:inherit;font-size:.95rem;color:var(--ink);background:var
 @media (max-width:700px){.flt{grid-template-columns:1fr 1fr}}
 /* Eget ×-felt i søkefeltene: iPhone viser bare sin egen × mens du skriver, så den forsvant etter at et navn var valgt */
 .sw{position:relative;display:block;min-width:0}
-.sw input{width:100%;box-sizing:border-box;padding-right:40px}
+.sw input{width:100%;box-sizing:border-box;padding-right:40px;font-size:16px}
 .sw input{-webkit-appearance:none;appearance:none;border:1.5px solid var(--faint);padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%;background-size:16px}
 .sx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--faint);font:inherit;font-size:1.25rem;line-height:1;cursor:pointer;padding:0}
 .sx:hover{color:var(--ink)}
