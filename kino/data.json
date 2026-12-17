@@ -1,20 +1,77 @@
 {
- "updated": "2026-12-16T17:20:00+01:00",
+ "updated": "2026-12-17T12:56:13+01:00",
  "cinema": "Drammen kino",
  "source": "https://www.nfkino.no/kino/drammen-kino?city=drammen",
  "changes": {
-  "at": "2026-12-16T17:20:00+01:00",
-  "since": "2026-12-16T02:36:00+01:00",
+  "at": "2026-12-17T12:56:13+01:00",
+  "since": "2026-12-16T17:20:00+01:00",
   "newFilms": [],
-  "newShows": [],
+  "newShows": [
+   {
+    "title": "Avengers: Doomsday",
+    "n": 1,
+    "days": [
+     "2026-12-31"
+    ]
+   },
+   {
+    "title": "Dune: Part Three",
+    "n": 1,
+    "days": [
+     "2026-12-31"
+    ]
+   },
+   {
+    "title": "ViQueens",
+    "n": 1,
+    "days": [
+     "2026-12-31"
+    ]
+   },
+   {
+    "title": "Wicker",
+    "n": 1,
+    "days": [
+     "2026-12-31"
+    ]
+   },
+   {
+    "title": "Bukkene Bruse drar til Syden",
+    "n": 2,
+    "days": [
+     "2026-12-31"
+    ]
+   },
+   {
+    "title": "Angry Birds 3",
+    "n": 1,
+    "days": [
+     "2026-12-31"
+    ]
+   },
+   {
+    "title": "Jumanji: Open World",
+    "n": 1,
+    "days": [
+     "2026-12-31"
+    ]
+   },
+   {
+    "title": "I Play Rocky",
+    "n": 1,
+    "days": [
+     "2026-12-31"
+    ]
+   }
+  ],
   "scores": [
    {
     "title": "Avengers: Doomsday",
     "diffs": [
      [
       "Kritikere",
-      51,
-      50
+      50,
+      44
      ]
     ]
    },
@@ -22,19 +79,19 @@
     "title": "Dune: Part Three",
     "diffs": [
      [
-      "Kritikere",
-      79,
-      78
+      "IMDb",
+      null,
+      8.0
      ]
     ]
    },
    {
-    "title": "Velkommen til familien",
+    "title": "Violent Night 2",
     "diffs": [
      [
-      "IMDb",
-      7.2,
-      7.1
+      "Publikum",
+      82,
+      81
      ]
     ]
    }
@@ -51,58 +108,6 @@
    "age": "12 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-410318-1000036870.jpg?itok=ia9Eqvn5",
    "shows": [
-    {
-     "d": "2026-12-16",
-     "t": "17:30",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/af1508e5-20e7-481b-ba98-3e559c581197",
-     "avail": null
-    },
-    {
-     "d": "2026-12-16",
-     "t": "19:00",
-     "room": "Sal 2",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/d39acb5c-0c11-4e4a-958b-f728a1af7ac8",
-     "avail": null
-    },
-    {
-     "d": "2026-12-16",
-     "t": "19:30",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/e2f70118-d26d-491b-b653-84e3be4cd116",
-     "avail": null
-    },
-    {
-     "d": "2026-12-16",
-     "t": "20:00",
-     "room": "Sal 1",
-     "tags": [
-      "Norsk tekst",
-      "Infinity Vision"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/c09a7b36-e1a3-4627-a9c5-6c56a9c33ead",
-     "avail": null
-    },
-    {
-     "d": "2026-12-17",
-     "t": "12:00",
-     "room": "Sal 6",
-     "tags": [
-      "Norsk tekst",
-      "Babykino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/e0aa268f-3bd6-4591-931b-8550441545c1",
-     "avail": "many"
-    },
     {
      "d": "2026-12-17",
      "t": "13:00",
@@ -123,7 +128,7 @@
       "Infinity Vision"
      ],
      "url": "https://www.nfkino.no/screening/2605/a623a3b6-772f-405e-a72f-990acd024d22",
-     "avail": "many"
+     "avail": "few"
     },
     {
      "d": "2026-12-17",
@@ -143,7 +148,7 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/63565802-1259-46ce-87cc-51a715256e43",
-     "avail": "many"
+     "avail": "few"
     },
     {
      "d": "2026-12-17",
@@ -154,7 +159,7 @@
       "Infinity Vision"
      ],
      "url": "https://www.nfkino.no/screening/2605/7e2ea223-3462-4dca-81f8-77366223fa64",
-     "avail": "few"
+     "avail": null
     },
     {
      "d": "2026-12-17",
@@ -246,7 +251,7 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/d01024a0-dd94-4408-9632-758018ae775f",
-     "avail": "many"
+     "avail": "few"
     },
     {
      "d": "2026-12-18",
@@ -865,6 +870,17 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/4d48c26c-6398-40e5-acb6-35aaca939ec8",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "13:30",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tekst",
+      "Infinity Vision"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/a0689f90-45cc-4314-a292-1536bbf6d7f7",
+     "avail": "many"
     }
    ],
    "lastAny": "2027-01-03",
@@ -895,8 +911,8 @@
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/avengers_doomsday",
-    "critics": 50,
-    "criticsCount": 138,
+    "critics": 44,
+    "criticsCount": 198,
     "audience": null,
     "audienceCount": "0 Verified Ratings"
    }
@@ -909,17 +925,6 @@
    "age": "12 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001531-1000035135.jpg?itok=BxIsbqfJ",
    "shows": [
-    {
-     "d": "2026-12-16",
-     "t": "20:20",
-     "room": "Sal 4",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/c0fc80aa-1ea2-4a25-89e3-a84278d14ad9",
-     "avail": "many"
-    },
     {
      "d": "2026-12-17",
      "t": "13:45",
@@ -1139,7 +1144,7 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/af4c1255-f166-42a5-b61b-70190edf8641",
-     "avail": "many"
+     "avail": "few"
     },
     {
      "d": "2026-12-20",
@@ -1558,6 +1563,17 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/3d50cbf2-60f0-4e37-a8c9-71cce47d1176",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "13:50",
+     "room": "Sal 4",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/2486a34f-8647-433a-8ea9-7eb0120c8bea",
+     "avail": "many"
     }
    ],
    "lastAny": "2027-01-03",
@@ -1583,91 +1599,250 @@
    "premiere": "16 desember",
    "imdb": {
     "id": "tt31378509",
-    "rating": null,
-    "votes": null
+    "rating": 8.0,
+    "votes": 12164
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/dune_part_three",
     "critics": 78,
-    "criticsCount": 208,
+    "criticsCount": 246,
     "audience": null,
-    "audienceCount": "Fewer than 50 Verified Ratings"
+    "audienceCount": "250+ Verified Ratings"
    }
   },
   {
-   "id": "wild-horse-nine",
-   "title": "Wild Horse Nine",
-   "url": "https://www.nfkino.no/film/wild-horse-nine?city=drammen",
-   "len": 116,
-   "age": "15 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2026-10/gmnt-e9ae32721e-176680-vst-6adb411219e8f.jpeg?itok=97jh9K3u",
+   "id": "hunger-games-sunrise-reaping",
+   "title": "The Hunger Games: Sunrise on the Reaping",
+   "url": "https://www.nfkino.no/film/hunger-games-sunrise-reaping?city=drammen",
+   "len": 158,
+   "age": "12 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001535-1000036416.jpg?itok=_YPJs-6E",
    "shows": [
     {
-     "d": "2026-12-16",
-     "t": "21:00",
-     "room": "Sal 3",
+     "d": "2026-12-17",
+     "t": "14:00",
+     "room": "Sal 5",
      "tags": [
-      "Norsk tekst",
-      "Kinoklubb"
+      "Eng. tale",
+      "Norsk tekst"
      ],
-     "url": "https://www.nfkino.no/screening/2605/d3bd72e0-403f-4db7-aad0-d4a04192af13",
+     "url": "https://www.nfkino.no/screening/2605/1a6c8a48-dbbe-496f-93cb-3d9aff712524",
      "avail": "many"
     },
     {
-     "d": "2026-12-20",
-     "t": "21:00",
-     "room": "Sal 5",
+     "d": "2026-12-21",
+     "t": "16:30",
+     "room": "Sal 3",
      "tags": [
-      "Norsk tekst",
-      "Kinoklubb"
+      "Eng. tale",
+      "Norsk tekst"
      ],
-     "url": "https://www.nfkino.no/screening/2605/21455896-de10-4e03-bb72-b43b8cbd101b",
+     "url": "https://www.nfkino.no/screening/2605/2d2285ff-4c8d-49a7-8567-0592cba3135b",
      "avail": "many"
     },
     {
      "d": "2026-12-22",
-     "t": "20:40",
-     "room": "Sal 2",
+     "t": "20:00",
+     "room": "Sal 3",
      "tags": [
-      "Norsk tekst",
-      "Kinoklubb"
+      "Eng. tale",
+      "Norsk tekst"
      ],
-     "url": "https://www.nfkino.no/screening/2605/99da0608-ff36-4a77-8e45-663cf196192b",
+     "url": "https://www.nfkino.no/screening/2605/a1505c4e-d95c-4bef-a642-e1f6b279d84b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "20:20",
+     "room": "Sal 3",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/42c6bd25-9a75-4ac8-8090-84406f3332fc",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "16:40",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/2525e56a-0a3d-4e0e-b419-ced8f0cb86cb",
      "avail": "many"
     }
    ],
-   "lastAny": "2026-12-22",
+   "lastAny": "2027-01-01",
+   "endsSoon": null,
+   "genre": [
+    "Action",
+    "Adventure"
+   ],
+   "orig": "The Hunger Games: Sunrise on the Reaping",
+   "director": "Francis Lawrence",
+   "actors": [
+    "Kieran Culkin",
+    "Ralph Fiennes",
+    "Elle Fanning",
+    "Glenn Close",
+    "Ben Wang",
+    "Mckenna Grace"
+   ],
+   "lang": "EN",
+   "about": "HUNGER GAMES er tilbake på arenaen, der den unge Haymitch er valgt ut som Distrikt 12s deltaker til den andre Quarter Quell.",
+   "plot": "SUNRISE ON THE REAPING er den nyeste forhistorien i Hunger Games-sagaen, og utspiller seg 24 år før hendelsene i Katniss Everdeens originale trilogi, noe som plasserer den omtrent fire tiår etter den siste fortellingen The Hunger Games: The Ballad of Songbirds & Snakes. Historien dreier seg om det skjebnesvangre året da Haymitch Abernathy, Katniss' og Peetas fremtidige mentor, blir valgt ut til å delta i den andre Quarter Quell, en begivenhet som drastisk endrer spillereglene for dødslekene. I motsetning til de vanlige to tributtene per distrikt skal hvert distrikt i stedet sende fire, noe som resulterer i 48 deltakere i arenaen – det største antallet i Panems historie, dobbelt så mange ofre og en enda lavere sjanse for overlevelse.",
+   "premiere": "18 november",
+   "imdb": {
+    "id": "tt32558705",
+    "rating": 7.4,
+    "votes": 69252
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/the_hunger_games_sunrise_on_the_reaping",
+    "critics": 66,
+    "criticsCount": 238,
+    "audience": 94,
+    "audienceCount": "5,000+ Verified Ratings"
+   }
+  },
+  {
+   "id": "asterix-kongeriket-nubia",
+   "title": "Asterix: Kongeriket Nubia",
+   "url": "https://www.nfkino.no/film/asterix-kongeriket-nubia?city=drammen",
+   "len": 86,
+   "age": "Alle",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002810-1000030870.jpg?itok=k0Z9VKYr",
+   "shows": [
+    {
+     "d": "2026-12-17",
+     "t": "14:15",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/f6d95f97-f27c-4244-b54b-fa620dd93d83",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "13:50",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6bc9698c-a135-4f07-acba-4ba2d0027a18",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "11:25",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/26352b9a-f78d-4452-b7ce-22a1eaebe818",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-23",
+   "endsSoon": null,
+   "genre": [
+    "Animation",
+    "Familiefilm"
+   ],
+   "orig": "Astérix: Le Royaume de Nubie",
+   "director": "Alexandre Heboyan",
+   "actors": [
+    "Christian Clavier",
+    "Don Brown",
+    "François De Brauer"
+   ],
+   "lang": "FR",
+   "about": null,
+   "plot": null,
+   "premiere": "4 desember",
+   "imdb": {
+    "id": "tt32243339",
+    "rating": 6.5,
+    "votes": 380
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/asterix_the_secret_of_the_magic_potion",
+    "critics": 65,
+    "criticsCount": 20,
+    "audience": 70,
+    "audienceCount": "100+ Ratings"
+   }
+  },
+  {
+   "id": "velkommen-til-familien",
+   "title": "Velkommen til familien",
+   "url": "https://www.nfkino.no/film/velkommen-til-familien?city=drammen",
+   "len": 95,
+   "age": "9 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002109-1000036116.jpg?itok=6MQaU7b_",
+   "shows": [
+    {
+     "d": "2026-12-17",
+     "t": "14:45",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/918e7b76-390a-4ca3-89d7-2fde5ccad5a0",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "17:45",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/df1b26ec-3cf1-42c2-b3a4-3743904ee8bc",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "21:10",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/01480295-a430-4b57-8e1d-7c28a84abba1",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-23",
    "endsSoon": null,
    "genre": [
     "Drama",
-    "Sort komedie"
+    "Komedie"
    ],
-   "orig": "Wild Horse Nine",
-   "director": "Martin McDonagh",
+   "orig": "Small talk",
+   "director": "Even Hafnor",
    "actors": [
-    "John Malkovich",
-    "Sam Rockwell",
-    "Tom Waits",
-    "Parker Posey",
-    "Steve Buscemi",
-    "Ailín Salas"
+    "Inga Ibsdotter Lilleaas",
+    "Steffen Holta"
    ],
    "lang": null,
-   "about": "Wild Horse Nine er en film av Oscar-vinner Martin McDonagh (The Banshees of Inisherin, Three Billboards Outside Ebbing, Missouri).",
-   "plot": "Kort tid før statskuppet i Chile i 1973 blir CIA-agentene Chris (Malkovich) og Lee (Rockwell) sendt fra Santiago til Påskeøya. De mangeårige partnerne terger hverandre både med sine mørke fortider og med nye konspirasjonsteorier, mens Chris knytter bekjentskap med et par opprørske studenter (di Giralamo og Salas), noe som kan snu hele turen på hodet.",
-   "premiere": "4 desember",
+   "about": "Oscar-nominerte Inga Ibsdotter Lilleaas inviterer til julens klammeste og morsomste familieselskap.",
+   "plot": "Oscar-nominerte Inga Ibsdotter Lilleaas inviterer til julens klammeste og morsomste familieselskap. I «Velkommen til familien» spiller hun Elisabeth, som bor med kjæresten Espen og jobber som psykolog. Denne julen skal Elisabeth endelig få møte Espens familie i hans hjemby Kristiansand. Hun har selv en litt trøblete familiebakgrunn, og håper at den potensielle svigerfamilien vil være hjertelig og nær. Men det er ikke familien Dvergsnes. Tvert imot er de utelukkende i stand til å småprate om praktiske ting, og de unngår for enhver pris alle temaer som har med følelser å gjøre. På julekvelden begynner familiens bestemor å oppføre seg rart. Og når ingen vil snakke om eller ta tak i det begynner Elisabeth å lure på hvem hun egentlig er sammen med. Filmen er regissert av Even Hafnor og er basert på hans egen Gullstol-vinnende kortfilm «Small Talk». Den har også vært spilt årlig som et teaterstykke i hans hjemby Kristiansand. Foruten Lilleaas er det kun amatørskuespillere i filmen, blant dem Hafnors egne foreldre.",
+   "premiere": "13 november",
    "imdb": {
-    "id": "tt15799564",
-    "rating": 8.1,
-    "votes": 36425
+    "id": "tt39383793",
+    "rating": 7.1,
+    "votes": 19
    },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/wild_horse_nine",
-    "critics": 93,
-    "criticsCount": 286,
-    "audience": 92,
-    "audienceCount": "1,000+ Verified Ratings"
-   }
+   "rt": null
   },
   {
    "id": "julenissens-verksted",
@@ -1677,30 +1852,6 @@
    "age": "Alle",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-1071483-1000036012.jpg?itok=vlAcyWmt",
    "shows": [
-    {
-     "d": "2026-12-17",
-     "t": "11:30",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/8dd6a967-7864-4b64-bfbd-2d525a8fc5b1",
-     "avail": "few"
-    },
-    {
-     "d": "2026-12-17",
-     "t": "12:00",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst",
-      "Babykino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/28e9cdda-a76f-4854-a526-c75a95073122",
-     "avail": "many"
-    },
     {
      "d": "2026-12-17",
      "t": "15:20",
@@ -2066,240 +2217,6 @@
    "rt": null
   },
   {
-   "id": "hunger-games-sunrise-reaping",
-   "title": "The Hunger Games: Sunrise on the Reaping",
-   "url": "https://www.nfkino.no/film/hunger-games-sunrise-reaping?city=drammen",
-   "len": 158,
-   "age": "12 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001535-1000036416.jpg?itok=_YPJs-6E",
-   "shows": [
-    {
-     "d": "2026-12-17",
-     "t": "14:00",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/1a6c8a48-dbbe-496f-93cb-3d9aff712524",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-21",
-     "t": "16:30",
-     "room": "Sal 3",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/2d2285ff-4c8d-49a7-8567-0592cba3135b",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-22",
-     "t": "20:00",
-     "room": "Sal 3",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/a1505c4e-d95c-4bef-a642-e1f6b279d84b",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-23",
-     "t": "20:20",
-     "room": "Sal 3",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/42c6bd25-9a75-4ac8-8090-84406f3332fc",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-25",
-     "t": "16:40",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/2525e56a-0a3d-4e0e-b419-ced8f0cb86cb",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2027-01-01",
-   "endsSoon": null,
-   "genre": [
-    "Action",
-    "Adventure"
-   ],
-   "orig": "The Hunger Games: Sunrise on the Reaping",
-   "director": "Francis Lawrence",
-   "actors": [
-    "Kieran Culkin",
-    "Ralph Fiennes",
-    "Elle Fanning",
-    "Glenn Close",
-    "Ben Wang",
-    "Mckenna Grace"
-   ],
-   "lang": "EN",
-   "about": "HUNGER GAMES er tilbake på arenaen, der den unge Haymitch er valgt ut som Distrikt 12s deltaker til den andre Quarter Quell.",
-   "plot": "SUNRISE ON THE REAPING er den nyeste forhistorien i Hunger Games-sagaen, og utspiller seg 24 år før hendelsene i Katniss Everdeens originale trilogi, noe som plasserer den omtrent fire tiår etter den siste fortellingen The Hunger Games: The Ballad of Songbirds & Snakes. Historien dreier seg om det skjebnesvangre året da Haymitch Abernathy, Katniss' og Peetas fremtidige mentor, blir valgt ut til å delta i den andre Quarter Quell, en begivenhet som drastisk endrer spillereglene for dødslekene. I motsetning til de vanlige to tributtene per distrikt skal hvert distrikt i stedet sende fire, noe som resulterer i 48 deltakere i arenaen – det største antallet i Panems historie, dobbelt så mange ofre og en enda lavere sjanse for overlevelse.",
-   "premiere": "18 november",
-   "imdb": {
-    "id": "tt32558705",
-    "rating": 7.4,
-    "votes": 68348
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/the_hunger_games_sunrise_on_the_reaping",
-    "critics": 66,
-    "criticsCount": 237,
-    "audience": 94,
-    "audienceCount": "5,000+ Verified Ratings"
-   }
-  },
-  {
-   "id": "asterix-kongeriket-nubia",
-   "title": "Asterix: Kongeriket Nubia",
-   "url": "https://www.nfkino.no/film/asterix-kongeriket-nubia?city=drammen",
-   "len": 86,
-   "age": "Alle",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002810-1000030870.jpg?itok=k0Z9VKYr",
-   "shows": [
-    {
-     "d": "2026-12-17",
-     "t": "14:15",
-     "room": "Sal 2",
-     "tags": [
-      "Norsk tale",
-      "Barnefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/f6d95f97-f27c-4244-b54b-fa620dd93d83",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-22",
-     "t": "13:50",
-     "room": "Sal 2",
-     "tags": [
-      "Norsk tale",
-      "Barnefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/6bc9698c-a135-4f07-acba-4ba2d0027a18",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-23",
-     "t": "11:25",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tale",
-      "Barnefilm"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/26352b9a-f78d-4452-b7ce-22a1eaebe818",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-23",
-   "endsSoon": null,
-   "genre": [
-    "Animation",
-    "Familiefilm"
-   ],
-   "orig": "Astérix: Le Royaume de Nubie",
-   "director": "Alexandre Heboyan",
-   "actors": [
-    "Christian Clavier",
-    "Don Brown",
-    "François De Brauer"
-   ],
-   "lang": "FR",
-   "about": null,
-   "plot": null,
-   "premiere": "4 desember",
-   "imdb": {
-    "id": "tt32243339",
-    "rating": 6.5,
-    "votes": 368
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/asterix_the_secret_of_the_magic_potion",
-    "critics": 65,
-    "criticsCount": 20,
-    "audience": 70,
-    "audienceCount": "100+ Ratings"
-   }
-  },
-  {
-   "id": "velkommen-til-familien",
-   "title": "Velkommen til familien",
-   "url": "https://www.nfkino.no/film/velkommen-til-familien?city=drammen",
-   "len": 95,
-   "age": "9 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002109-1000036116.jpg?itok=6MQaU7b_",
-   "shows": [
-    {
-     "d": "2026-12-17",
-     "t": "14:45",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/918e7b76-390a-4ca3-89d7-2fde5ccad5a0",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-22",
-     "t": "17:45",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/df1b26ec-3cf1-42c2-b3a4-3743904ee8bc",
-     "avail": "many"
-    },
-    {
-     "d": "2026-12-23",
-     "t": "21:10",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/01480295-a430-4b57-8e1d-7c28a84abba1",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2026-12-23",
-   "endsSoon": null,
-   "genre": [
-    "Drama",
-    "Komedie"
-   ],
-   "orig": "Small talk",
-   "director": "Even Hafnor",
-   "actors": [
-    "Inga Ibsdotter Lilleaas",
-    "Steffen Holta"
-   ],
-   "lang": null,
-   "about": "Oscar-nominerte Inga Ibsdotter Lilleaas inviterer til julens klammeste og morsomste familieselskap.",
-   "plot": "Oscar-nominerte Inga Ibsdotter Lilleaas inviterer til julens klammeste og morsomste familieselskap. I «Velkommen til familien» spiller hun Elisabeth, som bor med kjæresten Espen og jobber som psykolog. Denne julen skal Elisabeth endelig få møte Espens familie i hans hjemby Kristiansand. Hun har selv en litt trøblete familiebakgrunn, og håper at den potensielle svigerfamilien vil være hjertelig og nær. Men det er ikke familien Dvergsnes. Tvert imot er de utelukkende i stand til å småprate om praktiske ting, og de unngår for enhver pris alle temaer som har med følelser å gjøre. På julekvelden begynner familiens bestemor å oppføre seg rart. Og når ingen vil snakke om eller ta tak i det begynner Elisabeth å lure på hvem hun egentlig er sammen med. Filmen er regissert av Even Hafnor og er basert på hans egen Gullstol-vinnende kortfilm «Small Talk». Den har også vært spilt årlig som et teaterstykke i hans hjemby Kristiansand. Foruten Lilleaas er det kun amatørskuespillere i filmen, blant dem Hafnors egne foreldre.",
-   "premiere": "13 november",
-   "imdb": {
-    "id": "tt39383793",
-    "rating": 7.1,
-    "votes": 19
-   },
-   "rt": null
-  },
-  {
    "id": "pensjonskuppet",
    "title": "Pensjonskuppet",
    "url": "https://www.nfkino.no/film/pensjonskuppet?city=drammen",
@@ -2365,7 +2282,7 @@
    "imdb": {
     "id": "tt39453840",
     "rating": 7.1,
-    "votes": 176
+    "votes": 177
    },
    "rt": null
   },
@@ -2479,7 +2396,7 @@
    "imdb": {
     "id": "tt38773219",
     "rating": 7.2,
-    "votes": 23583
+    "votes": 23898
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/ebenezer_2026",
@@ -2575,13 +2492,13 @@
    "imdb": {
     "id": "tt32432428",
     "rating": 6.4,
-    "votes": 4876
+    "votes": 5070
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/violent_night_2",
     "critics": 42,
-    "criticsCount": 110,
-    "audience": 82,
+    "criticsCount": 112,
+    "audience": 81,
     "audienceCount": "250+ Verified Ratings"
    }
   },
@@ -2628,7 +2545,7 @@
     }
    ],
    "lastAny": "2026-12-20",
-   "endsSoon": null,
+   "endsSoon": "2026-12-20",
    "genre": [
     "Animation",
     "Children's Movie"
@@ -2734,7 +2651,7 @@
    "imdb": {
     "id": "tt38077943",
     "rating": 6.6,
-    "votes": 6070
+    "votes": 6160
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/hexed_2026",
@@ -2921,6 +2838,18 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/7e7dc995-c01c-4c35-af56-7fb898b3bb08",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "11:50",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6973f6c4-3863-4194-8b5a-398443751624",
+     "avail": "many"
     }
    ],
    "lastAny": "2027-01-03",
@@ -3026,7 +2955,7 @@
    "imdb": {
     "id": "tt2321555",
     "rating": 6.5,
-    "votes": 3123
+    "votes": 3138
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/the_cat_in_the_hat",
@@ -3057,7 +2986,7 @@
     }
    ],
    "lastAny": "2026-12-20",
-   "endsSoon": null,
+   "endsSoon": "2026-12-20",
    "genre": [
     "Drama",
     "Familiefilm"
@@ -3166,6 +3095,17 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/f4c4789c-3f66-46fb-acb8-1f2eb1d0d01f",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "11:35",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/86c5ad95-b04a-420b-8d3a-0a1e65c46c2e",
+     "avail": "many"
     }
    ],
    "lastAny": "2027-01-07",
@@ -3190,7 +3130,7 @@
    "imdb": {
     "id": "tt29611136",
     "rating": 7.2,
-    "votes": 19050
+    "votes": 19246
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/wicker",
@@ -3221,7 +3161,7 @@
     }
    ],
    "lastAny": "2026-12-20",
-   "endsSoon": null,
+   "endsSoon": "2026-12-20",
    "genre": [
     "Komedie",
     "Romantikk"
@@ -3243,7 +3183,7 @@
    "imdb": {
     "id": "tt0457939",
     "rating": 7.0,
-    "votes": 377175
+    "votes": 377443
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/the_holiday",
@@ -3251,6 +3191,70 @@
     "criticsCount": 164,
     "audience": 80,
     "audienceCount": "250,000+ Ratings"
+   }
+  },
+  {
+   "id": "wild-horse-nine",
+   "title": "Wild Horse Nine",
+   "url": "https://www.nfkino.no/film/wild-horse-nine?city=drammen",
+   "len": 116,
+   "age": "15 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/media-images/2026-10/gmnt-e9ae32721e-176680-vst-6adb411219e8f.jpeg?itok=97jh9K3u",
+   "shows": [
+    {
+     "d": "2026-12-20",
+     "t": "21:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/21455896-de10-4e03-bb72-b43b8cbd101b",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "20:40",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/99da0608-ff36-4a77-8e45-663cf196192b",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2026-12-22",
+   "endsSoon": null,
+   "genre": [
+    "Drama",
+    "Sort komedie"
+   ],
+   "orig": "Wild Horse Nine",
+   "director": "Martin McDonagh",
+   "actors": [
+    "John Malkovich",
+    "Sam Rockwell",
+    "Tom Waits",
+    "Parker Posey",
+    "Steve Buscemi",
+    "Ailín Salas"
+   ],
+   "lang": null,
+   "about": "Wild Horse Nine er en film av Oscar-vinner Martin McDonagh (The Banshees of Inisherin, Three Billboards Outside Ebbing, Missouri).",
+   "plot": "Kort tid før statskuppet i Chile i 1973 blir CIA-agentene Chris (Malkovich) og Lee (Rockwell) sendt fra Santiago til Påskeøya. De mangeårige partnerne terger hverandre både med sine mørke fortider og med nye konspirasjonsteorier, mens Chris knytter bekjentskap med et par opprørske studenter (di Giralamo og Salas), noe som kan snu hele turen på hodet.",
+   "premiere": "4 desember",
+   "imdb": {
+    "id": "tt15799564",
+    "rating": 8.1,
+    "votes": 36631
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/wild_horse_nine",
+    "critics": 93,
+    "criticsCount": 286,
+    "audience": 92,
+    "audienceCount": "1,000+ Verified Ratings"
    }
   },
   {
@@ -3352,12 +3356,12 @@
    "imdb": {
     "id": "tt45368240",
     "rating": 8.6,
-    "votes": 91606
+    "votes": 92765
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/you_can_see_everything",
     "critics": 97,
-    "criticsCount": 292,
+    "criticsCount": 293,
     "audience": 95,
     "audienceCount": "2,500+ Verified Ratings"
    }
@@ -3404,7 +3408,7 @@
    "imdb": {
     "id": "tt9601292",
     "rating": 4.8,
-    "votes": 3583
+    "votes": 3603
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/the_fix_2026",
@@ -3619,6 +3623,28 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/085816e3-e0a9-4c3b-9d1b-b03532fcad6d",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "11:30",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/9c00fe28-de7f-4e6e-9f1f-b1c3ca840be0",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "14:00",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/111caab8-1405-4d48-8e83-f3ca866896bf",
+     "avail": "many"
     }
    ],
    "lastAny": "2027-01-03",
@@ -3741,6 +3767,18 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/e7dc2f04-81f4-4d94-a2fa-f80b164495d2",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "11:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst",
+      "Barnefilm"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/5d612c4d-e674-4a23-ace4-ab5520aa2317",
+     "avail": "many"
     }
    ],
    "lastAny": "2027-01-03",
@@ -3862,6 +3900,16 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/62a94fab-89c2-4639-bedd-e47412d25656",
+     "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "14:00",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/44b249fc-bb60-422d-99a0-b63b7b4daecc",
      "avail": "many"
     }
    ],
@@ -4026,6 +4074,18 @@
      ],
      "url": "https://www.nfkino.no/screening/2605/3b681bf1-a441-4d67-979e-a75437408314",
      "avail": "many"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "14:00",
+     "room": "Sal 6",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Kinoklubb"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/9b357525-e85d-4072-a52c-2c0b1d02e34c",
+     "avail": "many"
     }
    ],
    "lastAny": "2027-01-07",
@@ -4051,7 +4111,7 @@
    "imdb": {
     "id": "tt11995650",
     "rating": 8.2,
-    "votes": 21441
+    "votes": 22837
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/i_play_rocky",
@@ -4170,7 +4230,7 @@
    "imdb": {
     "id": "tt32888226",
     "rating": 7.2,
-    "votes": 3258
+    "votes": 3296
    },
    "rt": null
   },
@@ -4247,12 +4307,12 @@
    "imdb": {
     "id": "tt37304295",
     "rating": 7.3,
-    "votes": 7272
+    "votes": 7346
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/fatherland_2026",
     "critics": 93,
-    "criticsCount": 157,
+    "criticsCount": 158,
     "audience": 80,
     "audienceCount": "100+ Ratings"
    }
