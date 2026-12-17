@@ -81,7 +81,6 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sec:not(.open)>.sh::after{transform:rotate(-45deg)}
 .sec:not(.open)>.sb{display:none}
 .sec{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
-h3.sh.sub{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px;color:var(--ink)}
 .sh:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px;border-radius:4px}
 
 /* Seriekort */
@@ -187,7 +186,11 @@ h3.sh.sub{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:16px 0 8px;c
 .maptip b{color:var(--ink)}
 .chart .br .bb i{background:var(--bar)}
 .sec.sub{margin-left:4px;padding-left:12px;border-left:3px solid var(--line)}
-.sec.sub>.sh{font-weight:700;font-size:clamp(1rem,3.4vw,1.2rem);margin:12px 0 8px}
+.sec.sub>.sh{font-weight:500;font-size:16px;line-height:1.15;margin:10px 0 6px}
+/* Hovedgruppene har strek over seg (likt på alle sidene) */
+#view .sec:not(.sub){border-top:2px solid var(--line);margin-top:12px}
+#view .sec:not(.sub):first-of-type{border-top:0;margin-top:0}
+#view .sec:not(.sub)>h2.sh{margin-top:14px}
 .lrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line);cursor:pointer}
 .lrow:hover{background:var(--hl,rgba(120,140,200,.08))}
 .listhint{margin:0 0 8px;font-size:.8rem;color:var(--muted)}

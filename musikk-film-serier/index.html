@@ -116,7 +116,13 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sh::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transition:transform .15s;margin:0 4px 0 auto;align-self:center;transform:rotate(45deg) translate(-2px,-2px)}
 .sec:not(.open)>.sh::after{transform:rotate(-45deg)}
 .sec:not(.open)>.sb{display:none}
-h3.sh.sub{font-weight:800;font-size:17.5px;line-height:1.15;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);color:var(--ink)}
+/* Hovedgruppe og undergruppe skal være lette å skille: hovedgruppene har strek over seg,
+   undergruppene er rykket inn med en linje til venstre og mindre, ikke fet skrift (likt på alle sidene) */
+#view .sec:not(.sub){border-top:2px solid var(--line);margin-top:12px}
+#view .sec:not(.sub):first-of-type{border-top:0;margin-top:0}
+#view .sec:not(.sub)>h2.sh{margin-top:14px}
+.sec.sub{margin-left:4px;padding-left:12px;border-left:3px solid var(--line)}
+.sec.sub>.sh{font-weight:500;font-size:16px;line-height:1.15;margin:10px 0 6px;color:var(--ink)}
 .sh:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px;border-radius:4px}
 
 /* Seriekort */
@@ -835,7 +841,7 @@ const ENT = {serier:"serie", filmer:"film", låter:"låt", grupper:"gruppe"};
 const ant = (a, b, u) => (a === b ? b : a + " av " + b) + " " + (b === 1 ? (ENT[u] || u) : u);
 function sect(id, title, n, body, lvl){
   const open = !shut.has(id), H = lvl === 3 ? "h3" : "h2";
-  return `<section class="sec${open ? " open" : ""}" data-sec="${id}"><${H} class="sh${lvl === 3 ? " sub" : ""}" role="button" tabindex="0" aria-expanded="${open}">${title}${n == null ? "" : ` <small>(${n})</small>`}</${H}><div class="sb">${body}</div></section>`;
+  return `<section class="sec${lvl === 3 ? " sub" : ""}${open ? " open" : ""}" data-sec="${id}"><${H} class="sh" role="button" tabindex="0" aria-expanded="${open}">${title}${n == null ? "" : ` <small>(${n})</small>`}</${H}><div class="sb">${body}</div></section>`;
 }
 function vSerier(){
   const all = data.serier.map((s,i) => [s,i]);
