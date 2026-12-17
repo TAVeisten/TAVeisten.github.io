@@ -345,7 +345,7 @@ const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.
                 set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const DAGER = ["Mandag","Tirsdag","Onsdag","Torsdag","Fredag","Lørdag","Søndag"];
-const TJ = [["Apple TV",/apple/i],["Disney+",/disney/i],["HBO Max",/hbo/i],["Netflix",/netflix/i],["NRK",/nrk/i],["Prime Video",/prime/i],["SkyShowtime",/skyshowtime/i],["TV 2",/tv ?2/i],["Viaplay",/viaplay/i]];
+const TJ = [["Apple TV",/apple/i],["Disney+",/disney/i],["HBO Max",/hbo|(^| )max( |$)/i],["Netflix",/netflix/i],["NRK TV",/nrk/i],["Prime Video",/prime|amazon/i],["SkyShowtime",/skyshowtime/i],["TV 2 Play",/tv ?2/i],["Viaplay",/viaplay/i]];
 /* Tjenestens navn i filter og grafer: kjent navn fra TJ, ellers tjenestens eget navn (første tjeneste) */
 const tjNavn = s => { const t = TJ.find(t => t[1].test(s.tj)); return t ? t[0] : (String(s.tj || "").split(/\s*[\/,(]\s*/)[0].trim() || "Uten tjeneste"); };
 
@@ -1082,7 +1082,7 @@ function doTilVent(kind, title){
 /* Strømmetjeneste fra TVmaze, med navnet slik det står i listene; tom når TVmaze bare viser en TV-kanal fra et annet land */
 function tjFromShow(sh){
   const n = ((sh.webChannel || {}).name || "") + " | " + ((sh.network || {}).name || "");
-  const hit = [["Apple TV",/apple/i],["Disney+",/disney/i],["HBO Max",/hbo|(^| )max( |$)/i],["Netflix",/netflix/i],["NRK TV",/nrk/i],["Prime Video",/prime video|amazon/i],["SkyShowtime",/skyshowtime/i],["TV 2 Play",/tv ?2/i],["Viaplay",/viaplay/i]].find(t => t[1].test(n));
+  const hit = TJ.find(t => t[1].test(n));
   return hit ? hit[0] : "";
 }
 function doStart(i){
