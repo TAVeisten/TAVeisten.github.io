@@ -160,26 +160,27 @@ a.tvl{text-decoration:underline dotted var(--faint);text-decoration-thickness:1p
 .row[data-go]{cursor:pointer}
 /* Felles beskjedboks (likt på alle sidene, i sidens egen skrift): linje 1 navn og når siste melding kom, linje 2 oppsummeringen (ingen varsel: seriene sjekkes hver gang siden åpnes) */
 .nybox{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 12px}
-.nybox>.sh{font-size:.8rem;line-height:1.35;font-weight:700;letter-spacing:0;margin:0;padding:10px 12px 10px 14px;align-items:center;flex-wrap:wrap}
+.nybox>.sh{font-size:12.5px;line-height:1.35;font-weight:700;letter-spacing:0;margin:0;padding:10px 12px 10px 14px;align-items:center;flex-wrap:wrap}
 .nybox>.sh .nt{white-space:nowrap}
-.nybox>.sh .nwt{font-size:.8rem;font-weight:400;color:var(--muted)}
+.nybox>.sh .nwt{font-size:12.5px;font-weight:400;color:var(--muted)}
 /* Lukket: to linjer – overskriften, så merkene og den nyeste meldingen (eller «Ikke noe nytt») på én linje */
 .nybox>.sh::after{order:1}
 .nybox>.sh .nl2{order:2;flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
 .nybox>.sh .nl2 .bdg{flex:0 0 auto}
-.nybox>.sh .nlt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;font-weight:400;color:var(--muted)}
+.nybox>.sh .nlt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:400;color:var(--muted)}
 .nybox.open>.sh .nlt{display:none}
 .nybox.open>.sh .nl2:not(:has(.bdg)){display:none}
-.nybox>.sb{padding:0 10px 10px}
+.nybox>.sb{padding:0 10px 10px;font-size:12px}
+.nybox>.sb .sub,.nybox>.sb .n{font-size:inherit}
 .nybox .list{border-radius:8px}
 .nybox .row.d{grid-template-columns:3.6em minmax(0,1fr)}
 .row.f{grid-template-columns:minmax(0,1fr);cursor:pointer}
 .nyh small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
-.bdg{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 9px;align-self:center;white-space:nowrap}
+.bdg{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;align-self:center;white-space:nowrap}
 .bdg.ny{background:var(--hl);color:var(--hl-ink)}
 .bdg.feil{background:var(--err);color:var(--err-ink)}
 .bdg.warn{background:var(--warn);color:var(--warn-ink)}
-.nyh{font-size:.85rem;font-weight:700;color:var(--muted);margin:10px 0 6px}
+.nyh{font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 6px}
 .nyh.feil{color:var(--err-ink)}
 .nyh.warn{color:var(--warn-ink)}
 .row .sub{color:var(--muted);font-size:.84rem}
