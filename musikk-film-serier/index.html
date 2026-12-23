@@ -124,7 +124,15 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sec.sub>.sh{font-weight:500;font-size:16px;line-height:1.15;margin:10px 0 6px;color:var(--ink)}
 /* Inni en undergruppe er ingenting større eller fetere enn overskriften over */
 .sec.sub>.sb :is(b,strong,th,tfoot td,h3,h4,h5,.t,.v,.bv,.bt,.tag,.tt,a.tvl,.ln):not(mark){font-weight:500}
-.sec.sub>.sb :is(h3,h4){font-size:15px}
+/* Teksten blir mindre for hvert nivå og er alltid mindre enn overskriften over; løs tekst står litt innenfor overskriften (likt på alle sidene) */
+.sec:not(.nybox)>.sb{font-size:14px}
+.sec.sub>.sb{font-size:13.5px}
+.sec:not(.nybox)>.sb :is(h3:not(.sh),h4,h5,.lead,.tip,.tt,.letter,.empty){font-size:inherit}
+.sec:not(.nybox)>.sb>:is(p,.notes,.vedl){padding-left:10px}
+/* Pilen er mindre på undergruppene */
+.sec.sub>.sh::after{width:7px;height:7px;border-right-width:2px;border-bottom-width:2px;margin-right:5px}
+/* Tallet i parentes følger rett etter siste ord i overskriften og deles aldri */
+.sh .ht{min-width:0}.sh .ht small{white-space:nowrap}
 .sh:focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px;border-radius:4px}
 
 /* Seriekort */
@@ -182,7 +190,7 @@ a.tvl{text-decoration:underline dotted var(--faint);text-decoration-thickness:1p
 .bdg.ny{background:var(--hl);color:var(--hl-ink)}
 .bdg.feil{background:var(--err);color:var(--err-ink)}
 .bdg.warn{background:var(--warn);color:var(--warn-ink)}
-.nyh{font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 6px}
+.nyh{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 6px}
 .nyh.feil{color:var(--err-ink)}
 .nyh.warn{color:var(--warn-ink)}
 .row .sub{color:var(--muted);font-size:13px}
@@ -196,7 +204,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .fs{columns:3 230px;column-gap:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .fs .letter{break-after:avoid;font-weight:800;color:var(--band);margin:8px 0 2px;font-size:.95rem}
 @media (prefers-color-scheme: dark){.fs .letter{color:var(--bar)}}
-.fs .it{break-inside:avoid;padding:2px 0;font-size:.92rem}
+.fs .it{break-inside:avoid;padding:2px 0}
 .fs .it span{color:var(--muted);font-size:.8rem;margin-left:4px;white-space:nowrap}
 .fs .it .btn{padding:1px 8px;font-size:.76rem;margin-left:6px;vertical-align:1px}
 .form .seqrow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em auto;gap:6px;align-items:end}
@@ -347,7 +355,7 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
 "use strict";
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "musikk-film-serier/data.json";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261215201310";
+const BUILD = "20261223213101";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("mfs-build") !== m[1]){ sessionStorage.setItem("mfs-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -851,7 +859,7 @@ const ENT = {serier:"serie", filmer:"film", låter:"låt", grupper:"gruppe"};
 const ant = (a, b, u) => (a === b ? b : a + " av " + b) + " " + (b === 1 ? (ENT[u] || u) : u);
 function sect(id, title, n, body, lvl){
   const open = !shut.has(id), H = lvl === 3 ? "h3" : "h2";
-  return `<section class="sec${lvl === 3 ? " sub" : ""}${open ? " open" : ""}" data-sec="${id}"><${H} class="sh" role="button" tabindex="0" aria-expanded="${open}">${title}${n == null ? "" : ` <small>(${n})</small>`}</${H}><div class="sb">${body}</div></section>`;
+  return `<section class="sec${lvl === 3 ? " sub" : ""}${open ? " open" : ""}" data-sec="${id}"><${H} class="sh" role="button" tabindex="0" aria-expanded="${open}"><span class="ht">${title}${n == null ? "" : ` <small>(${n})</small>`}</span></${H}><div class="sb">${body}</div></section>`;
 }
 function vSerier(){
   const all = data.serier.map((s,i) => [s,i]);

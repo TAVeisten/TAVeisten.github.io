@@ -189,7 +189,15 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sec.sub>.sh{font-weight:500;font-size:16px;line-height:1.15;margin:10px 0 6px}
 /* Inni en undergruppe er ingenting større eller fetere enn overskriften over */
 .sec.sub>.sb :is(b,strong,th,tfoot td,h3,h4,h5,.t,.v,.bv,.bt,.tag,.tt,a.tvl,.ln):not(mark){font-weight:500}
-.sec.sub>.sb :is(h3,h4){font-size:15px}
+/* Teksten blir mindre for hvert nivå og er alltid mindre enn overskriften over; løs tekst står litt innenfor overskriften (likt på alle sidene) */
+.sec>.sb{font-size:14px}
+.sec.sub>.sb{font-size:13.5px}
+.sec>.sb :is(h3:not(.sh),h4,h5,.lead,.tip,.tt,.letter,.empty){font-size:inherit}
+.sec>.sb>:is(p,.notes,.vedl){padding-left:10px}
+/* Pilen er mindre på undergruppene */
+.sec.sub>.sh::after{width:7px;height:7px;border-right-width:2px;border-bottom-width:2px;margin-right:5px}
+/* Tallet i parentes følger rett etter siste ord i overskriften og deles aldri */
+.sh .ht{min-width:0}.sh .ht small{white-space:nowrap}
 /* Hovedgruppene har strek over seg (likt på alle sidene) */
 #view .sec:not(.sub){border-top:2px solid var(--line);margin-top:12px}
 #view .sec:not(.sub):first-of-type{border-top:0;margin-top:0}
@@ -255,7 +263,7 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:
 (function(){
 "use strict";
 /* Siden laster seg selv på nytt når det finnes en nyere versjon (GitHub mellomlagrer siden i opptil 10 minutter) */
-const BUILD = "20261215201310";
+const BUILD = "20261223213101";
 fetch("index.html?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
   const m = t.match(/const BUILD = "(\d+)"/);
   if(m && m[1] !== BUILD && sessionStorage.getItem("land-build") !== m[1]){ sessionStorage.setItem("land-build", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
@@ -338,7 +346,7 @@ async function load(){
 
 function sec(id, title, n, body, sub){
   const open = !shut.has(id);
-  return `<section class="sec${sub ? " sub" : ""}${open ? " open" : ""}" data-sec="${id}"><h2 class="sh" role="button" tabindex="0" aria-expanded="${open}">${title}${n == null ? "" : ` <small>(${n})</small>`}</h2><div class="sb">${body}</div></section>`;
+  return `<section class="sec${sub ? " sub" : ""}${open ? " open" : ""}" data-sec="${id}"><h2 class="sh" role="button" tabindex="0" aria-expanded="${open}"><span class="ht">${title}${n == null ? "" : ` <small>(${n})</small>`}</span></h2><div class="sb">${body}</div></section>`;
 }
 function bars(title, key, counts, order){
   const max = Math.max(1, ...order.map(k => counts[k] || 0));
