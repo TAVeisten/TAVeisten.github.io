@@ -735,11 +735,11 @@ function info(s){
     } else if(man || (!pd && s.dag && last && out && out < last)){
       tags.push([`Neste: E${out + 1} – dato ukjent`,""]);
     }
-    /* Status for neste sesong står alltid på kortet i Ser nå; avsluttede serier og miniserier har sitt eget merke (card) */
-    if(!s.slutt && !s.mini) tags.push(nextInfo(s, x, cur + 1, true).tag);
+    /* Status for neste sesong står alltid på kortet i Ser nå, på egen linje nederst; avsluttede serier og miniserier har sitt eget merke der (card) */
+    const neste = s.slutt || s.mini ? null : nextInfo(s, x, cur + 1, true).tag;
     /* Ukedagen vises bare når neste episode kommer førstkommende ukedag (i dag til og med om seks dager) */
     const uke = osloDate(new Date(new Date(today + "T12:00:00").getTime() + 6 * 864e5));
-    return {k:"now", tags, orig, dag: !done && nx && nx.nd >= today && nx.nd <= uke ? s.dag : null};
+    return {k:"now", tags, neste, orig, dag: !done && nx && nx.nd >= today && nx.nd <= uke ? s.dag : null};
   }
   /* I Venter på står status i gruppeoverskriften, så merket viser bare datoen */
   const n = nextInfo(s, x, Math.min(...s.sn));
@@ -801,17 +801,19 @@ function card(s, i){
   const n = info(s);
   const se = s.s + (s.ep ? ` · ${s.ep} ep.` : "");
   const kind = s.mini ? "Miniserie" : s.slutt ? (s.nå ? "Avsluttet" : "Siste sesong") : "";
-  const tags = [];
-  if(kind) tags.push(`<span class="tag">${kind}</span>`);
+  const tags = [], tag = ([t,c]) => `<span class="tag ${c}">${esc(t)}</span>`;
+  /* I Ser nå står status (neste sesong, Avsluttet, Miniserie) alltid alene på nederste linje */
+  const stat = s.nå ? (kind ? [kind,""] : n.neste) : null;
+  if(kind && !s.nå) tags.push(tag([kind,""]));
   if(!s.tv && MV.tv) tags.push(`<span class="tag">Uten TVmaze</span>`);
   if(s.tv && tvFail.has(s.tv)) tags.push(`<span class="tag warn">Kunne ikke sjekkes</span>`);
   if(s.tv && tvGone.has(s.tv)) tags.push(`<span class="tag err">Ikke funnet i TVmaze</span>`);
-  n.tags.forEach(([t,c]) => tags.push(`<span class="tag ${c}">${esc(t)}</span>`));
+  n.tags.forEach(t => tags.push(tag(t)));
   const title = tvLink(s.tv, s.t);
   let acts = "";
   if(edit) acts = `<div class="acts">${s.nå ? `<button class="btn pri" data-a="sett" data-i="${i}">Sett</button>` : `<button class="btn" data-a="start" data-i="${i}">Ser nå</button>`}<button class="btn" data-a="endre" data-i="${i}">Endre</button></div>`;
   return `<div class="sc"><div class="top"><div class="tt">${title}</div>${n.dag ? `<span class="day">${n.dag}</span>` : ""}</div>
-    <div class="sub${n.orig ? " two" : ""}"><span>${esc(se)} · ${esc(s.tj)}</span>${n.orig ? `<span class="orig">${n.orig}</span>` : ""}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}${acts}</div>`;
+    <div class="sub${n.orig ? " two" : ""}"><span>${esc(se)} · ${esc(s.tj)}</span>${n.orig ? `<span class="orig">${n.orig}</span>` : ""}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}${stat ? `<div class="tags">${tag(stat)}</div>` : ""}${acts}</div>`;
 }
 
 /* Valg for merkene: «Uten TVmaze» på alle seriefanene, ny sesong (ny) bare på Serier sett og Topp serier sett */
