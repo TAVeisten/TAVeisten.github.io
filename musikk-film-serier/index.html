@@ -89,7 +89,6 @@ input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appea
 .mrk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:-2px 0 10px;font-size:.9rem}
 .mrk label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .mrk input{width:18px;height:18px;margin:0}
-.mrk span{color:var(--muted);font-size:.8rem;font-style:italic}
 .ctl.on{background-color:var(--hl);border-color:var(--hl-line);color:var(--hl-ink)}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.88rem;font-weight:600}
 .btn.pri{background:var(--band);border-color:var(--band);color:var(--band-ink)}
@@ -816,9 +815,9 @@ function card(s, i){
     <div class="sub${n.orig ? " two" : ""}"><span>${esc(se)} · ${esc(s.tj)}</span>${n.orig ? `<span class="orig">${n.orig}</span>` : ""}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}${stat ? `<div class="tags">${tag(stat)}</div>` : ""}${acts}</div>`;
 }
 
-/* Valg for merkene: «Uten TVmaze» på alle seriefanene, ny sesong (ny) bare på Serier sett og Topp serier sett */
+/* Valg for merkene: «Uten TVmaze» på Serier nå, Serier sett og Topp serier sett, ny sesong (ny) bare på Serier sett og Topp serier sett */
 function merkRow(ny){
-  return `<div class="mrk"><label><input type="checkbox" data-m="tv"${MV.tv ? " checked" : ""}> Vis «Uten TVmaze»</label>${ny ? `<label><input type="checkbox" data-m="ny"${MV.ny ? " checked" : ""}> Vis ny sesong</label>` : ""}<span>· gjelder alle seriefanene</span></div>`;
+  return `<div class="mrk"><label><input type="checkbox" data-m="tv"${MV.tv ? " checked" : ""}> Vis «Uten TVmaze»</label>${ny ? `<label><input type="checkbox" data-m="ny"${MV.ny ? " checked" : ""}> Vis ny sesong</label>` : ""}</div>`;
 }
 // Parts that are closed when the page opens; everything else is open. Not remembered between visits, so the page always opens the same way
 const SHUT0 = new Set(["nytt","wait","w-conf","w-unconf","ov-ny","ov-graf","fordeling","fe-graf","tp-graf","fi-graf","album-graf","ballader-graf"]);
