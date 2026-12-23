@@ -137,6 +137,9 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 a.tvl{text-decoration:underline dotted var(--faint);text-decoration-thickness:1px;text-underline-offset:3px}
 .sc .sub{color:var(--muted);font-size:13px}
 .day{flex:none;background:var(--band);color:var(--band-ink);border-radius:6px;padding:2px 7px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.sc .sub.two{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sc .sub.two span:first-child{min-width:0}
+.sc .orig{flex:none;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
 .tag{border-radius:6px;padding:2px 7px;font-size:.78rem;background:var(--bar-bg);color:var(--muted);max-width:100%;overflow-wrap:anywhere}
 .tag.hl{background:var(--hl);color:var(--hl-ink);font-weight:600}
@@ -716,6 +719,7 @@ function info(s){
   const x = tvx(s);
   if(s.nå){
     const {cur, list, nx, pd, out, man} = nextEp(s), tags = [], today = osloDate(new Date());
+    let orig = "";   // sendedagen i originallandet når den er en annen enn din; står til høyre under ukedagen
     /* Antall episoder du har lagt inn går foran TVmaze når det er høyere; da teller ikke sluttdatoen hos TVmaze */
     const sz = x && x.ss.find(z => z.n === cur), tvOk = !s.ep || !!(sz && sz.c && s.ep <= sz.c), last = Math.max(sz && sz.c || 0, s.ep || 0) || null;
     let done = false;
@@ -725,7 +729,7 @@ function info(s){
       /* «Siste episoder» bare når TVmaze har lagt inn hver av de gjenværende episodene med samme dag */
       const same = list ? list.filter(e => e.nd === nx.nd).length : 0;
       tags.push(nx.e === last ? [`Siste episode: E${last} ${dShort(nx.nd)}`,"hl"] : last && last > nx.e && same === last - nx.e + 1 && list.some(e => e.e === last && e.nd === nx.nd) ? [`Siste episoder: E${nx.e}–E${last} ${dShort(nx.nd)}`,"hl"] : [`Neste: E${nx.e} ${dShort(nx.nd)}`,""]);
-      if(s.dag && nx.a && nx.a.length > 10 && dayName(nx.a) !== s.dag) tags.push([`Originalt ${dayName(nx.a).toLowerCase()}`,""]);
+      if(s.dag && nx.a && nx.a.length > 10 && dayName(nx.a) !== s.dag) orig = `Originalt ${dayName(nx.a).toLowerCase()}`;
     } else if(man ? last && out >= last : pd ? list && last : (last && out >= last) || s.dag && x && ((x.pv && x.pv.s > cur) || (list ? (last ? list.some(e => e.e >= last) : tvOk && sz && sz.e && sz.e < today) : ((x.pv && x.pv.s === cur && last && x.pv.e >= last) || (tvOk && sz && sz.e && sz.e < today))))){
       done = true; tags.push(["Alle episodene er ute","hl"]);
     } else if(man || (!pd && s.dag && last && out && out < last)){
@@ -735,7 +739,7 @@ function info(s){
     if(!s.slutt && !s.mini) tags.push(nextInfo(s, x, cur + 1, true).tag);
     /* Ukedagen vises bare når neste episode kommer førstkommende ukedag (i dag til og med om seks dager) */
     const uke = osloDate(new Date(new Date(today + "T12:00:00").getTime() + 6 * 864e5));
-    return {k:"now", tags, dag: !done && nx && nx.nd >= today && nx.nd <= uke ? s.dag : null};
+    return {k:"now", tags, orig, dag: !done && nx && nx.nd >= today && nx.nd <= uke ? s.dag : null};
   }
   /* I Venter på står status i gruppeoverskriften, så merket viser bare datoen */
   const n = nextInfo(s, x, Math.min(...s.sn));
@@ -807,7 +811,7 @@ function card(s, i){
   let acts = "";
   if(edit) acts = `<div class="acts">${s.nå ? `<button class="btn pri" data-a="sett" data-i="${i}">Sett</button>` : `<button class="btn" data-a="start" data-i="${i}">Ser nå</button>`}<button class="btn" data-a="endre" data-i="${i}">Endre</button></div>`;
   return `<div class="sc"><div class="top"><div class="tt">${title}</div>${n.dag ? `<span class="day">${n.dag}</span>` : ""}</div>
-    <div class="sub">${esc(se)} · ${esc(s.tj)}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}${acts}</div>`;
+    <div class="sub${n.orig ? " two" : ""}"><span>${esc(se)} · ${esc(s.tj)}</span>${n.orig ? `<span class="orig">${n.orig}</span>` : ""}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}${acts}</div>`;
 }
 
 /* Valg for merkene: «Uten TVmaze» på alle seriefanene, ny sesong (ny) bare på Serier sett og Topp serier sett */
