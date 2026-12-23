@@ -284,7 +284,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 /* Søketreff: tydelig blå merkelapp med fet skrift, lik på alle sidene */
 mark:not(.gsel){background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:4px;padding:0 3px;margin:0 -3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (prefers-color-scheme:dark){mark:not(.gsel){background:#2E6FD0;color:#FFFFFF}}
-body.sok #days,body.sok #genre,body.sok #age,body.sok #when,body.sok .checks,body.sok .sortwrap,body.sok #count,body.sok #thead,body.sok .foot{display:none}
+body.sok #days,body.sok #genre,body.sok #age,body.sok #when,body.sok #seat,body.sok .checks,body.sok .sortwrap,body.sok #count,body.sok #thead,body.sok .foot{display:none}
 .qstat{margin:6px 2px 0;font-size:.9rem;color:var(--muted)}
 .qstat.none{font-weight:600;color:inherit}
 /* Felles for søk og knapper (likt på alle sidene) */
@@ -474,6 +474,12 @@ function filtersOn(){ return searchOn() || day !== firstDay; }
 function resetFilters(){ $("q").value=""; $("genre").value=""; $("age").value="99"; $("when").value=""; $("seat").value=""; $("hidePast").checked=true; $("hideSpecial").checked=false; $("scored").checked=false; $("sort").value="time"; dir=1; day=firstDay; renderDays();
   const nb = $("news"); nb.querySelectorAll("details[open]").forEach(d => d.open = false); if(nb.classList.contains("open")) togNews(); render(); }
 
+/* Søkeordene kan stå i hvilken som helst rekkefølge; «sal 2» og «12 år» holdes samlet */
+const termer = v => v.trim().toLowerCase().match(/sal \d+|\d+ år|\S+/g) || [];
+const merk = t => { t = String(t || ""); const w = termer($("q").value); if(!w.length) return esc(t);
+  return t.split(new RegExp("(" + w.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length).join("|") + ")", "gi")).map((d, i) => i % 2 ? `<mark>${esc(d)}</mark>` : esc(d)).join(""); };
+const visTags = s => s.tags.filter(t => !/^(norsk tekst)$/i.test(t)).map(t => t.replace(/ tale$/i,"").replace(/^Eng\.$/,"Engelsk")).join(", ");
+const klokke = s => s.t.replace(":", ".");
 function render(){
   if(!data) return;
   const now = osloNow(), q = $("q").value.trim().toLowerCase(), genre = $("genre").value, maxAge = +$("age").value,
@@ -488,8 +494,10 @@ function render(){
   document.body.classList.toggle("sok", !!q);
   for(const f of data.films){
     if(q){
-      const hay = [f.title, f.orig, genres(f).join(" "), (f.genre||[]).join(" "), f.director, (f.actors||[]).join(" "), f.lang, f.plot].join(" ").toLowerCase(); if(!hay.includes(q)) continue;
-      const shows = f.shows.filter(s => s.d > now.date || (s.d === now.date && s.t > now.time)); if(!shows.length) continue;
+      const hay = [f.title, f.orig, genres(f).join(" "), (f.genre||[]).join(" "), f.director, (f.actors||[]).join(" "), f.lang, f.plot, f.age].join(" ").toLowerCase();
+      /* Ord som ikke står i filmen selv (sal, stoltype, språk, dato, klokkeslett), velger ut visningene de passer på */
+      const rest = termer(q).filter(w => !hay.includes(w));
+      const shows = f.shows.filter(s => (s.d > now.date || (s.d === now.date && s.t > now.time)) && (!rest.length || (t => rest.every(w => t.includes(w)))([s.room, SEATS[s.room] || "", visTags(s), dagKort(s.d), klokke(s), s.t].join(" ").toLowerCase()))); if(!shows.length) continue;
       const imdb = f.imdb && f.imdb.rating != null ? +f.imdb.rating : null;
       const crit = f.rt && f.rt.critics != null ? f.rt.critics : null, aud = f.rt && f.rt.audience != null ? f.rt.audience : null;
       rows.push({f, shows, imdb, crit, aud, first: shows[0].d + " " + shows[0].t, isToday: false}); continue;
@@ -519,11 +527,11 @@ function render(){
     const c = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "nb");
     return (c * dir) || a.first.localeCompare(b.first) || a.f.title.localeCompare(b.f.title,"nb"); });
 
-  /* Treffet markeres i tittel, originaltittel og beskrivelse */
+  /* Søkeordene markeres i alt som vises */
   $("count").textContent = rows.length ? `${rows.length} ${rows.length===1?"film":"filmer"}` : "";
   /* Mens du søker: antall treff i liten skrift rett under søket, og sortering, kolonneoverskrifter og forklaringene nederst er borte */
   $("qStat").hidden = !q; $("qStat").classList.toggle("none", !rows.length); if(q) $("qStat").textContent = rows.length ? `${rows.length} treff` : `Ingen treff på «${$("q").value.trim()}»`;
-  const hq = t => { t = String(t || ""); const i = q ? t.toLowerCase().indexOf(q) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + `<mark>${esc(t.slice(i, i + q.length))}</mark>` + esc(t.slice(i + q.length)); };
+  const hq = merk;
   if(!rows.length){
     /* Tom liste: teksten sier hvorfor; «Nullstill alt» står bare på sin vanlige plass under avkrysningene */
     if(q){ $("list").innerHTML = ""; return; }
@@ -533,20 +541,20 @@ function render(){
   }
   const selGenre = $("genre").value;
   $("list").innerHTML = rows.map(({f, shows, imdb, crit, aud, isToday}) => {
-    const facts = [fmtLen(f.len), f.age && (/alle/i.test(f.age) ? "Alle" : /tbc/i.test(f.age) ? "Alder ?" : f.age)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
+    const facts = [fmtLen(f.len), f.age && (/alle/i.test(f.age) ? "Alle" : /tbc/i.test(f.age) ? "Alder ?" : f.age)].filter(Boolean).map(x=>`<span>${hq(x)}</span>`).join("");
     const orig = f.orig && f.orig.toLowerCase() !== f.title.toLowerCase() ? `<div class="orig">${hq(f.orig)}</div>` : "";
     const stubs = shows.map(s => {
       const past = isToday && s.t <= now.time;
-      const tags = s.tags.filter(t => !/^(norsk tekst)$/i.test(t)).map(t => t.replace(/ tale$/i,"").replace(/^Eng\.$/,"Engelsk")).join(", ");
+      const tags = visTags(s);
       const last = s.d === f.endsSoon && s === f.shows.filter(x => x.d === f.endsSoon).slice(-1)[0];
       const cls = ["stub", last?"last":"", past?"past":"", /few/.test(s.avail||"")?"few":"", /sold|full/.test(s.avail||"")?"sold":""].join(" ");
       const info = esc(s.room) + (SEATS[s.room] ? " · " + SEATS[s.room] : "") + (tags ? ", " + esc(tags) : "") + (/sold|full/.test(s.avail||"") ? ", utsolgt" : /few/.test(s.avail||"") ? ", få plasser" : "");
-      return `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc((last?"Siste visning – kinoen har ikke flere visninger av filmen etter denne. ":"")+s.room+(SEATS[s.room]?" · "+SEATS[s.room]:"")+", "+s.tags.join(", "))}"><b>${q ? esc(dagKort(s.d)) + " " : ""}${esc(s.t.replace(":","."))}</b>${last?`<span class="lastx">Siste visning</span>`:""}<small data-full="${info}" data-lines="1"><span class="tx">${info}</span>${MORE}</small></a>`;
+      return `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc((last?"Siste visning – kinoen har ikke flere visninger av filmen etter denne. ":"")+s.room+(SEATS[s.room]?" · "+SEATS[s.room]:"")+", "+s.tags.join(", "))}"><b>${q ? hq(dagKort(s.d)) + " " : ""}${hq(klokke(s))}</b>${last?`<span class="lastx">Siste visning</span>`:""}<small data-full="${info}" data-lines="1"><span class="tx">${info}</span>${MORE}</small></a>`;
     }).join("");
     const iv = f.imdb && f.imdb.rating != null ? Number(f.imdb.rating).toFixed(1).replace(".",",") : null, vt = f.imdb && f.imdb.votes != null ? f.imdb.votes : null, weak = vt != null && vt < 100 ? (vt < 10 ? "weak weak2" : "weak") : "";
     return `<div class="row">
       <div class="film"><h3 title="${esc(f.title)}" data-full="${esc(f.title)}" data-lines="2"><a class="tx" href="${esc(f.url)}" target="_blank" rel="noopener">${hq(f.title)}</a>${MORE}</h3>${orig}<div class="facts">${facts}</div>${endsNote(f)}</div>
-      <div class="genre${genres(f).length ? "" : " nogenre"}">${genres(f).map(x => x === selGenre ? `<mark class="gsel">${esc(x)}</mark>` : esc(x)).join(", ") || "Sjanger ?"}</div>
+      <div class="genre${genres(f).length ? "" : " nogenre"}">${genres(f).map(x => x === selGenre ? `<mark class="gsel">${esc(x)}</mark>` : hq(x)).join(", ") || "Sjanger ?"}</div>
       ${f.plot ? `<p class="plot" data-full="${esc(f.plot)}" data-lines="3"><span class="tx">${hq(f.plot)}</span>${MORE}</p>` : ""}
       <div class="shows">${stubs}</div>
       ${scoreCell("s-imdb","IMDb", iv, f.imdb&&f.imdb.id?`https://www.imdb.com/title/${f.imdb.id}/`:null, f.imdb&&f.imdb.votes?short(f.imdb.votes)+" stem.":"", weak, weak ? (vt < 10 ? "Under 10 stemmer, svært usikker score" : "Under 100 stemmer, usikker score") : "")}
@@ -568,8 +576,7 @@ function markCut(){ requestAnimationFrame(() => document.querySelectorAll("#list
 /* Dato foran klokkeslettet når søket viser visninger fra flere dager, for eksempel «fre 12.12.» */
 const dagKort = d => { const t = new Date(d + "T12:00:00"); return ["søn","man","tir","ons","tor","fre","lør"][t.getDay()] + " " + t.getDate() + "." + (t.getMonth() + 1) + "."; };
 /* Søketreffet markeres også i tekst som er kortet eller åpnet */
-function markTx(tx){ const q = $("q").value.trim().toLowerCase(), t = tx.textContent, i = q ? t.toLowerCase().indexOf(q) : -1;
-  if(i >= 0) tx.innerHTML = esc(t.slice(0, i)) + `<mark>${esc(t.slice(i, i + q.length))}</mark>` + esc(t.slice(i + q.length)); }
+function markTx(tx){ if($("q").value.trim()) tx.innerHTML = merk(tx.textContent); }
 // Lang tekst kortes til maks antall linjer med «…» og «Vis alt» rett etter siste ord
 function fitEl(el){ if(!el.offsetParent) return;
   const tx = el.querySelector(".tx"), full = el.dataset.full, max = parseFloat(getComputedStyle(el).lineHeight) * (+el.dataset.lines || 1) + 3;
