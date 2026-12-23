@@ -154,6 +154,8 @@ select{font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:v
 table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
 th,td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--line)}
 th{font-size:.75rem;color:var(--muted);font-weight:600}
+/* Kolonnenavnene blir stående rett under overskriften mens du ruller i en lang liste */
+table tr:first-child>th{position:sticky;top:calc(var(--navh,48px) + var(--foldh,44px));z-index:3;background:var(--card);box-shadow:inset 0 -1px 0 var(--line)}
 th:first-child,td:first-child{text-align:left}
 td.nm,th.nm{text-align:left;width:100%}
 td.nm small{display:block;color:var(--muted);font-size:.75rem}
@@ -396,8 +398,8 @@ document.getElementById("foldAll").addEventListener("click", function(){
   if (shut && FOLDS[0].getBoundingClientRect().top < 0) FOLDS[0].scrollIntoView();
   syncAll();
 });
-// Høyden på menyen, så åpne overskrifter henger rett under den
-function navH(){ document.documentElement.style.setProperty("--navh", document.querySelector("nav").offsetHeight + "px"); }
+// Høyden på menyen og gruppeoverskriftene, så overskrifter og kolonnenavn henger rett under
+function navH(){ var r = document.documentElement.style; r.setProperty("--navh", document.querySelector("nav").offsetHeight + "px"); r.setProperty("--foldh", document.querySelector("section.fold>h2").offsetHeight - 2 + "px"); }
 navH(); window.addEventListener("resize", navH);
 if (location.hash) openSec(location.hash.slice(1));
 var nf1 = new Intl.NumberFormat("nb-NO",{minimumFractionDigits:1,maximumFractionDigits:1});
