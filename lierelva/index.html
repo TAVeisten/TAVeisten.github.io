@@ -80,7 +80,6 @@ header.top .gearpanel p.ok{color:var(--ink)}
 /* Kompakt tabell for laks og sjøørret */
 .sumtab td,.sumtab th{padding:7px 6px}
 .sumtab td:first-child{font-weight:700}
-.sumtab tr.tot td{font-weight:700;border-bottom:0}
 .tip{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;border-bottom:1.5px dotted var(--muted);line-height:1.2}
 .tip:hover,.tip.on{color:var(--accent);border-bottom-color:var(--accent)}
 #tipbox{position:absolute;z-index:30;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.35;box-shadow:0 6px 18px rgba(20,28,38,.18)}
@@ -160,8 +159,8 @@ th:first-child,td:first-child{text-align:left}
 td.nm,th.nm{text-align:left;width:100%}
 td.nm small{display:block;color:var(--muted);font-size:.75rem}
 td.rk{color:var(--faint);width:1.8em}
-/* Tydelig strek over «Totalt» og «Sum» */
-tr.tot>*{border-top:2px solid var(--muted)}
+/* «Totalt» og «Sum» nederst i tabellene: fet skrift, tydelig strek over og ingen under */
+tr.tot td{font-weight:700;border-top:2px solid var(--muted);border-bottom:0}
 tr.ny td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .hits{margin:-4px 0 6px;font-size:.82rem;color:var(--muted)}
 /* Felles søk øverst, full bredde som «Nytt siden sist» */
@@ -756,7 +755,7 @@ function renderAar(){
     h += '<tr><td>' + YEARS[i] + '</td><td>' + nf0.format(s.n) + '</td><td>' + nf0.format(s.kg) + '</td><td>' + (s.n ? nf3.format(s.kg/s.n) : "–") + '</td><td>' + (s.max ? nf1.format(s.max[2]) : "–") + '</td></tr>';
   }
   var t = stats(ROWS)[f];
-  h += '<tr class="tot"><th>Sum</th><th>' + nf0.format(t.n) + '</th><th>' + nf0.format(t.kg) + '</th><th>' + nf3.format(t.kg/t.n) + '</th><th>' + nf1.format(t.max[2]) + '</th></tr>';
+  h += '<tr class="tot"><td>Sum</td><td>' + nf0.format(t.n) + '</td><td>' + nf0.format(t.kg) + '</td><td>' + nf3.format(t.kg/t.n) + '</td><td>' + nf1.format(t.max[2]) + '</td></tr>';
   document.getElementById("aarTab").innerHTML = h;
 }
 function renderTopp(){
