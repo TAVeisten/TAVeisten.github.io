@@ -46,7 +46,7 @@ h2{font-weight:800;font-size:1.3rem;font-size:clamp(.95rem,calc((50cqi - 28px) /
 .hero.land{--hero:#2F3F4F;--hero-sub:#C3D0DC;--stripe:#8FA9C2}
 @media (prefers-color-scheme: dark){.hero.job{--hero:#1F3550;--hero-sub:#B5C6DD;--stripe:#4F86C9}.hero.gig{--hero:#3A2652;--hero-sub:#CDBCE2;--stripe:#9A6FD1}.hero.kino{--hero:#163A47;--hero-sub:#A9C3CC;--stripe:#3E97AA}.hero.fisk{--hero:#1B3A2C;--hero-sub:#B3CCBE;--stripe:#4A9E70}.hero.mfs{--hero:#2B2750;--hero-sub:#B9B4E0;--stripe:#7A72CC}.hero.land{--hero:#28384A;--hero-sub:#AFC0CF;--stripe:#7891AB}}
 /* Boble på konsertkortet: nye konserter fra favorittene siden sist (lyseblå, ikke rød) */
-.hero .hnew{align-self:center;background:#e6eefc;color:#2a52b8;font-weight:700;font-size:.82rem;line-height:1.2;border-radius:999px;padding:4px 10px}
+.hero .hnew{align-self:center;background:#e6eefc;color:#2a52b8;font-weight:700;font-size:min(.82rem,calc((100cqi - 16px) / 12.3));line-height:1.2;white-space:nowrap;border-radius:999px;padding:4px 8px}
 .hero .hnew[hidden]{display:none}
 a.hnew{text-decoration:none;cursor:pointer}a.hnew::after{content:" ›"}a.hnew:hover{text-decoration:underline;text-underline-offset:3px}
 /* Hele kortet er trykkbart: tittel-lenken dekker hele kortet; favoritt-boblen ligger over og har egen lenke */
