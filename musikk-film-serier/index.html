@@ -663,8 +663,11 @@ function tvx(s){
   tvShift.set(x, {o, y}); return y;
 }
 function seenMax(e){ return Math.max(1, e.n != null ? e.s : maxSeason(e.s)); }
+/* Når flere rader hører til samme serie hos TVmaze (én rad per sesong), er det raden med høyest sesong som viser ny sesong */
+const seenTv = e => seenMax(e) + (e.tvo || 0);
+const harSenere = e => [...data.ferdig, ...data.toppserier].some(y => y.tv === e.tv && seenTv(y) > seenTv(e));
 function newSeason(e){
-  const x = tvx(e); if(!x) return null;
+  const x = tvx(e); if(!x || harSenere(e)) return null;
   const seen = seenMax(e), ns = x.ss.filter(z => z.n > seen).sort((a,b) => a.n - b.n)[0]; if(!ns) return null;
   const today = osloDate(new Date());
   return {n:ns.n, d:ns.p, txt: ns.p ? (ns.p < today ? `S${ns.n} vist int. ${dLong(ns.p)}` : `S${ns.n} bekreftet · int. premiere ${dLong(ns.p)}`) : `S${ns.n} bekreftet`};
