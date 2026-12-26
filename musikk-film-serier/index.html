@@ -1320,7 +1320,7 @@ view$.addEventListener("click", e => {
 /* Treff-lista åpnes når søket endres, så treffene alltid synes */
 $("gq").addEventListener("input", e => { F.gq = e.target.value; sokVis = true; back = null; [...shut].forEach(id => { if(id.startsWith("hit-")) shut.delete(id); }); render(); });
 $("gq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); e.target.blur(); } });
-$("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; sokVis = false; render(); });
+$("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; sokVis = false; back = null; render(); });
 view$.addEventListener("change", e => { const m = e.target.dataset.m; if(m){ MV[m] = e.target.checked; render(); return; } const k = e.target.dataset.k; if(k && e.target.tagName === "SELECT"){ F[k] = e.target.value; render(); } });
 /* Tallboks trykket: åpner seksjonene den gjelder, med undergruppene lukket (i en annen fane om nødvendig), og ruller til den første.
    Lukkes en av dem igjen, går siden tilbake til fanen og visningen den kom fra, til samme sted. Bytter du fane i stedet, fjernes filteret hoppet satte */
