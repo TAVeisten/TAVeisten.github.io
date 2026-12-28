@@ -3,7 +3,7 @@
 
 Bruk:  python3 tools/sjekk-overskrifter.py [--lenker] [--bilde <fil>] <fil eller adresse> [flere …]
 Filer som åpnes i Claude-appen (de som har «window.claude» i koden), vises og måles slik appen viser dem: appen forstørrer all tekst. Et element som
-endrer skriften (fet, tallformat, em, inherit) uten å ha en størrelse i px eller rem, forstørres en gang til oppå det den arver.
+endrer skriften (fet, tallformat, em, inherit) uten å ha en størrelse i px eller rem, forstørres en gang til oppå det den arver. Det samme gjelder tekst med endret bokstavavstand, også når størrelsen er fast, og kulepunktene i lister.
 --bilde <fil> lagrer et bilde av hele siden i mobilbredde, slik appen viser den.
 --lenker skriver i tillegg ut lenkene på siden: «LENKE <adresse> | <teksten den står på>».
 Kjøres på alle sider som er endret, før de legges ut. Avslutter med 1 når den finner feil.
@@ -100,12 +100,14 @@ def som_appen(html):
         ny = re.sub(r"((?:font-size|--t): *)([0-9.]+)(px|rem|em|%)", str_, d)
         ny = re.sub(r"((?:^|;)\s*font: *[^;]*?)([0-9.]+)(px|rem|em)", str_, ny)
         ny = re.sub(r"font-size: *inherit", f"font-size:{K}em", ny)
+        if re.search(r"(^|;)\s*letter-spacing: *(?!0[;}]|0$|normal)", d):   # endret bokstavavstand gir en forstørring til, også når størrelsen er fast
+            ny = re.sub(r"(font-size: *)([0-9.]+)(px|rem|em)", str_, ny) if "font-size" in ny else re.sub(r"((?:^|;)\s*font: *[^;]*?)([0-9.]+)(px|rem|em)", str_, ny) if re.search(r"(^|;)\s*font:", ny) else ny + f";font-size:{K}em"
         ut = f"{velger}{{{ny}}}"
         if "font-size" not in d and re.search(r"(^|;)\s*font(-weight|-style|-variant-numeric|-family)?:", d) and "body" not in velger:
             if "::" not in velger: egne.append(f":where({velger.strip()}){{font-size:{K}em}}")
         return ut
     def stil(m):
-        grunn = "" if stil.forst else f":where(b,strong,.sh .ht){{font-size:{K}em}}:where(small){{font-size:{K * .8333:.3f}em}}"
+        grunn = "" if stil.forst else f":where(b,strong,.sh .ht){{font-size:{K}em}}:where(small){{font-size:{K * .8333:.3f}em}}li::marker{{font-size:{K}em}}"
         stil.forst = True; egne.clear()
         css = re.sub(r"/\*.*?\*/", "", m.group(2), flags=re.S)
         css = re.sub(r"([^{}]+)\{([^{}]*)\}", regel, css)
