@@ -12,7 +12,7 @@
 <link rel="icon" href="../apple-touch-icon.png">
 <style>
 :root{
-  --bg:#F4F4F8; --card:#FFFFFF; --ink:#1B1D2A; --muted:#5B6072; --faint:#8C91A1; --line:#DDDFE8;
+  --bg:#F4F4F8; --knapp:#E9EBF2; --knapp-line:#A9AFC0; --card:#FFFFFF; --ink:#1B1D2A; --muted:#5B6072; --faint:#8C91A1; --line:#DDDFE8;
   --band:#2E2A52; --band-ink:#FFFFFF; --band-sub:#C9C5E6;
   --hl:#E3EEFB; --hl-ink:#1F4E8C; --hl-line:#C5DAF4;
   --warn:#FFF3C9; --warn-ink:#6B5300; --err:#FCE4E4; --err-ink:#A31F1F;
@@ -20,7 +20,7 @@
   --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root{
-  --bg:#0F1016; --card:#171925; --ink:#E9EAF2; --muted:#A0A4B6; --faint:#6E7386; --line:#2A2D3C;
+  --bg:#0F1016; --knapp:#2B2F42; --knapp-line:#636A85; --card:#171925; --ink:#E9EAF2; --muted:#A0A4B6; --faint:#6E7386; --line:#2A2D3C;
   --band:#2B2750; --band-ink:#F4F3FB; --band-sub:#B9B4E0;
   --hl:#1C2B44; --hl-ink:#A9C8F5; --hl-line:#2D4166;
   --warn:#3A3216; --warn-ink:#EBD58A; --err:#3D1C1C; --err-ink:#FF9C9C;
@@ -92,6 +92,8 @@ input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appea
 .ctl.on{background-color:var(--hl);border-color:var(--hl-line);color:var(--hl-ink)}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.88rem;font-weight:600}
 .btn.pri{background:var(--band);border-color:var(--band);color:var(--band-ink)}
+/* Endreknappene er grå, tydelige både i rammer og rett på siden; den mørke fargen er bare for hovedknappene */
+.btn:is([data-a="endre"],[data-a="endresett"],[data-a="rendre"],[data-a="start"]){background:var(--knapp);border-color:var(--knapp-line)}
 .btn.danger{color:var(--err-ink)}
 .btn[disabled]{opacity:.55;cursor:default}
 
