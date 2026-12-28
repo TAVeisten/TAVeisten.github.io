@@ -8,7 +8,7 @@ Sidene åpnes i mobilbredde og stor bredde, med alle faner åpnet og alt utvidet
 
 Måler: grupper (overskrift mot alt inni), overskrifter inni en gruppe (mot det som følger),
 innledningen øverst i en gruppe (minst like stor som overskriftene under og minst 1px større enn teksten) og kolonneoverskrifter (mot cellene i samme
-kolonne). Alle linjene i en overskrift måles hver for seg. Knapper, felt, søketreff og grafer er ikke med.
+kolonne). Alle linjene i en overskrift måles hver for seg. Nedtrekkslister måles bare mot innledningen. Knapper, andre felt, søketreff og grafer er ikke med.
 Grupper inni grupper: undergruppens overskrift skal være mindre enn og stå lenger inn enn gruppens.
 Tekst i en gruppe skal aldri stå lenger ut til venstre enn overskriften.
 Fanger ikke: plassering ellers og linjebryting. Det må ses på bilder av siden.
@@ -44,7 +44,10 @@ document.querySelectorAll("h3:not(.sh),h4,h5,.bn").forEach(h => { if(h.closest(U
 document.querySelectorAll(".sb,.sbody").forEach(b => { const f = [...b.children].find(e => synlig(e) && !e.matches(UT)); if(!f || !f.matches("p,ul,.lead,.fork") || !f.nextElementSibling) return;
   const s = Math.min(...alle(f).map(px)), D = []; for(let n = f.nextElementSibling; n; n = n.nextElementSibling) D.push(...alle(n));
   const e = D.find(e => e.closest(".sh,.bn,h2,h3,h4,h5,th,summary") ? px(e) > s + .05 : px(e) > s - .95);
-  if(e) feil.set("Innledning «" + tekst(f) + "»", `${s.toFixed(1)}px – under står «${tekst(e)}» med ${px(e).toFixed(1)}px`); });
+  if(e) feil.set("Innledning «" + tekst(f) + "»", `${s.toFixed(1)}px – under står «${tekst(e)}» med ${px(e).toFixed(1)}px`);
+  /* Nedtrekkslistene i gruppen skal verken være større eller fetere enn innledningen */
+  const w = Math.max(...alle(f).map(fet)), v = [...b.querySelectorAll("select")].find(e => synlig(e) && (px(e) > s + .05 || fet(e) > w));
+  if(v) feil.set("Innledning mot nedtrekksliste «" + tekst(f) + "»", `${s.toFixed(1)}px/${w} – under står en nedtrekksliste med ${px(v).toFixed(1)}px/${fet(v)}`); });
 document.querySelectorAll("table").forEach(t => { const R = [...t.rows], h = R[0]; if(!h || !h.cells.length || ![...h.cells].every(c => c.tagName === "TH")) return;
   [...h.cells].forEach(th => { if(tekst(th)) mal(th, R.slice(1).filter(r => !r.closest("tfoot") && !r.matches(".tot,.sumrad")).map(r => r.cells[th.cellIndex]).filter(Boolean), "Kolonne"); }); });
 const GR = ".sec,section.fold,details", hodet = g => g.querySelector(":scope > .sh,:scope > h2,:scope > summary");
