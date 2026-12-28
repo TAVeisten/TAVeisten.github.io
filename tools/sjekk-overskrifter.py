@@ -6,8 +6,9 @@ Bruk:  python3 tools/sjekk-overskrifter.py [--lenker] <fil eller adresse> [flere
 Kjøres på alle sider som er endret, før de legges ut. Avslutter med 1 når den finner feil.
 Sidene åpnes i mobilbredde og stor bredde, med alle faner åpnet og alt utvidet.
 
-Måler: grupper (overskrift mot alt inni), overskrifter inni en gruppe (mot det som følger) og
-kolonneoverskrifter (mot cellene i samme kolonne). Knapper, felt, søketreff og grafer er ikke med.
+Måler: grupper (overskrift mot alt inni), overskrifter inni en gruppe (mot det som følger),
+innledningen øverst i en gruppe (mot teksten under) og kolonneoverskrifter (mot cellene i samme
+kolonne). Alle linjene i en overskrift måles hver for seg. Knapper, felt, søketreff og grafer er ikke med.
 Grupper inni grupper: undergruppens overskrift skal være mindre enn og stå lenger inn enn gruppens.
 Tekst i en gruppe skal aldri stå lenger ut til venstre enn overskriften.
 Fanger ikke: plassering ellers og linjebryting. Det må ses på bilder av siden.
@@ -26,8 +27,9 @@ const alle = r => [r, ...r.querySelectorAll("*")].filter(e => egen(e) && synlig(
 const feil = new Map();
 function mal(hode, deler, slag){
   if(!hode || !synlig(hode)) return;
-  const H = alle(hode); if(!H.length) return;
-  const s = Math.max(...H.map(px)), w = Math.max(...H.map(fet));
+  /* Hver linje i overskriften må være stor nok, ikke bare den største. Antallet i parentes og rene symboler er unntatt */
+  const H = alle(hode).filter(e => !/^\(.*\)$/.test(tekst(e)) && /[\p{L}\p{N}#]/u.test(tekst(e))); if(!H.length) return;
+  const s = Math.min(...H.map(px)), w = Math.max(...H.map(fet));
   for(const d of deler) for(const e of alle(d)){
     const stor = px(e) > s + .05, feit = fet(e) > w;
     if(stor || feit){ const k = slag + " «" + tekst(hode) + "»"; if(!feil.has(k)) feil.set(k, `${s.toFixed(1)}px/${w} – under står «${tekst(e)}» med ${px(e).toFixed(1)}px/${fet(e)}`); }
@@ -38,6 +40,11 @@ document.querySelectorAll("section.fold").forEach(s => { const h = s.querySelect
 document.querySelectorAll("details").forEach(d => { const h = d.querySelector(":scope > summary"); if(h) mal(h, [...d.children].filter(x => x !== h), "Gruppe"); });
 document.querySelectorAll("h3:not(.sh),h4,h5,.bn").forEach(h => { if(h.closest(UT + ",summary,.sh")) return;
   const D = []; let n = h.nextElementSibling; while(n && !/^H[1-5]$/.test(n.tagName) && !n.matches(".sec,details,.bn")){ D.push(n); n = n.nextElementSibling; } mal(h, D, "Overskrift"); });
+/* Tekst som står øverst i en gruppe, mot vanlig tekst under (ikke mot nye overskrifter) */
+document.querySelectorAll(".sb,.sbody").forEach(b => { const f = [...b.children].find(e => synlig(e) && !e.matches(UT)); if(!f || !f.matches("p,ul,.lead,.fork") || !f.nextElementSibling) return;
+  const D = []; for(let n = f.nextElementSibling; n; n = n.nextElementSibling) alle(n).forEach(e => { if(!e.closest(".sh,.bn,h1,h2,h3,h4,h5,th,summary")) D.push(e); });
+  const s = Math.min(...alle(f).map(px)); const e = D.find(e => px(e) > s + .05);
+  if(e) feil.set("Innledning «" + tekst(f) + "»", `${s.toFixed(1)}px – under står «${tekst(e)}» med ${px(e).toFixed(1)}px`); });
 document.querySelectorAll("table").forEach(t => { const R = [...t.rows], h = R[0]; if(!h || !h.cells.length || ![...h.cells].every(c => c.tagName === "TH")) return;
   [...h.cells].forEach(th => { if(tekst(th)) mal(th, R.slice(1).filter(r => !r.closest("tfoot") && !r.matches(".tot,.sumrad")).map(r => r.cells[th.cellIndex]).filter(Boolean), "Kolonne"); }); });
 const GR = ".sec,section.fold,details", hodet = g => g.querySelector(":scope > .sh,:scope > h2,:scope > summary");
