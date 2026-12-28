@@ -682,7 +682,7 @@ function nextInfo(s, x, n, utenPd){
   if(s.pd && !utenPd) return {k:"date", d:s.pd, tag:[s.pd <= today ? `S${n} ute i Norge fra ${dLong(s.pd)}` : `S${n} kommer i Norge ${dLong(s.pd)}`,"hl"]};
   const se = x && x.ss.find(z => z.n === n);
   if(se && se.p) return {k:"date", d:se.p, tag:se.p < today ? [`S${n} vist int. ${dLong(se.p)}`,""] : [`S${n} bekreftet, med dato · int. premiere ${dLong(se.p)}`,"hl"]};
-  if(se || !s.q) return {k:"conf", tag:[`S${n} bekreftet, ingen dato`,"hl"]};
+  if(se || !s.q) return {k:"conf", tag:[`S${n} bekreftet, ingen dato`,""]};
   return {k:"unconf", tag:[`S${n} ikke bekreftet`,""]};
 }
 /* Neste episode hos deg i sesongen du ser; en episode er «neste» til og med dagen den kommer.
