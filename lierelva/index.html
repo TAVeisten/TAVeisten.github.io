@@ -106,7 +106,8 @@ section.fold>h2.th3::after{margin-left:0}
 @media (max-width:520px){section.fold>h2{margin:0 -12px;padding:12px 12px 8px}}
 @media (prefers-reduced-motion:reduce){section.fold>h2::after{transition:none}}
 h3{font-size:14px;margin:0 0 6px}
-.sub{color:var(--muted);font-size:.85rem;margin:0 0 12px;padding-left:10px}
+/* Forklaringen øverst i en gruppe er minst like stor som overskriftene under */
+.sub{font-size:16px;line-height:1.35;margin:0 0 12px;padding-left:10px}
 nav{position:sticky;top:0;z-index:5;background:var(--sheet);margin:0 -16px;padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 @media (min-width:760px){nav{margin:0 -28px;padding:8px 28px}}
 nav a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.88rem;padding:5px 10px;border-radius:999px;background:var(--chip)}
@@ -282,7 +283,7 @@ body.sok .allrow{margin-top:10px}
   <div class="allrow"><button type="button" class="allbtn" id="foldAll" aria-expanded="false">Åpne alle</button></div>
   <section id="sesong">
     <h2 id="sesongTittel">Sesong</h2>
-    <p class="sub">Fangsten i valgt sesong, hvordan den utviklet seg uke for uke, og fordelingen på redskap.</p>
+    <p class="sub">Fangsten uke for uke og per redskap.</p>
     <div class="controls"><select id="sesongAar" aria-label="Velg sesong"></select></div>
     <div class="tiles" id="sesongTiles"></div>
     <div class="box">
@@ -310,7 +311,7 @@ body.sok .allrow{margin-top:10px}
 
   <section id="aar">
     <h2>År for år</h2>
-    <p class="sub">Først tabell og grafer for valgt art, deretter største fisk og snittvekt for laks og sjøørret sammen.</p>
+    <p class="sub">Valgt art først, så laks og sjøørret sammen.</p>
     <div class="artgrp">
       <div class="controls"><div class="seg" data-key="aarArt"></div><span class="grpnote">Velg art for tabellen og de to grafene under</span></div>
     <div class="box">
@@ -339,7 +340,7 @@ body.sok .allrow{margin-top:10px}
 
   <section id="topp">
     <h2>Topplister<small class="qcount" id="toppAnt"></small></h2>
-    <p class="sub">Største fisk og fiskerne med flest fisk.</p>
+    <p class="sub">Største fisk og flest fisk.</p>
     <div class="controls"><select id="toppAar" aria-label="Velg år"></select><div class="seg" data-key="toppArt"></div></div>
     <div class="nullrow" id="tNull"></div>
     <div class="grid2">
@@ -350,7 +351,7 @@ body.sok .allrow{margin-top:10px}
 
   <section id="fangster">
     <h2 class="th3">Fangster<small class="qcount" id="fAnt"></small><span class="resetTop" id="fTop"></span></h2>
-    <p class="sub">Hele fangstlisten, med søk, filtre og sortering. Trykk på et navn for å se alt den personen har fått, og trykk på en kolonne for å sortere.</p>
+    <p class="sub">Trykk på et navn for å se alt personen har fått, eller på en kolonne for å sortere.</p>
     <div class="flt">
       <select id="fAar" aria-label="År"></select>
       <select id="fArt" aria-label="Art"><option value="">Begge arter</option><option value="L">Laks</option><option value="S">Sjøørret</option></select>

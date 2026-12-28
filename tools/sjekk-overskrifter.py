@@ -27,8 +27,8 @@ const alle = r => [r, ...r.querySelectorAll("*")].filter(e => egen(e) && synlig(
 const feil = new Map();
 function mal(hode, deler, slag){
   if(!hode || !synlig(hode)) return;
-  /* Hver linje i overskriften må være stor nok, ikke bare den største. Antallet i parentes og rene symboler er unntatt */
-  const H = alle(hode).filter(e => !/^\(.*\)$/.test(tekst(e)) && /[\p{L}\p{N}#]/u.test(tekst(e))); if(!H.length) return;
+  /* Hver linje i overskriften må være stor nok, ikke bare den største. Antallet, det som står i parentes, og rene symboler er unntatt */
+  const H = alle(hode).filter(e => !/^(\(.*\)|\d+)$/.test(tekst(e)) && /[\p{L}\p{N}#]/u.test(tekst(e))); if(!H.length) return;
   const s = Math.min(...H.map(px)), w = Math.max(...H.map(fet));
   for(const d of deler) for(const e of alle(d)){
     const stor = px(e) > s + .05, feit = fet(e) > w;
