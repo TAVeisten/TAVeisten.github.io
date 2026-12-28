@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sjekker at teksten blir mindre og står lenger inn for hvert nivå på en side.
 
-Bruk:  python3 tools/sjekk-overskrifter.py [--app] [--lenker] <fil eller adresse> [flere …]
---app måler slik Claude-appen viser siden (Helse, Økonomi, Gambling, Golf, Jobbtavla): appen forstørrer all tekst, og tekst med
+Bruk:  python3 tools/sjekk-overskrifter.py [--lenker] <fil eller adresse> [flere …]
+Filer som åpnes i Claude-appen (de som har «window.claude» i koden), måles slik appen viser dem: appen forstørrer all tekst, og tekst med
 relativ størrelse (em, %, rem, inherit) forstørres en gang til oppå det den arver. Størrelser i px forstørres bare én gang.
 --lenker skriver i tillegg ut lenkene på siden: «LENKE <adresse> | <teksten den står på>».
 Kjøres på alle sider som er endret, før de legges ut. Avslutter med 1 når den finner feil.
@@ -107,12 +107,14 @@ def adresse(s):
     threading.Thread(target=t.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{t.server_port}/{fil}"
 
-def main(sider, vis_lenker=False, app=False):
+def i_appen(s): return not s.startswith("http") and "window.claude" in open(s, encoding="utf8").read()
+
+def main(sider, vis_lenker=False):
     funn = 0
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=chrome())
         for s in sider:
-            adr, lenker = adresse(s), {}
+            adr, lenker, app = adresse(s), {}, i_appen(s)
             for bredde in (402, 1000):
                 g = b.new_page(viewport={"width": bredde, "height": 900}); g.goto(adr); g.wait_for_timeout(1500)
                 r = {"grupper": 0, "tabeller": 0, "feil": []}
@@ -133,6 +135,6 @@ def main(sider, vis_lenker=False, app=False):
     return 1 if funn else 0
 
 if __name__ == "__main__":
-    sider = [a for a in sys.argv[1:] if a not in ("--lenker", "--app")]
+    sider = [a for a in sys.argv[1:] if a != "--lenker"]
     if not sider: sys.exit(__doc__)
-    sys.exit(main(sider, "--lenker" in sys.argv, "--app" in sys.argv))
+    sys.exit(main(sider, "--lenker" in sys.argv))
