@@ -10,7 +10,7 @@ Kjøres på alle sider som er endret, før de legges ut. Avslutter med 1 når de
 Sidene åpnes i mobilbredde og stor bredde, med alle faner åpnet og alt utvidet.
 
 Måler: grupper (overskrift mot alt inni), overskrifter inni en gruppe (mot det som følger),
-innledningen øverst i en gruppe (minst like stor som overskrifter på rammer, grafer og tabeller under, og minst 1px større enn teksten; overskriften på neste undergruppe kan være større) og kolonneoverskrifter (mot cellene i samme
+innledningen øverst i en gruppe (minst like stor som overskrifter på rammer, grafer og tabeller under, og minst 1px større enn teksten; i en hovedgruppe større enn alle overskriftene under, i en undergruppe kan overskriften på neste nivå være større) og kolonneoverskrifter (mot cellene i samme
 kolonne). Alle linjene i en overskrift måles hver for seg. Nedtrekkslister måles bare mot innledningen. Knapper, andre felt, søketreff og grafer er ikke med.
 Grupper inni grupper: undergruppens overskrift skal være mindre enn og stå lenger inn enn gruppens.
 Tekst i en gruppe skal aldri stå lenger ut til venstre enn overskriften.
@@ -43,10 +43,10 @@ document.querySelectorAll("section.fold").forEach(s => { const h = s.querySelect
 document.querySelectorAll("details").forEach(d => { const h = d.querySelector(":scope > summary"); if(h) mal(h, [...d.children].filter(x => x !== h), "Gruppe"); });
 document.querySelectorAll("h3:not(.sh),h4,h5,.bn").forEach(h => { if(h.closest(UT + ",summary,.sh")) return;
   const D = []; let n = h.nextElementSibling; while(n && !/^H[1-5]$/.test(n.tagName) && !n.matches(".sec,details,.bn")){ D.push(n); n = n.nextElementSibling; } mal(h, D, "Overskrift"); });
-/* Tekst som står øverst i en gruppe: minst like stor som overskrifter på rammer, grafer og tabeller under, og synlig større enn vanlig tekst (1px). Overskriften på neste undergruppe er unntatt */
+/* Tekst som står øverst i en gruppe: minst like stor som overskrifter på rammer, grafer og tabeller under, og synlig større enn vanlig tekst (1px). I en hovedgruppe skal den være større enn alle overskriftene under; i en undergruppe er overskriften på neste nivå unntatt */
 document.querySelectorAll(".sb,.sbody").forEach(b => { const f = [...b.children].find(e => synlig(e) && !e.matches(UT)); if(!f || !f.matches("p,ul,.lead,.fork") || !f.nextElementSibling) return;
-  const s = Math.min(...alle(f).map(px)), D = []; for(let n = f.nextElementSibling; n; n = n.nextElementSibling) D.push(...alle(n).filter(e => !e.closest(".sh,summary")));
-  const e = D.find(e => e.closest(".bn,h2,h3,h4,h5,th") ? px(e) > s + .05 : px(e) > s - (app ? .3 : .95));
+  const s = Math.min(...alle(f).map(px)), D = [], hoved = !b.parentElement.parentElement.closest(".sec,details,section.fold"); for(let n = f.nextElementSibling; n; n = n.nextElementSibling) D.push(...alle(n).filter(e => hoved || !e.closest(".sh,summary")));
+  const e = D.find(e => e.closest(".sh,summary,.bn,h2,h3,h4,h5,th") ? px(e) > (hoved && e.closest(".sh,summary,h2,h3") ? s - .05 : s + .05) : px(e) > s - (app ? .3 : .95));
   if(e) feil.set("Innledning «" + tekst(f) + "»", `${s.toFixed(1)}px – under står «${tekst(e)}» med ${px(e).toFixed(1)}px`);
   /* Nedtrekkslistene i gruppen skal verken være større eller fetere enn innledningen */
   const w = Math.max(...alle(f).map(fet)), v = [...b.querySelectorAll("select")].find(e => synlig(e) && (px(e) > s + .05 || fet(e) > w));
