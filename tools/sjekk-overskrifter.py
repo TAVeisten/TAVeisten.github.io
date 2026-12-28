@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Sjekker at teksten blir mindre og står lenger inn for hvert nivå på en side.
 
-Bruk:  python3 tools/sjekk-overskrifter.py [--lenker] <fil eller adresse> [flere …]
+Bruk:  python3 tools/sjekk-overskrifter.py [--app] [--lenker] <fil eller adresse> [flere …]
+--app måler slik Claude-appen viser siden (Helse, Økonomi, Gambling, Golf, Jobbtavla): appen forstørrer all tekst, og tekst med
+relativ størrelse (em, %, rem, inherit) forstørres en gang til oppå det den arver. Størrelser i px forstørres bare én gang.
 --lenker skriver i tillegg ut lenkene på siden: «LENKE <adresse> | <teksten den står på>».
 Kjøres på alle sider som er endret, før de legges ut. Avslutter med 1 når den finner feil.
 Sidene åpnes i mobilbredde og stor bredde, med alle faner åpnet og alt utvidet.
@@ -17,9 +19,26 @@ Sider som henter dataene sine fra Claude (Jobbtavla), er tomme her og må måles
 import functools, glob, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 
-JS = r'''() => {
+JS = r'''(app) => {
 const UT = "button,.btn,.pill,.pills,.more,input,select,textarea,svg,mark,.sum,.grow,.addrow,.resetrow,.allrow,.controls,script,style,template";
-const px = e => parseFloat(getComputedStyle(e).fontSize), fet = e => +getComputedStyle(e).fontWeight || 400;
+const maalt = e => parseFloat(getComputedStyle(e).fontSize);
+/* Claude-appen: et element med egen skriftstørrelse forstørres. Er størrelsen relativ, regnes den av den allerede forstørrede teksten rundt */
+const K = 1.35, UA = "small,button,input,select,textarea,big,sub,sup,code,pre,h1,h2,h3,h4,h5,h6", regler = [], husk = new Map();
+const samle = L => { for(const r of L){ if(r.media && !matchMedia(r.media.mediaText).matches) continue; if(r.selectorText && r.style.fontSize) regler.push(r.selectorText); if(r.cssRules && r.cssRules.length) samle(r.cssRules); } };
+if(app) for(const s of document.styleSheets){ try{ samle(s.cssRules); }catch(e){} }
+const treffer = (e, s) => { try{ return e.matches(s); }catch(x){ return false; } };
+function iApp(e){
+  if(husk.has(e)) return husk.get(e);
+  const p = e.parentElement; let v;
+  if(!p) v = maalt(e) * K;
+  else if(!(e.style.fontSize || e.matches(UA) || regler.some(s => treffer(e, s)))) v = iApp(p);
+  else { const s = maalt(e), ps = maalt(p), f = p.style.getPropertyValue("font-size"), i = p.style.getPropertyPriority("font-size");
+    p.style.setProperty("font-size", ps * 2 + "px", "important"); const relativ = Math.abs(maalt(e) - s) > .01;
+    if(f) p.style.setProperty("font-size", f, i); else p.style.removeProperty("font-size");
+    v = (relativ ? iApp(p) * s / ps : s) * K; }
+  husk.set(e, v); return v;
+}
+const px = e => app ? iApp(e) : maalt(e), fet = e => +getComputedStyle(e).fontWeight || 400;
 const synlig = e => e.getClientRects().length > 0;
 const egen = e => [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim());
 const tekst = e => e.textContent.replace(/\s+/g, " ").trim().slice(0, 45);
@@ -43,7 +62,7 @@ document.querySelectorAll("h3:not(.sh),h4,h5,.bn").forEach(h => { if(h.closest(U
 /* Tekst som står øverst i en gruppe: minst like stor som overskriftene under, og synlig større enn vanlig tekst (1px) */
 document.querySelectorAll(".sb,.sbody").forEach(b => { const f = [...b.children].find(e => synlig(e) && !e.matches(UT)); if(!f || !f.matches("p,ul,.lead,.fork") || !f.nextElementSibling) return;
   const s = Math.min(...alle(f).map(px)), D = []; for(let n = f.nextElementSibling; n; n = n.nextElementSibling) D.push(...alle(n));
-  const e = D.find(e => e.closest(".sh,.bn,h2,h3,h4,h5,th,summary") ? px(e) > s + .05 : px(e) > s - .95);
+  const e = D.find(e => e.closest(".sh,.bn,h2,h3,h4,h5,th,summary") ? px(e) > s + .05 : px(e) > s - (app ? .3 : .95));
   if(e) feil.set("Innledning «" + tekst(f) + "»", `${s.toFixed(1)}px – under står «${tekst(e)}» med ${px(e).toFixed(1)}px`);
   /* Nedtrekkslistene i gruppen skal verken være større eller fetere enn innledningen */
   const w = Math.max(...alle(f).map(fet)), v = [...b.querySelectorAll("select")].find(e => synlig(e) && (px(e) > s + .05 || fet(e) > w));
@@ -88,7 +107,7 @@ def adresse(s):
     threading.Thread(target=t.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{t.server_port}/{fil}"
 
-def main(sider, vis_lenker=False):
+def main(sider, vis_lenker=False, app=False):
     funn = 0
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=chrome())
@@ -100,7 +119,7 @@ def main(sider, vis_lenker=False):
                 faner = g.locator('[role="tab"]:visible').count()
                 for i in range(max(1, faner)):
                     if faner: g.locator('[role="tab"]:visible').nth(i).click(); g.wait_for_timeout(300)
-                    apne_alt(g); d = g.evaluate(JS)
+                    apne_alt(g); d = g.evaluate(JS, app)
                     for a, navn in d["lenker"]:
                         if not a.startswith("http://127.0.0.1"): lenker.setdefault(a, navn)
                     r["grupper"] += d["grupper"]; r["tabeller"] += d["tabeller"]; r["feil"] += [x for x in d["feil"] if x not in r["feil"]]
@@ -114,6 +133,6 @@ def main(sider, vis_lenker=False):
     return 1 if funn else 0
 
 if __name__ == "__main__":
-    sider = [a for a in sys.argv[1:] if a != "--lenker"]
+    sider = [a for a in sys.argv[1:] if a not in ("--lenker", "--app")]
     if not sider: sys.exit(__doc__)
-    sys.exit(main(sider, "--lenker" in sys.argv))
+    sys.exit(main(sider, "--lenker" in sys.argv, "--app" in sys.argv))
