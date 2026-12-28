@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Sjekker at ingenting på en side er større eller fetere enn overskriften over.
+"""Sjekker at teksten blir mindre og står lenger inn for hvert nivå på en side.
 
-Bruk:  python3 tools/sjekk-overskrifter.py <fil eller adresse> [flere …]
+Bruk:  python3 tools/sjekk-overskrifter.py [--lenker] <fil eller adresse> [flere …]
+--lenker skriver i tillegg ut lenkene på siden: «LENKE <adresse> | <teksten den står på>».
 Kjøres på alle sider som er endret, før de legges ut. Avslutter med 1 når den finner feil.
 Sidene åpnes i mobilbredde og stor bredde, med alle faner åpnet og alt utvidet.
 
 Måler: grupper (overskrift mot alt inni), overskrifter inni en gruppe (mot det som følger) og
 kolonneoverskrifter (mot cellene i samme kolonne). Knapper, felt, søketreff og grafer er ikke med.
-Fanger ikke: plassering, innrykk og linjebryting. Det må ses på bilder av siden.
+Grupper inni grupper: undergruppens overskrift skal være mindre enn og stå lenger inn enn gruppens.
+Tekst i en gruppe skal aldri stå lenger ut til venstre enn overskriften.
+Fanger ikke: plassering ellers og linjebryting. Det må ses på bilder av siden.
 Sider som henter dataene sine fra Claude (Jobbtavla), er tomme her og må måles med prøvedata.
 """
-import glob, os, sys
+import functools, glob, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 
 JS = r'''() => {
@@ -37,7 +40,18 @@ document.querySelectorAll("h3:not(.sh),h4,h5,.bn").forEach(h => { if(h.closest(U
   const D = []; let n = h.nextElementSibling; while(n && !/^H[1-5]$/.test(n.tagName) && !n.matches(".sec,details,.bn")){ D.push(n); n = n.nextElementSibling; } mal(h, D, "Overskrift"); });
 document.querySelectorAll("table").forEach(t => { const R = [...t.rows], h = R[0]; if(!h || !h.cells.length || ![...h.cells].every(c => c.tagName === "TH")) return;
   [...h.cells].forEach(th => { if(tekst(th)) mal(th, R.slice(1).filter(r => !r.closest("tfoot") && !r.matches(".tot,.sumrad")).map(r => r.cells[th.cellIndex]).filter(Boolean), "Kolonne"); }); });
-return {tabeller: document.querySelectorAll("table").length, grupper: document.querySelectorAll(".sec,details,section.fold").length, feil: [...feil]};
+const GR = ".sec,section.fold,details", hodet = g => g.querySelector(":scope > .sh,:scope > h2,:scope > summary");
+const venstre = e => { const n = [...e.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()), o = document.createRange(); o.selectNodeContents(n); return Math.min(...[...o.getClientRects()].map(x => x.left)); };
+const kant = r => { const A = alle(r).filter(e => getComputedStyle(e).textAlign.match(/^(start|left)$/)); return A.length ? Math.min(...A.map(venstre)) : null; };
+document.querySelectorAll(GR).forEach(g => {
+  const h = hodet(g); if(!h || !synlig(h) || !alle(h).length) return;
+  const x = venstre(alle(h)[0]), s = px(alle(h)[0]), over = g.parentElement.closest(GR), oh = over && hodet(over), navn = "«" + tekst(h) + "»";
+  if(oh && synlig(oh) && alle(oh).length){ const o = alle(oh)[0];
+    if(venstre(o) > x - 1) feil.set("Innrykk " + navn, `står ikke lenger inn enn «${tekst(oh)}» (${x.toFixed(0)} mot ${venstre(o).toFixed(0)}px)`);
+    if(px(o) < s + .05) feil.set("Nivå " + navn, `er ikke mindre enn «${tekst(oh)}» (${s}px mot ${px(o)}px)`); }
+  [...g.children].filter(c => c !== h).forEach(c => { const k = kant(c); if(k !== null && k < x - 1) feil.set("Innrykk under " + navn, `teksten står lenger ut enn overskriften (${k.toFixed(0)} mot ${x.toFixed(0)}px)`); });
+});
+return {lenker: [...document.querySelectorAll("a[href]")].filter(a => /^https?:/.test(a.href)).map(a => [a.href, tekst(a) || a.title || a.getAttribute("aria-label") || ""]), tabeller: document.querySelectorAll("table").length, grupper: document.querySelectorAll(".sec,details,section.fold").length, feil: [...feil]};
 }'''
 
 def chrome():
@@ -54,12 +68,22 @@ def apne_alt(g):
     g.evaluate('document.querySelectorAll("details").forEach(d => d.open = true)')
     g.wait_for_timeout(300)
 
-def main(sider):
+def adresse(s):
+    """En fil åpnes gjennom en liten lokal tjener, så siden får lest datafilene ved siden av."""
+    if s.startswith("http"): return s
+    mappe, fil = os.path.split(os.path.abspath(s))
+    class Stille(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    t = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Stille, directory=mappe))
+    threading.Thread(target=t.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{t.server_port}/{fil}"
+
+def main(sider, vis_lenker=False):
     funn = 0
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=chrome())
         for s in sider:
-            adr = s if s.startswith("http") else "file://" + os.path.abspath(s)
+            adr, lenker = adresse(s), {}
             for bredde in (402, 1000):
                 g = b.new_page(viewport={"width": bredde, "height": 900}); g.goto(adr); g.wait_for_timeout(1500)
                 r = {"grupper": 0, "tabeller": 0, "feil": []}
@@ -67,14 +91,19 @@ def main(sider):
                 for i in range(max(1, faner)):
                     if faner: g.locator('[role="tab"]:visible').nth(i).click(); g.wait_for_timeout(300)
                     apne_alt(g); d = g.evaluate(JS)
+                    for a, navn in d["lenker"]:
+                        if not a.startswith("http://127.0.0.1"): lenker.setdefault(a, navn)
                     r["grupper"] += d["grupper"]; r["tabeller"] += d["tabeller"]; r["feil"] += [x for x in d["feil"] if x not in r["feil"]]
                 funn += len(r["feil"])
                 print(f"{s} ({bredde}px): {r['grupper']} grupper, {r['tabeller']} tabeller, {len(r['feil'])} feil")
                 for k, v in r["feil"]: print(f"  {k}: {v}")
                 if not r["grupper"] and not r["tabeller"]: print("  OBS: fant ingenting å måle på denne siden")
                 g.close()
+            if vis_lenker:
+                for a, navn in lenker.items(): print(f"  LENKE {a} | {navn}")
     return 1 if funn else 0
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2: sys.exit(__doc__)
-    sys.exit(main(sys.argv[1:]))
+    sider = [a for a in sys.argv[1:] if a != "--lenker"]
+    if not sider: sys.exit(__doc__)
+    sys.exit(main(sider, "--lenker" in sys.argv))
