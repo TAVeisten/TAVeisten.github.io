@@ -945,7 +945,8 @@ function sokStatus(){
 }
 var renderTopp0 = renderTopp; renderTopp = function(){ renderTopp0(); sokStatus(); };
 var renderFangster0 = renderFangster; renderFangster = function(){ renderFangster0(); sokStatus(); };
-var tq; document.getElementById("gQ").addEventListener("input", function(e){ clearTimeout(tq); tq = setTimeout(function(){ var v = e.target.value; state.toppQ = v; renderTopp(); setF("q", v); if (v.trim()) { openSec("topp"); openSec("fangster"); } }, 150); });
+/* Treffene tegnes først når du stopper å skrive et øyeblikk. Én bokstav treffer nesten alt og er tyngst å tegne, så da er ventetiden lengre */
+var tq; document.getElementById("gQ").addEventListener("input", function(e){ clearTimeout(tq); tq = setTimeout(function(){ var v = e.target.value; state.toppQ = v; renderTopp(); setF("q", v); if (v.trim()) { openSec("topp"); openSec("fangster"); } }, e.target.value.trim().length === 1 ? 1000 : 200); });
 document.getElementById("toppAar").addEventListener("change", function(e){ state.toppAar = e.target.value; renderTopp(); });
 document.getElementById("fAar").addEventListener("change", function(e){ setF("aar", e.target.value); });
 document.getElementById("fArt").addEventListener("change", function(e){ setF("art", e.target.value); });
