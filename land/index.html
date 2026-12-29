@@ -490,7 +490,7 @@ function tegn(rot, h){
     while(nf.firstChild !== n) gf.insertBefore(nf.firstChild, g); while(n.nextSibling) gf.append(n.nextSibling);
     g = gf; n = nf; }
 }
-view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ const før = !!F.q.trim(); F[k] = e.target.value; if(før !== !!F.q.trim()) delerEtterFilter(); vent(F[k], () => { skriver = true; render(); skriver = false; }); } });
+view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ const før = !!F.q.trim(); F[k] = e.target.value; e.target.classList.toggle("blaa", !!F[k]); if(før !== !!F.q.trim()) delerEtterFilter(); vent(F[k], () => { skriver = true; render(); skriver = false; }); } });
 /* Verdensdel (fra nedtrekkslista eller en stolpe under Fordeling): kartet åpnes, zoomer dit og siden ruller opp til kartet.
    Velges verdensdelen bort, går kartet tilbake til hele verden */
 function zoomDel(){

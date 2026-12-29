@@ -755,7 +755,7 @@ $("dir").addEventListener("click", () => { dir = -dir; render(); });
 /* Treffene tegnes først når du stopper å skrive et øyeblikk, så tunge lister ikke holder igjen tastetrykkene */
 /* Én bokstav treffer nesten alt og er tyngst å tegne, så da er ventetiden lengre: du rekker å skrive videre eller slette den */
 const vent = (tekst, f) => { clearTimeout(vent.t); vent.t = setTimeout(f, tekst.trim().length === 1 ? 1000 : 200); };
-$("q").addEventListener("input", () => vent($("q").value, render));
+$("q").addEventListener("input", () => { $("q").classList.toggle("on", !!$("q").value.trim()); vent($("q").value, render); });
 ["genre","age","when","seat","sort","hidePast","hideSpecial","scored"].forEach(k => $(k).addEventListener("change", () => { if(k === "sort") dir = DEFDIR[$("sort").value] || 1; render(); }));
 load();
 // Hold «har startet» riktig hvis siden står åpen
