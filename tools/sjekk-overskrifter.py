@@ -113,7 +113,8 @@ def som_appen(html):
         css = re.sub(r"([^{}]+)\{([^{}]*)\}", regel, css)
         return m.group(1) + grunn + "".join(egne) + css + m.group(3)
     stil.forst = False
-    html = re.sub(r"(<style[^>]*>)(.*?)(</style>)", stil, html, flags=re.S)
+    # «<style» kan også stå som tekst i et skript; skriptene skal være urørt
+    html = "".join(d if d.startswith("<script") else re.sub(r"(<style[^>]*>)(.*?)(</style>)", stil, d, flags=re.S) for d in re.split(r"(<script\b.*?</script>)", html, flags=re.S))
     js = """<script>(() => { const K = %s, gang = v => String(v).replace(/^([0-9.]+)px$/, (m, n) => n * K + "px"), D = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "style");
       Object.defineProperty(HTMLElement.prototype, "style", {configurable:true, set(v){ D.set.call(this, v); }, get(){ return new Proxy(D.get.call(this), {
         set(t, n, v){ t[n] = n === "fontSize" ? gang(v) : n === "cssText" ? v.replace(/font-size:([0-9.]+)px/, (m, x) => `font-size:${x * K}px`) : v; return true; },
