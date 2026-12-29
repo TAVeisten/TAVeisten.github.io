@@ -578,7 +578,7 @@ function fitRtHead(){ const rn = document.querySelector(".h-rt .rtname"); if(rn 
 addEventListener("resize", fitRtHead); document.fonts && document.fonts.ready.then(fitRtHead); setTimeout(fitRtHead, 0);
 
 const MORE = `<span class="tmore" role="button" tabindex="0" aria-expanded="false">Vis alt</span>`;
-function markCut(){ requestAnimationFrame(() => { document.querySelectorAll("#list [data-full]:not(.open)").forEach(fitEl); visSkjulte(); }); }
+function markCut(){ requestAnimationFrame(() => { fitAlle([...document.querySelectorAll("#list [data-full]:not(.open)")]); visSkjulte(); }); }
 /* Når et søketreff står i den delen av filmteksten som er kortet bort, vises hele teksten */
 function visSkjulte(){ const w = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean); if(!w.length) return;
   document.querySelectorAll("#list .plot.cut").forEach(p => { const hele = p.dataset.full.toLowerCase(), vist = p.querySelector(".tx").textContent.toLowerCase(); if(w.some(x => hele.includes(x) && !vist.includes(x))) togEl(p); }); }
@@ -587,12 +587,17 @@ const dagKort = d => { const t = new Date(d + "T12:00:00"); return ["søn","man"
 /* Søketreffet markeres også i tekst som er kortet eller åpnet */
 function markTx(tx){ if($("q").value.trim()) tx.innerHTML = merk(tx.textContent); }
 // Lang tekst kortes til maks antall linjer med «…» og «Vis alt» rett etter siste ord
-function fitEl(el){ if(!el.offsetParent) return;
-  const tx = el.querySelector(".tx"), full = el.dataset.full, max = parseFloat(getComputedStyle(el).lineHeight) * (+el.dataset.lines || 1) + 3;
-  el.classList.remove("cut"); tx.textContent = full; if(el.offsetHeight <= max) return markTx(tx);
-  el.classList.add("cut"); let lo = 1, hi = full.length - 1;
-  while(lo < hi){ const m = (lo + hi + 1) >> 1; tx.textContent = full.slice(0, m).trimEnd().replace(/[.,;:–-]+$/,"") + "…"; if(el.offsetHeight <= max) lo = m; else hi = m - 1; }
-  tx.textContent = full.slice(0, lo).trimEnd().replace(/[.,;:–-]+$/,"") + "…"; markTx(tx); }
+// Alle tekstene prøves samtidig (først endres alle, så måles alle); målt én og én må nettleseren regne ut hele siden på nytt for hver tekst
+const fitEl = el => fitAlle([el]);
+function fitAlle(els){
+  const A = els.filter(el => el.offsetParent).map(el => ({el, tx: el.querySelector(".tx"), full: el.dataset.full, max: parseFloat(getComputedStyle(el).lineHeight) * (+el.dataset.lines || 1) + 3}));
+  const kort = (x, n) => { x.tx.textContent = x.full.slice(0, n).trimEnd().replace(/[.,;:–-]+$/,"") + "…"; }, plass = x => x.el.offsetHeight <= x.max;
+  A.forEach(x => { x.el.classList.remove("cut"); x.tx.textContent = x.full; });
+  const lange = A.filter(x => !plass(x)); lange.forEach(x => { x.el.classList.add("cut"); x.lo = 1; x.hi = x.full.length - 1; });
+  for(let L; (L = lange.filter(x => x.lo < x.hi)).length;){
+    L.forEach(x => { x.m = (x.lo + x.hi + 1) >> 1; kort(x, x.m); });
+    L.map(plass).forEach((ok, i) => { if(ok) L[i].lo = L[i].m; else L[i].hi = L[i].m - 1; }); }
+  lange.forEach(x => kort(x, x.lo)); A.forEach(x => markTx(x.tx)); }
 function togEl(el){ const o = el.classList.toggle("open"), b = el.querySelector(".tmore"), st = el.closest(".stub"); if(st) st.classList.toggle("open", o);
   b.textContent = o ? "Vis mindre" : "Vis alt"; b.setAttribute("aria-expanded", String(o));
   if(o){ el.classList.remove("cut"); el.querySelector(".tx").textContent = el.dataset.full; markTx(el.querySelector(".tx")); } else { fitEl(el); if(el.classList.contains("plot")) __shutView(el.closest(".row")); } }
@@ -748,7 +753,8 @@ $("thead").addEventListener("click", e => { const b = e.target.closest("button")
   render(); });
 $("dir").addEventListener("click", () => { dir = -dir; render(); });
 /* Treffene tegnes først når du stopper å skrive et øyeblikk, så tunge lister ikke holder igjen tastetrykkene */
-const vent = (tekst, f) => { clearTimeout(vent.t); if(tekst) vent.t = setTimeout(f, 200); else f(); };
+/* Én bokstav treffer nesten alt og er tyngst å tegne, så da er ventetiden lengre: du rekker å skrive videre eller slette den */
+const vent = (tekst, f) => { clearTimeout(vent.t); vent.t = setTimeout(f, tekst.trim().length === 1 ? 1000 : 200); };
 $("q").addEventListener("input", () => vent($("q").value, render));
 ["genre","age","when","seat","sort","hidePast","hideSpecial","scored"].forEach(k => $(k).addEventListener("change", () => { if(k === "sort") dir = DEFDIR[$("sort").value] || 1; render(); }));
 load();

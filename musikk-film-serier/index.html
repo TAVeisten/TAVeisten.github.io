@@ -387,7 +387,8 @@ let nytt = {sett:"", snap:{}, items:[], varsel:{}}, nyttSeenLocal = store.get("m
 const F = { so:"", fv:"", tv2:"", gq:"", tj:"", st:"", fs:"", tl:"", tg:"", ml:"", md:"", bl:"", bd:"", pl:"", pd:"" };
 
 /* ---------- tid ---------- */
-const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+/* Én ferdig formaterer brukes om igjen: Safari bruker lang tid på å lage en ny for hvert tall og hver dato */
+const osloDateF = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}), osloDate = d => osloDateF.format(d);
 const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
 /* Dato som 02.12.2026, likt på alle sidene med ↻-knappen */
 function stamp(d){ return "<span class=\"nw\"><b>" + d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(d) + "</b></span>"; }
@@ -419,8 +420,8 @@ function showStatus(){
   const line = t => `<span class="sl">${t}</span>`;
   $("status").innerHTML = line("Oppdatert " + stamp(savedAt || new Date(data.updated))) + line("Siden lastet " + stamp(loadedAt));
 }
-const dShort = iso => new Date(iso + (iso.length === 10 ? "T12:00:00" : "")).toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"});
-const dLong = iso => new Date(iso + "T12:00:00").toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Oslo"});
+const dShortF = new Intl.DateTimeFormat("nb-NO",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Oslo"}), dShort = iso => dShortF.format(new Date(iso + (iso.length === 10 ? "T12:00:00" : "")));
+const dLongF = new Intl.DateTimeFormat("nb-NO",{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Oslo"}), dLong = iso => dLongF.format(new Date(iso + "T12:00:00"));
 const dayName = iso => { const w = new Date(iso).toLocaleDateString("nb-NO",{weekday:"long",timeZone:"Europe/Oslo"}); return w.charAt(0).toUpperCase() + w.slice(1); };
 /* Dagen en episode kommer hos deg: første valgte ukedag fra og med sendedagen (norsk tid). Uten ukedag: sendedagen */
 const noDate = (a, dag) => {
@@ -1322,7 +1323,8 @@ view$.addEventListener("click", e => {
 /* Felles søk: gjelder alle fanene; Enter lukker tastaturet, × tømmer søket */
 /* Treff-lista åpnes når søket endres, så treffene alltid synes */
 /* Treffene tegnes først når du stopper å skrive et øyeblikk, så tunge lister ikke holder igjen tastetrykkene */
-const vent = (tekst, f) => { clearTimeout(vent.t); if(tekst) vent.t = setTimeout(f, 200); else f(); };
+/* Én bokstav treffer nesten alt og er tyngst å tegne, så da er ventetiden lengre: du rekker å skrive videre eller slette den */
+const vent = (tekst, f) => { clearTimeout(vent.t); vent.t = setTimeout(f, tekst.trim().length === 1 ? 1000 : 200); };
 $("gq").addEventListener("input", e => { F.gq = e.target.value; vent(F.gq, () => { sokVis = true; back = null; [...shut].forEach(id => { if(id.startsWith("hit-")) shut.delete(id); }); render(); }); });
 $("gq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); e.target.blur(); } });
 $("gqX").addEventListener("click", e => { e.currentTarget.blur(); F.gq = ""; sokVis = false; back = null; render(); });

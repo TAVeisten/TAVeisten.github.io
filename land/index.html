@@ -475,7 +475,8 @@ document.addEventListener("pointerdown", e => { if(e.target.closest(".sx")) e.pr
 document.addEventListener("click", e => { const x = e.target.closest(".sx"); if(!x) return; e.stopImmediatePropagation();
   const i = x.parentElement.querySelector("input"); i.value = ""; i.dispatchEvent(new Event("input", {bubbles:true})); }, true);
 /* Treffene tegnes først når du stopper å skrive et øyeblikk, så tunge lister ikke holder igjen tastetrykkene */
-const vent = (tekst, f) => { clearTimeout(vent.t); if(tekst) vent.t = setTimeout(f, 200); else f(); };
+/* Én bokstav treffer nesten alt og er tyngst å tegne, så da er ventetiden lengre: du rekker å skrive videre eller slette den */
+const vent = (tekst, f) => { clearTimeout(vent.t); vent.t = setTimeout(f, tekst.trim().length === 1 ? 1000 : 200); };
 /* Søkefeltet du skriver i, blir stående når treffene tegnes, så tastaturet og det du skriver ikke forstyrres. Resten av siden byttes ut rundt det */
 let skriver = false;
 function tegn(rot, h){
