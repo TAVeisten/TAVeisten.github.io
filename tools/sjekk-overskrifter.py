@@ -6,7 +6,7 @@ Filer som åpnes i Claude-appen (de som har «window.claude» i koden), vises og
 endrer skriften (fet, tallformat, em, inherit) uten å ha en størrelse i px eller rem, forstørres en gang til oppå det den arver. Det samme gjelder tekst med endret bokstavavstand, også når størrelsen er fast, og kulepunktene i lister.
 --bilde <fil> lagrer et bilde av hele siden i mobilbredde, slik appen viser den.
 --lenker skriver i tillegg ut lenkene på siden: «LENKE <adresse> | <teksten den står på>».
-Kjøres på alle sider som er endret, før de legges ut. Avslutter med 1 når den finner feil.
+Kjøres når tekststørrelser, overskrifter eller oppsett er endret, eller noe nytt er lagt til, før siden legges ut. Avslutter med 1 når den finner feil.
 Sidene åpnes i mobilbredde og stor bredde, med alle faner åpnet og alt utvidet.
 
 Måler: søkemerket (ingen luft på sidene), grupper (overskrift mot alt inni), overskrifter inni en gruppe (mot det som følger),
