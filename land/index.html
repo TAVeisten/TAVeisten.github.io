@@ -66,11 +66,12 @@ button,select,input{font:inherit;color:inherit}
 .ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
 .controls .sfelt{grid-column:1/-1;position:relative;display:block;min-width:0}
 /* Krysset som tømmer søket: står så lenge det er tekst i feltet, likt på alle sidene */
+.controls input[type="search"]:focus{border-color:var(--hl-ink);outline:none}
 .sx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer;padding:0}
 .sx[hidden]{display:none}
 .sx:hover{color:var(--ink)}
 input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
-.controls input[type="search"]{padding-right:42px;-webkit-appearance:none;appearance:none;border:1.5px solid var(--faint);padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%;background-size:16px}
+.controls input[type="search"]{padding-right:42px;-webkit-appearance:none;appearance:none;border:1.5px solid var(--faint);border-radius:10px;min-height:42px;padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%;background-size:16px}
 .nullrow{display:flex;justify-content:flex-end;margin:0 0 8px}
 .ctl.on{background-color:var(--hl);border-color:var(--hl-line);color:var(--hl-ink)}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.88rem;font-weight:600}
@@ -413,7 +414,7 @@ function render(){
   if(!sok || [...DELER, ...TYPER.map(t => TYPETXT[t])].some(k => ord.some(w => k.toLowerCase().includes(w)))) h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", gDel, DELER)}${bars("Jobb eller privat", "type", gType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
 
   const y = window.scrollY, act = document.activeElement, ak = act && act.tagName === "INPUT" && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
-  $("view").innerHTML = h;
+  tegn($("view"), h);
   /* Åpne alle / Lukk alle: egen linje rett over første seksjon, til høyre */
   const s0 = $("view").querySelector(".sec"); if(s0) s0.before(allRow);
   const slot = $("mapslot"); if(slot){ slot.replaceWith(mapBox()); if(map) map.invalidateSize(); else initMap(); }
@@ -472,10 +473,22 @@ view$.addEventListener("click", e => {
 /* Krysset i søkefeltet: tømmer søket. Tastaturet blir stående hvis det var oppe */
 document.addEventListener("pointerdown", e => { if(e.target.closest(".sx")) e.preventDefault(); });
 document.addEventListener("click", e => { const x = e.target.closest(".sx"); if(!x) return; e.stopImmediatePropagation();
-  const i = x.parentElement.querySelector("input"), skrev = document.activeElement === i;
-  i.value = ""; i.dispatchEvent(new Event("input", {bubbles:true}));
-  if(!skrev && document.activeElement && document.activeElement.type === "search") document.activeElement.blur(); }, true);
-view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ const før = !!F.q.trim(); F[k] = e.target.value; if(før !== !!F.q.trim()) delerEtterFilter(); render(); } });
+  const i = x.parentElement.querySelector("input"); i.value = ""; i.dispatchEvent(new Event("input", {bubbles:true})); }, true);
+/* Treffene tegnes først når du stopper å skrive et øyeblikk, så tunge lister ikke holder igjen tastetrykkene */
+const vent = (tekst, f) => { clearTimeout(vent.t); if(tekst) vent.t = setTimeout(f, 200); else f(); };
+/* Søkefeltet du skriver i, blir stående når treffene tegnes, så tastaturet og det du skriver ikke forstyrres. Resten av siden byttes ut rundt det */
+let skriver = false;
+function tegn(rot, h){
+  const felt = document.activeElement, ny = document.createElement("div"); ny.innerHTML = h;
+  let n = ny.querySelector('input[type="search"]'), g = felt;
+  if(!skriver || !n || !rot.contains(felt) || felt.type !== "search"){ rot.innerHTML = h; return; }
+  felt.className = n.className;
+  while(g !== rot){ const gf = g.parentNode, nf = n.parentNode;
+    while(gf.firstChild !== g) gf.firstChild.remove(); while(g.nextSibling) g.nextSibling.remove();
+    while(nf.firstChild !== n) gf.insertBefore(nf.firstChild, g); while(n.nextSibling) gf.append(n.nextSibling);
+    g = gf; n = nf; }
+}
+view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ const før = !!F.q.trim(); F[k] = e.target.value; if(før !== !!F.q.trim()) delerEtterFilter(); vent(F[k], () => { skriver = true; render(); skriver = false; }); } });
 /* Verdensdel (fra nedtrekkslista eller en stolpe under Fordeling): kartet åpnes, zoomer dit og siden ruller opp til kartet.
    Velges verdensdelen bort, går kartet tilbake til hele verden */
 function zoomDel(){

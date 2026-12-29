@@ -78,7 +78,7 @@ input.ctl{-webkit-appearance:none;appearance:none}
 /* Filter som ikke står på «alle» er lyseblå, så du ser at noe fortsatt er valgt */
 .ctl.on{background:var(--chip);color:var(--chip-ink);border-color:var(--chip-line);font-weight:600}
 /* Søkefelt: tydelig ramme og forstørrelsesglass, som i Konsertkalender Norge */
-#q{border:1.5px solid var(--faint);padding-left:34px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 11px 50%/16px}
+#q{border:1.5px solid var(--faint);font-weight:400;padding-left:34px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A92A0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 11px 50%/16px}
 #q:focus{border-color:var(--chip-ink);outline:none}
 .checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 2px 12px;font-size:.88rem;color:var(--muted)}
 .checks label{display:flex;align-items:center;gap:6px;cursor:pointer}
@@ -578,7 +578,10 @@ function fitRtHead(){ const rn = document.querySelector(".h-rt .rtname"); if(rn 
 addEventListener("resize", fitRtHead); document.fonts && document.fonts.ready.then(fitRtHead); setTimeout(fitRtHead, 0);
 
 const MORE = `<span class="tmore" role="button" tabindex="0" aria-expanded="false">Vis alt</span>`;
-function markCut(){ requestAnimationFrame(() => document.querySelectorAll("#list [data-full]:not(.open)").forEach(fitEl)); }
+function markCut(){ requestAnimationFrame(() => { document.querySelectorAll("#list [data-full]:not(.open)").forEach(fitEl); visSkjulte(); }); }
+/* Når et søketreff står i den delen av filmteksten som er kortet bort, vises hele teksten */
+function visSkjulte(){ const w = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean); if(!w.length) return;
+  document.querySelectorAll("#list .plot.cut").forEach(p => { const hele = p.dataset.full.toLowerCase(), vist = p.querySelector(".tx").textContent.toLowerCase(); if(w.some(x => hele.includes(x) && !vist.includes(x))) togEl(p); }); }
 /* Dato foran klokkeslettet når søket viser visninger fra flere dager, for eksempel «fre 12.12.» */
 const dagKort = d => { const t = new Date(d + "T12:00:00"); return ["søn","man","tir","ons","tor","fre","lør"][t.getDay()] + " " + t.getDate() + "." + (t.getMonth() + 1) + "."; };
 /* Søketreffet markeres også i tekst som er kortet eller åpnet */
@@ -744,7 +747,10 @@ $("thead").addEventListener("click", e => { const b = e.target.closest("button")
   if($("sort").value === b.dataset.sort) dir = -dir; else { $("sort").value = b.dataset.sort; dir = DEFDIR[b.dataset.sort] || 1; }
   render(); });
 $("dir").addEventListener("click", () => { dir = -dir; render(); });
-["q","genre","age","when","seat","sort","hidePast","hideSpecial","scored"].forEach(k => $(k).addEventListener(k === "q" ? "input" : "change", () => { if(k === "sort") dir = DEFDIR[$("sort").value] || 1; render(); }));
+/* Treffene tegnes først når du stopper å skrive et øyeblikk, så tunge lister ikke holder igjen tastetrykkene */
+const vent = (tekst, f) => { clearTimeout(vent.t); if(tekst) vent.t = setTimeout(f, 200); else f(); };
+$("q").addEventListener("input", () => vent($("q").value, render));
+["genre","age","when","seat","sort","hidePast","hideSpecial","scored"].forEach(k => $(k).addEventListener("change", () => { if(k === "sort") dir = DEFDIR[$("sort").value] || 1; render(); }));
 load();
 // Hold «har startet» riktig hvis siden står åpen
 setInterval(render, 60e3);
