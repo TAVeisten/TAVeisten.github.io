@@ -9,7 +9,7 @@ endrer skriften (fet, tallformat, em, inherit) uten å ha en størrelse i px ell
 Kjøres på alle sider som er endret, før de legges ut. Avslutter med 1 når den finner feil.
 Sidene åpnes i mobilbredde og stor bredde, med alle faner åpnet og alt utvidet.
 
-Måler: grupper (overskrift mot alt inni), overskrifter inni en gruppe (mot det som følger),
+Måler: søkemerket (ingen luft på sidene), grupper (overskrift mot alt inni), overskrifter inni en gruppe (mot det som følger),
 innledningen øverst i en gruppe (større enn alle overskriftene under, minst like stor som navn på rammer og kolonner, og større enn teksten) og kolonneoverskrifter (mot cellene i samme
 kolonne). Alle linjene i en overskrift måles hver for seg. Nedtrekkslister måles bare mot innledningen. Knapper, andre felt, søketreff og grafer er ikke med.
 Grupper inni grupper: undergruppens overskrift skal være mindre enn og stå lenger inn enn gruppens.
@@ -53,6 +53,9 @@ document.querySelectorAll(".sb,.sbody").forEach(b => { const f = [...b.children]
   if(v) feil.set("Innledning mot nedtrekksliste «" + tekst(f) + "»", `${s.toFixed(1)}px/${w} – under står en nedtrekksliste med ${px(v).toFixed(1)}px/${fet(v)}`); });
 document.querySelectorAll("table").forEach(t => { const R = [...t.rows], h = R[0]; if(!h || !h.cells.length || ![...h.cells].every(c => c.tagName === "TH")) return;
   [...h.cells].forEach(th => { if(tekst(th)) mal(th, R.slice(1).filter(r => !r.closest("tfoot") && !r.matches(".tot,.sumrad")).map(r => r.cells[th.cellIndex]).filter(Boolean), "Kolonne"); }); });
+/* Søkemerket: bare så bredt som treffet */
+{ const m = document.createElement("mark"); m.className = "q"; m.textContent = "x"; document.body.append(m); const c = getComputedStyle(m);
+  if([c.paddingLeft, c.paddingRight, c.marginLeft, c.marginRight].some(v => parseFloat(v))) feil.set("Søkemerket", `har luft på sidene (padding ${c.paddingLeft}, margin ${c.marginLeft}) – skal være 0`); m.remove(); }
 const GR = ".sec,section.fold,details", hodet = g => g.querySelector(":scope > .sh,:scope > h2,:scope > summary");
 const venstre = e => { const n = [...e.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()), o = document.createRange(); o.selectNodeContents(n); return Math.min(...[...o.getClientRects()].map(x => x.left)); };
 const kant = r => { const A = alle(r).filter(e => getComputedStyle(e).textAlign.match(/^(start|left)$/)); return A.length ? Math.min(...A.map(venstre)) : null; };
