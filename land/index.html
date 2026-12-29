@@ -66,6 +66,7 @@ button,select,input{font:inherit;color:inherit}
 .ctl{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:16px;width:100%}
 .controls .sfelt{grid-column:1/-1;position:relative;display:block;min-width:0}
 /* Krysset som tømmer søket: står så lenge det er tekst i feltet, likt på alle sidene */
+.controls input.blaa{color:var(--hl-ink)}
 .controls input[type="search"]:focus{border-color:var(--hl-ink);outline:none}
 .sx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer;padding:0}
 .sx[hidden]{display:none}
@@ -392,7 +393,7 @@ function render(){
   const on = k => F[k] ? " on" : "";
   /* Søk, filtre og «Nullstill alt» står over seksjonene, så de er der også når «Alle land» er lukket */
   let top = `<div class="controls">
-      <span class="sfelt"><input class="ctl" type="search" data-k="q" value="${esc(F.q)}" aria-label="Søk etter land, verdensdel, jobb eller privat"><button type="button" class="sx" aria-label="Tøm søket"${F.q ? "" : " hidden"}>×</button></span>
+      <span class="sfelt"><input class="ctl${F.q ? " blaa" : ""}" type="search" data-k="q" value="${esc(F.q)}" aria-label="Søk etter land, verdensdel, jobb eller privat"><button type="button" class="sx" aria-label="Tøm søket"${F.q ? "" : " hidden"}>×</button></span>
       ${sok ? "" : `<select class="ctl${on("del")}" data-k="del" aria-label="Verdensdel"><option value="">Alle verdensdeler</option>${DELER.filter(d => cDel[d]).map(d => `<option${F.del === d ? " selected" : ""}>${d}</option>`).join("")}</select>
       <select class="ctl${on("type")}" data-k="type" aria-label="Jobb eller privat"><option value="">Jobb og privat</option>${TYPER.map(t => `<option value="${t}"${F.type === t ? " selected" : ""}>Bare ${TYPETXT[t].toLowerCase()}</option>`).join("")}</select>`}
     </div>`;
