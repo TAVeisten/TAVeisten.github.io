@@ -897,7 +897,7 @@ function vSerier(){
   h += sect("wait", "Venter på", groups.filter(([k]) => by[k]).length || ant(0, 0, "serier"), body || `<div class="empty">Ingen serier her.</div>`, 2);
   /* Alle tjenestene står i grafen, også de med 0 etter søk og filter */
   const tjc = Object.fromEntries(all.map(x => [tjNavn(x[0]), 0])); all.map(x => x[0]).filter(s => mS(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => tjc[tjNavn(s)]++);
-  if(Object.keys(tjc).length) h += sect("fordeling", "Grafer", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 99)}</div>`, 2);
+  if(Object.keys(tjc).length) h += sect("fordeling", "Graf", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 99)}</div>`, 2);
   return h;
 }
 
@@ -943,7 +943,7 @@ function vFerdig(){
     body += `<div class="it">${tvLink(f.tv, f.t)}${f.s ? `<span>${esc(f.s)}</span>` : ""}${ns && MV.ny ? ` <span class="tag hl">${esc(ns.txt)}</span>` : ""}${f.tv || !MV.tv ? "" : ` <span class="tag">Uten TVmaze</span>`}${edit ? `<button class="btn" data-a="endresett" data-k="sett" data-t="${esc(f.t)}">Endre</button>` : ""}</div>`; });
   const sc = countAll(data.ferdig, data.ferdig.filter(fq), sGr);
   if(!Object.keys(sc).length) return h + sect("fe-liste", "Serier", ant(0, data.ferdig.length, "serier"), body, 2);
-  return h + sect("fe-liste", "Serier", ant(list.length, data.ferdig.length, "serier"), `<div class="fs">${body}</div>`, 2) + sect("fe-graf", "Grafer", null, `<div class="charts">${bars("Antall sesonger", sc, "fs", F.fs, 6)}</div>`, 2);
+  return h + sect("fe-liste", "Serier", ant(list.length, data.ferdig.length, "serier"), `<div class="fs">${body}</div>`, 2) + sect("fe-graf", "Graf", null, `<div class="charts">${bars("Antall sesonger", sc, "fs", F.fs, 6)}</div>`, 2);
 }
 
 function vTopp(){
