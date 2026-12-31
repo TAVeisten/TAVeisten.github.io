@@ -155,6 +155,9 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .form label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);background:var(--band);color:var(--band-ink);padding:9px 14px;border-radius:10px;font-size:.9rem;z-index:50;max-width:92vw}
 .toast.err{background:var(--err);color:var(--err-ink)}
+/* Når en boks er åpen, står siden bak stille, og bare boksen ruller */
+html:has(.overlay){overflow:hidden}
+.overlay .dlg{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .overlay{position:fixed;inset:0;background:rgba(10,10,20,.45);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
 .overlay .dlg{max-width:460px;width:100%;margin:0;max-height:90vh;overflow:auto}
 .overlay h3{margin:0 0 6px;font-size:1.05rem}
@@ -285,7 +288,7 @@ const store = { get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.
 const DELER = ["Afrika","Asia","Europa","Nord-Amerika","Oseania","Sør-Amerika"];
 const TYPER = ["Jobb","Privat","Begge"];
 const TYPETXT = {Jobb:"Jobb", Privat:"Privat", Begge:"Jobb og privat"};
-/* Når siden åpnes er Kart, Alle land og Fordeling åpne og verdensdelene lukket */
+/* Når siden åpnes er Kart, Alle land og Grafer åpne og verdensdelene lukket */
 const LUKKET0 = DELER.map(d => "d-" + d);
 /* Med søk eller filter åpnes verdensdelene med treff; uten søk og filter lukkes de igjen */
 function delerEtterFilter(){ const på = !!(F.q.trim() || F.del || F.type); DELER.forEach(d => på ? shut.delete("d-" + d) : shut.add("d-" + d)); if(F.q.trim()){ shut.delete("liste"); shut.delete("fordeling"); } }
@@ -375,7 +378,7 @@ function render(){
 
   allRow.querySelector("button").textContent = shut.size ? "Åpne alle" : "Lukk alle";
   let h = "";
-  /* Mens du søker, står bare seksjonene med treff: lista, og Fordeling når søket passer med en verdensdel eller jobb/privat */
+  /* Mens du søker, står bare seksjonene med treff: lista, og Grafer når søket passer med en verdensdel eller jobb/privat */
   const sok = F.q.trim();
   /* Kart */
   if(!sok) h += sec("kart", "Kart", null,
@@ -410,9 +413,9 @@ function render(){
   if(!sok || hits.length) h += sec("liste", "Alle land", grp.length, lb);
   h = top + h;
 
-  /* Fordeling: hver graf teller landene som passer med søket, eller med det andre filteret når du ikke søker; valget i grafen selv vises som markert stolpe */
+  /* Grafer: hver graf teller landene som passer med søket, eller med det andre filteret når du ikke søker; valget i grafen selv vises som markert stolpe */
   const gDel = count(L.filter(x => sok ? qOk(x) : !F.type || x.type === F.type), "del"), gType = count(L.filter(x => sok ? qOk(x) : !F.del || x.del === F.del), "type");
-  if(!sok || [...DELER, ...TYPER.map(t => TYPETXT[t])].some(k => ord.some(w => k.toLowerCase().includes(w)))) h += sec("fordeling", "Fordeling", null, `<div class="charts">${bars("Per verdensdel", "del", gDel, DELER)}${bars("Jobb eller privat", "type", gType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
+  if(!sok || [...DELER, ...TYPER.map(t => TYPETXT[t])].some(k => ord.some(w => k.toLowerCase().includes(w)))) h += sec("fordeling", "Grafer", null, `<div class="charts">${bars("Per verdensdel", "del", gDel, DELER)}${bars("Jobb eller privat", "type", gType, TYPER)}</div><p class="note" style="margin-top:0">Trykk på en stolpe for å filtrere lista. En verdensdel zoomer også kartet dit.</p>`);
 
   const y = window.scrollY, act = document.activeElement, ak = act && act.tagName === "INPUT" && act.dataset ? act.dataset.k : null, pos = act && act.selectionStart;
   tegn($("view"), h);
@@ -491,7 +494,7 @@ function tegn(rot, h){
     g = gf; n = nf; }
 }
 view$.addEventListener("input", e => { const k = e.target.dataset.k; if(k && e.target.type === "search"){ const før = !!F.q.trim(); F[k] = e.target.value; e.target.classList.toggle("blaa", !!F[k]); if(før !== !!F.q.trim()) delerEtterFilter(); vent(F[k], () => { skriver = true; render(); skriver = false; }); } });
-/* Verdensdel (fra nedtrekkslista eller en stolpe under Fordeling): kartet åpnes, zoomer dit og siden ruller opp til kartet.
+/* Verdensdel (fra nedtrekkslista eller en stolpe under Grafer): kartet åpnes, zoomer dit og siden ruller opp til kartet.
    Velges verdensdelen bort, går kartet tilbake til hele verden */
 function zoomDel(){
   if(F.del && shut.has("kart")){ shut.delete("kart"); render(); }
@@ -631,6 +634,12 @@ async function initMap(){
   markMap();
   if(valgt){ const x = data && data.land.find(l => l.navn === valgt); const b = x && mainBounds(x.kart); if(b) map.fitBounds(b, {padding:[24,24], maxZoom:7}); }
 }
+/* Et drag i en åpen boks ruller bare boksen: der ingenting kan rulles, stoppes draget, så siden bak ikke flytter seg */
+document.addEventListener("touchmove", e => {
+  const o = e.target.closest && e.target.closest(".overlay"); if(!o || e.touches.length > 1) return;
+  for(let n = e.target; n && n !== o; n = n.parentElement){ const v = getComputedStyle(n).overflowY; if((v === "auto" || v === "scroll") && n.scrollHeight > n.clientHeight + 1) return; }
+  if(e.cancelable) e.preventDefault();
+}, {passive:false});
 function dialog(kart){
   const x = kart ? data.land.find(l => l.kart === kart) : null;
   const o = document.createElement("div"); o.className = "overlay";

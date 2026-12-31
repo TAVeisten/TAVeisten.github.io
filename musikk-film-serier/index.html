@@ -268,6 +268,9 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .cand{margin-top:6px;font-size:.85rem}.cand button{display:block;width:100%;text-align:left;margin:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);background:var(--band);color:var(--band-ink);padding:9px 14px;border-radius:10px;font-size:.9rem;z-index:50;max-width:92vw}
 .toast.err{background:var(--err);color:var(--err-ink)}
+/* Når en boks er åpen, står siden bak stille, og bare boksen ruller */
+html:has(.overlay){overflow:hidden}
+.overlay .dlg{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .overlay{position:fixed;inset:0;background:rgba(10,10,20,.45);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
 .overlay .dlg{max-width:460px;width:100%;margin:0;max-height:90vh;overflow:auto}
 .overlay h3{margin:0 0 6px;font-size:1.05rem}
@@ -861,7 +864,7 @@ function grpBtns(){
     kids[0].before(r);
   });
 }
-/* Tallet bak overskriften: en liste viser antall rader med ord («12 av 92 serier»), en gruppe med undergrupper antall undergrupper, Fordeling ingen tall (null) */
+/* Tallet bak overskriften: en liste viser antall rader med ord («12 av 92 serier»), en gruppe med undergrupper antall undergrupper, Grafer ingen tall (null) */
 const ENT = {serier:"serie", filmer:"film", låter:"låt", grupper:"gruppe"};
 const ant = (a, b, u) => (a === b ? b : a + " av " + b) + " " + (b === 1 ? (ENT[u] || u) : u);
 function sect(id, title, n, body, lvl){
@@ -893,7 +896,7 @@ function vSerier(){
   h += sect("wait", "Venter på", groups.filter(([k]) => by[k]).length || ant(0, 0, "serier"), body || `<div class="empty">Ingen serier her.</div>`, 2);
   /* Alle tjenestene står i grafen, også de med 0 etter søk og filter */
   const tjc = Object.fromEntries(all.map(x => [tjNavn(x[0]), 0])); all.map(x => x[0]).filter(s => mS(s) && (!F.st || (F.st === "notv" ? !s.tv : info(s).k === F.st))).forEach(s => tjc[tjNavn(s)]++);
-  if(Object.keys(tjc).length) h += sect("fordeling", "Fordeling", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 99)}</div>`, 2);
+  if(Object.keys(tjc).length) h += sect("fordeling", "Grafer", null, `<div class="charts">${bars("Serier per tjeneste (første tjeneste)", tjc, "tj", F.tj, 99)}</div>`, 2);
   return h;
 }
 
@@ -918,7 +921,7 @@ function vOversikt(){
   const st = {"Ser nå":Sq.length - ventQ.length, "Venter, bekreftet":infQ.filter(n => n.k === "date" || n.k === "conf").length, "Venter, ikke bekreftet":infQ.filter(n => n.k === "unconf").length, "Serier sett":Fq.length, "Topp serier sett":Tq.length};
   const tj = countAll(S, Sq, tjNavn);
   const sc = countAll(data.ferdig, Fq, f => { const n = nS(f); return n >= 5 ? "5 eller flere" : n + (n === 1 ? " sesong" : " sesonger"); });
-  if(Sq.length || Fq.length || Tq.length) h += sect("ov-graf", "Fordeling", null, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 99, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", countAll(T, Tq, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
+  if(Sq.length || Fq.length || Tq.length) h += sect("ov-graf", "Grafer", null, `<div class="charts">${bars("Alle serier etter status", st, "", "", 6, k => STGO[k])}${bars("Ser nå og venter på, per tjeneste", tj, "", "", 99, k => "serier:now,wait?tj=" + encodeURIComponent(k))}${bars("Topp serier sett, per land", countAll(T, Tq, s => lands(s.l)), "", "", 8, k => "toppserier:tp-liste?tl=" + encodeURIComponent(k))}${bars("Serier sett, antall sesonger", sc, "", "", 6, k => "ferdig:fe-liste?fs=" + encodeURIComponent(k))}</div>`, 2);
   return h;
 }
 
@@ -939,7 +942,7 @@ function vFerdig(){
     body += `<div class="it">${tvLink(f.tv, f.t)}${f.s ? `<span>${esc(f.s)}</span>` : ""}${ns && MV.ny ? ` <span class="tag hl">${esc(ns.txt)}</span>` : ""}${f.tv || !MV.tv ? "" : ` <span class="tag">Uten TVmaze</span>`}${edit ? `<button class="btn" data-a="endresett" data-k="sett" data-t="${esc(f.t)}">Endre</button>` : ""}</div>`; });
   const sc = countAll(data.ferdig, data.ferdig.filter(fq), sGr);
   if(!Object.keys(sc).length) return h + sect("fe-liste", "Serier", ant(0, data.ferdig.length, "serier"), body, 2);
-  return h + sect("fe-liste", "Serier", ant(list.length, data.ferdig.length, "serier"), `<div class="fs">${body}</div>`, 2) + sect("fe-graf", "Fordeling", null, `<div class="charts">${bars("Antall sesonger", sc, "fs", F.fs, 6)}</div>`, 2);
+  return h + sect("fe-liste", "Serier", ant(list.length, data.ferdig.length, "serier"), `<div class="fs">${body}</div>`, 2) + sect("fe-graf", "Grafer", null, `<div class="charts">${bars("Antall sesonger", sc, "fs", F.fs, 6)}</div>`, 2);
 }
 
 function vTopp(){
@@ -956,7 +959,7 @@ function vTopp(){
   if(edit) h += `<div class="acts" style="margin-bottom:4px"><button class="btn pri" data-a="lny" data-k="topp">Legg til serie</button></div>`;
   h += sect("tp-liste", "Serier", ant(list.length, T.length, "serier"), list.length ? `<div class="list">${list.map(s => `<div class="row"><span class="n">${T.indexOf(s) + 1}</span><div><div class="tt">${tvLink(s.tv, s.t)}</div><div class="sub">${esc(s.g)} · ${esc(s.l)}</div>${(ns => ns && MV.ny ? `<div class="tags" style="margin-top:3px"><span class="tag hl">${esc(ns.txt)}</span></div>` : "")(newSeason(s))}${s.tv || !MV.tv ? "" : `<div class="tags" style="margin-top:3px"><span class="tag">Uten TVmaze</span></div>`}</div><span class="r">S1${s.s > 1 ? "-" + s.s : ""} · ${s.ep} ep.<br>${esc(s.tid)}</span>${edit ? `<div class="acts"><button class="btn" data-a="endresett" data-k="topp" data-t="${esc(s.t)}">Endre</button></div>` : ""}</div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
   const cL = countAll(T, T.filter(s => fq(s) && fg(s)), s => lands(s.l)), cG = countAll(T, T.filter(s => fq(s) && fl(s)), s => decade(parseInt(s.tid)));
-  if(Object.keys(cL).length || Object.keys(cG).length) h += sect("tp-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, "tl", F.tl, 8)}${bars("Startet", cG, "tg", F.tg, 6)}</div>`, 2);
+  if(Object.keys(cL).length || Object.keys(cG).length) h += sect("tp-graf", "Grafer", null, `<div class="charts">${bars("Land", cL, "tl", F.tl, 8)}${bars("Startet", cG, "tg", F.tg, 6)}</div>`, 2);
   return h;
 }
 
@@ -970,7 +973,7 @@ function vFilmer(){
   if(edit) h += `<div class="acts" style="margin-bottom:4px"><button class="btn pri" data-a="lny" data-k="filmer">Legg til film</button></div>`;
   h += sect("fi-liste", "Filmer", ant(list.length, M.length, "filmer"), list.length ? `<div class="list">${list.map(f => `<div class="row"><span class="n">${f.n}</span><div><div class="tt">${esc(f.t)}</div><div class="sub">${esc(f.g)} · ${esc(f.l)}</div>${f.f.length ? `<details class="seq"><summary>${f.f.length} oppfølger${f.f.length > 1 ? "e" : ""}</summary><ul>${f.f.map(x => `<li>${esc(x.t)} (${esc(String(x.d).slice(0,4))})</li>`).join("")}</ul></details>` : ""}</div><span class="r">${esc(String(f.d).slice(0,4))}</span>${edit ? `<div class="acts"><button class="btn" data-a="rendre" data-k="filmer" data-i="${M.indexOf(f)}">Endre</button></div>` : ""}</div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
   const cL = countAll(M, M.filter(f => fq(f) && fd(f)), f => lands(f.l)), cD = countAll(M, M.filter(f => fq(f) && fl(f)), f => decade(yr(f)));
-  if(Object.keys(cL).length || Object.keys(cD).length) h += sect("fi-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, "ml", F.ml, 8)}${bars("Tiår", cD, "md", F.md, 8)}</div>`, 2);
+  if(Object.keys(cL).length || Object.keys(cD).length) h += sect("fi-graf", "Grafer", null, `<div class="charts">${bars("Land", cL, "ml", F.ml, 8)}${bars("Tiår", cD, "md", F.md, 8)}</div>`, 2);
   return h;
 }
 
@@ -988,7 +991,7 @@ function vMusikk(kind){
   if(edit) h += `<div class="acts" style="margin-bottom:4px"><button class="btn pri" data-a="lny" data-k="${kind}">Legg til ${bal ? "låt" : "album"}</button></div>`;
   h += sect(kind + "-liste", bal ? "Låter" : "Album", ant(list.length, A.length, bal ? "låter" : "album"), list.length ? `<div class="list">${list.map(x => `<div class="row"><span class="n">${x.n}</span><div><div class="tt">${esc(x.t)}</div><div class="sub">${esc(x.a)}${bal ? " · " + esc(x.al) : " · " + esc(x.g)}${x.org ? `<br>Original: ${esc(x.org)}` : ""}</div></div><span class="r">${esc(x.l)}<br>${x.y}</span>${edit ? `<div class="acts"><button class="btn" data-a="rendre" data-k="${kind}" data-i="${A.indexOf(x)}">Endre</button></div>` : ""}</div>`).join("")}</div>` : `<div class="empty">Ingen treff.</div>`, 2);
   const cL = countAll(A, A.filter(x => fq(x) && fd(x)), x => x.l), cD = countAll(A, A.filter(x => fq(x) && fl(x)), x => decade(x.y));
-  if(Object.keys(cL).length || Object.keys(cD).length) h += sect(kind + "-graf", "Fordeling", null, `<div class="charts">${bars("Land", cL, kL, F[kL], 8)}${bars("Tiår", cD, kD, F[kD], 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
+  if(Object.keys(cL).length || Object.keys(cD).length) h += sect(kind + "-graf", "Grafer", null, `<div class="charts">${bars("Land", cL, kL, F[kL], 8)}${bars("Tiår", cD, kD, F[kD], 8)}${bal ? bars("Artister med flest låter", Object.fromEntries(Object.entries(count(list, x => x.a)).filter(e => e[1] > 1)), "", "", 8) : ""}</div>`, 2);
   return h;
 }
 /* «Nullstill alt» gjelder bare fanen den står i: søket, fanens filtre og sortering, avkrysningene (seriefanene) og seksjonene på fanen,
@@ -1034,6 +1037,12 @@ function whereIs(d, title, skip){
   if(d.toppserier.some(z => z.t.toLowerCase() === k)) return "Topp serier";
   return "";
 }
+/* Et drag i en åpen boks ruller bare boksen: der ingenting kan rulles, stoppes draget, så siden bak ikke flytter seg */
+document.addEventListener("touchmove", e => {
+  const o = e.target.closest && e.target.closest(".overlay"); if(!o || e.touches.length > 1) return;
+  for(let n = e.target; n && n !== o; n = n.parentElement){ const v = getComputedStyle(n).overflowY; if((v === "auto" || v === "scroll") && n.scrollHeight > n.clientHeight + 1) return; }
+  if(e.cancelable) e.preventDefault();
+}, {passive:false});
 function dialog(html, onOk){
   const o = document.createElement("div"); o.className = "overlay"; o.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
   document.body.appendChild(o);
