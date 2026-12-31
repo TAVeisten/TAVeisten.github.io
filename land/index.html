@@ -177,7 +177,7 @@ html:has(.overlay){overflow:hidden}
   .br{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 2em}
 }
 /* Land */
-.mapbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mapbox{position:relative;isolation:isolate;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 #lmap{width:100%;aspect-ratio:16/10;max-height:72vh;background:var(--card);font:inherit}
 #lmap .err{padding:12px;margin:0}
 .leaflet-control-attribution{font-size:10px}

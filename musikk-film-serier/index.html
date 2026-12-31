@@ -215,12 +215,14 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 
 /* Grafer */
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:6px 0 14px}
-.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+/* Navnekolonnen er så bred som det lengste navnet i grafen, så stolpene får resten */
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:fit-content(10em) minmax(0,1fr) minmax(1.6em,auto);column-gap:8px;align-content:start}
+.chart>h4{grid-column:1/-1}
 .chart h4{margin:0 0 8px;font-size:.88rem}
 /* Når siden ruller til en seksjon eller graf, blir det luft over den, så overskriften ikke havner bak klokka på mobilen */
 .sec,.chart{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 64px)}
 .br.nf{cursor:auto}
-.br{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:.82rem;margin:3px 0;cursor:pointer;border-radius:5px}
+.br{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:.82rem;margin:3px 0;cursor:pointer;border-radius:5px}
 .br:hover .bt{color:var(--hl-ink)}
 .br .bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .br .bb{background:var(--bar-bg);border-radius:4px;height:12px;overflow:hidden}
@@ -287,7 +289,6 @@ html:has(.overlay){overflow:hidden}
   .band h1{font-size:1.4rem}
   .row{grid-template-columns:2em minmax(0,1fr)}
   .row .r{grid-column:2;text-align:left;white-space:normal}
-  .br{grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 2em}
 }
 /* Søketreff: tydelig blå merkelapp med fet skrift, lik på alle sidene */
 mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:2px}
