@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:25:17+01:00",
+ "updated": "2027-01-01T18:33:16+01:00",
  "cinema": "Drammen kino",
  "source": "https://www.nfkino.no/kino/drammen-kino?city=drammen",
  "changes": {
@@ -23,153 +23,6 @@
   "ended": []
  },
  "films": [
-  {
-   "id": "bukkene-bruse-drar-til-syden",
-   "title": "Bukkene Bruse drar til Syden",
-   "url": "https://www.nfkino.no/film/bukkene-bruse-drar-til-syden?city=drammen",
-   "len": 74,
-   "age": "Alle",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-1154739-1000038264.jpg?itok=P-CHmnAW",
-   "shows": [
-    {
-     "d": "2027-01-01",
-     "t": "18:30",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/f83c8f1f-719a-42f4-b584-08f11e35618e",
-     "avail": null
-    },
-    {
-     "d": "2027-01-02",
-     "t": "11:30",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/af2ffe87-b5dd-4355-9cf1-55ad6226f896",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "12:00",
-     "room": "Sal 1",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/9e92d02d-0fe6-4e7b-9649-bd6e8eb56902",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "13:30",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/3b4833e3-82ba-4bcc-90d8-c16ce8c9675e",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "15:35",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/6f045c60-5c2f-49ac-b08f-84c459e51712",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "16:00",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/8749655a-90c8-455c-881a-bec6e8c66066",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "18:35",
-     "room": "Sal 2",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/3e11af91-1b93-429f-b1f2-99202433752b",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-03",
-     "t": "11:25",
-     "room": "Sal 2",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/2acbdd1b-dc01-4335-98f7-1d2863615f45",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-03",
-     "t": "12:00",
-     "room": "Sal 1",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/724e2de6-8137-4b94-8eaf-8816fe163298",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-03",
-     "t": "13:45",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/3cd269b8-c87f-4fcb-b453-b38e96bf872e",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-03",
-     "t": "15:40",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/564326ba-178d-4d68-a76a-0a892e61b140",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2027-01-03",
-   "endsSoon": "2027-01-03",
-   "genre": [],
-   "orig": "Bukkene Bruse drar til Syden",
-   "director": "Rune Spaans",
-   "actors": [],
-   "lang": null,
-   "about": null,
-   "plot": "De tre Bukkene Bruse bytter ut vafler på sætra med grisefest i Syden i denne helsprø animasjonsfilmen. Storebror, Mellombror og Lillebror Bruse rømmer fra Trollet og sommerregnet for å dra på verdens beste ferie. Vel fremme i Syden venter rar mat, uforståelig språk og et hotell som faller fra hverandre. Drømmeferien ser likevel ut til å være reddet når de får et ledig rom på luksushotellet Gran Diosa. Det bukkene ikke vet, er at Trollet er hotelldirektør, og at det å bli spist er inkludert i «all inclusive»-pakka.",
-   "premiere": "25 desember",
-   "imdb": {
-    "id": "tt37187878",
-    "rating": 6.3,
-    "votes": 24
-   },
-   "rt": null
-  },
   {
    "id": "dar-e-nijaat-movie-final-conclusion",
    "title": "DAR-E-NIJAAT - The Movie (Final Conclusion)",
@@ -884,6 +737,142 @@
     "audience": 81,
     "audienceCount": "500+ Verified Ratings"
    }
+  },
+  {
+   "id": "bukkene-bruse-drar-til-syden",
+   "title": "Bukkene Bruse drar til Syden",
+   "url": "https://www.nfkino.no/film/bukkene-bruse-drar-til-syden?city=drammen",
+   "len": 74,
+   "age": "Alle",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-1154739-1000038264.jpg?itok=P-CHmnAW",
+   "shows": [
+    {
+     "d": "2027-01-02",
+     "t": "11:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/af2ffe87-b5dd-4355-9cf1-55ad6226f896",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-02",
+     "t": "12:00",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/9e92d02d-0fe6-4e7b-9649-bd6e8eb56902",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-02",
+     "t": "13:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/3b4833e3-82ba-4bcc-90d8-c16ce8c9675e",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-02",
+     "t": "15:35",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6f045c60-5c2f-49ac-b08f-84c459e51712",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-02",
+     "t": "16:00",
+     "room": "Sal 3",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8749655a-90c8-455c-881a-bec6e8c66066",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-02",
+     "t": "18:35",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/3e11af91-1b93-429f-b1f2-99202433752b",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-03",
+     "t": "11:25",
+     "room": "Sal 2",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/2acbdd1b-dc01-4335-98f7-1d2863615f45",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-03",
+     "t": "12:00",
+     "room": "Sal 1",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/724e2de6-8137-4b94-8eaf-8816fe163298",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-03",
+     "t": "13:45",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/3cd269b8-c87f-4fcb-b453-b38e96bf872e",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-03",
+     "t": "15:40",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/564326ba-178d-4d68-a76a-0a892e61b140",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2027-01-03",
+   "endsSoon": "2027-01-03",
+   "genre": [],
+   "orig": "Bukkene Bruse drar til Syden",
+   "director": "Rune Spaans",
+   "actors": [],
+   "lang": null,
+   "about": null,
+   "plot": "De tre Bukkene Bruse bytter ut vafler på sætra med grisefest i Syden i denne helsprø animasjonsfilmen. Storebror, Mellombror og Lillebror Bruse rømmer fra Trollet og sommerregnet for å dra på verdens beste ferie. Vel fremme i Syden venter rar mat, uforståelig språk og et hotell som faller fra hverandre. Drømmeferien ser likevel ut til å være reddet når de får et ledig rom på luksushotellet Gran Diosa. Det bukkene ikke vet, er at Trollet er hotelldirektør, og at det å bli spist er inkludert i «all inclusive»-pakka.",
+   "premiere": "25 desember",
+   "imdb": {
+    "id": "tt37187878",
+    "rating": 6.3,
+    "votes": 24
+   },
+   "rt": null
   },
   {
    "id": "hexe-det-magiske-riket",
