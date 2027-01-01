@@ -6,7 +6,7 @@ on:
     # lar bare den som treffer 06:49 i Norge den dagen kjøre (sommertid / vintertid).
     - cron: "49 4 * * *"
     - cron: "49 5 * * *"
-  workflow_dispatch: {}   # «Oppdater nå» på siden, eller Run workflow på GitHub
+  workflow_dispatch: {}   # ↻-knappen på siden, eller Run workflow på GitHub
   push:
     branches: [main]
     paths: ["kino/update.py", "kino/overrides.json", ".github/workflows/kino.yml"]

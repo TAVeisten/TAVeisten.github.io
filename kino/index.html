@@ -670,7 +670,7 @@ function load(){
     .then(use).catch(() => { $("status").textContent = "Fant ikke programmet. Trykk ↻-knappen for å hente det."; });
 }
 
-/* ---------- Oppdater nå ---------- */
+/* ---------- ↻-knappen ---------- */
 /* én GitHub-nøkkel for alle sidene på taveisten.github.io (tav-ghtoken) */
 function token(){ return store.get("tav-ghtoken") || ""; }
 function gh(path, opt){ return fetch("https://api.github.com/repos/" + REPO + path, Object.assign({cache:"no-store"}, opt, {headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer " + token()}, (opt&&opt.headers)||{})})); }

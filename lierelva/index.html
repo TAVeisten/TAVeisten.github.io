@@ -949,7 +949,7 @@ fetch("data.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ if (!r.
 })();
 </script>
 <script>
-/* ---------- Oppdater nå: starter hentingen fra lierelva.com på GitHub, venter til den er ferdig og laster siden på nytt ---------- */
+/* ---------- ↻-knappen: starter hentingen fra lierelva.com på GitHub, venter til den er ferdig og laster siden på nytt ---------- */
 (function(){
   var REPO = "TAVeisten/TAVeisten.github.io", WF = "lierelva.yml", FILE = "lierelva/data.json", $ = function(id){ return document.getElementById(id); };
   function token(){ try{ return JSON.parse(localStorage.getItem("tav-ghtoken")) || ""; }catch(e){ return ""; } }
