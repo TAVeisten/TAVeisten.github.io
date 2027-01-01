@@ -4,7 +4,6 @@ on:
   schedule:
     # Kl. 06:49 norsk tid hele året. GitHub bruker UTC, så begge står her, og «Sjekk tidspunkt»
     # lar bare den som treffer 06:49 i Norge den dagen kjøre (sommertid / vintertid).
-    # GitHub starter ofte jobben for sent, derfor så tidlig.
     - cron: "49 4 * * *"
     - cron: "49 5 * * *"
   workflow_dispatch: {}   # «Oppdater nå» på siden, eller Run workflow på GitHub
