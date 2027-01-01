@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:58:50+01:00",
+ "updated": "2027-01-01T15:44:22+01:00",
  "cinema": "Drammen kino",
  "source": "https://www.nfkino.no/kino/drammen-kino?city=drammen",
  "changes": {
@@ -154,17 +154,6 @@
    "age": "Alle",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-1154739-1000038264.jpg?itok=P-CHmnAW",
    "shows": [
-    {
-     "d": "2027-01-01",
-     "t": "15:30",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/2f7445cc-12ed-425b-86fa-9ed99c14c53f",
-     "avail": "many"
-    },
     {
      "d": "2027-01-01",
      "t": "16:00",
@@ -797,7 +786,7 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/4929b874-e225-4500-b3a9-342dead11c56",
-     "avail": "few"
+     "avail": null
     },
     {
      "d": "2027-01-01",
@@ -830,7 +819,7 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/24feead9-8d3b-41fa-a8dd-69435e5253a3",
-     "avail": "few"
+     "avail": "many"
     },
     {
      "d": "2027-01-02",
@@ -1058,7 +1047,7 @@
       "Eng. tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/27a3288a-f7af-420b-91b0-7c58acb83f86",
-     "avail": null
+     "avail": "few"
     },
     {
      "d": "2027-01-02",
@@ -1867,9 +1856,9 @@
      "t": "18:30",
      "room": "Sal 6",
      "tags": [
+      "BAR åpen",
       "Opera",
-      "18år",
-      "BAR åpen"
+      "18år"
      ],
      "url": "https://www.nfkino.no/screening/2605/a2f4d4f1-268d-4b74-a0d1-96350a25017b",
      "avail": "many"
