@@ -1,143 +1,20 @@
 {
- "updated": "2027-01-01T15:44:22+01:00",
+ "updated": "2027-01-01T18:25:17+01:00",
  "cinema": "Drammen kino",
  "source": "https://www.nfkino.no/kino/drammen-kino?city=drammen",
  "changes": {
-  "at": "2027-01-01T14:58:50+01:00",
-  "since": "2026-12-31T14:30:02+01:00",
-  "newFilms": [
-   {
-    "title": "Paradiset er stengt hvis du drepes av en kvinne",
-    "first": "2027-01-15 11:30",
-    "n": 2
-   },
-   {
-    "title": "Ink",
-    "first": "2027-01-15 18:10",
-    "n": 1
-   },
-   {
-    "title": "The Beekeeper 2",
-    "first": "2027-01-15 20:45",
-    "n": 1
-   }
-  ],
-  "newShows": [
-   {
-    "title": "Forbannelsen Kane",
-    "n": 1,
-    "days": [
-     "2027-01-15"
-    ]
-   },
-   {
-    "title": "Klasseturen",
-    "n": 1,
-    "days": [
-     "2027-01-15"
-    ]
-   },
-   {
-    "title": "Club Kid",
-    "n": 1,
-    "days": [
-     "2027-01-15"
-    ]
-   }
-  ],
+  "at": "2027-01-01T18:25:17+01:00",
+  "since": "2027-01-01T15:44:22+01:00",
+  "newFilms": [],
+  "newShows": [],
   "scores": [
-   {
-    "title": "Fatherland",
-    "diffs": [
-     [
-      "Publikum",
-      77,
-      78
-     ]
-    ]
-   },
-   {
-    "title": "Avengers: Doomsday",
-    "diffs": [
-     [
-      "IMDb",
-      6.6,
-      6.5
-     ]
-    ]
-   },
-   {
-    "title": "Jumanji: Open World",
-    "diffs": [
-     [
-      "Publikum",
-      78,
-      77
-     ]
-    ]
-   },
-   {
-    "title": "Angry Birds 3",
-    "diffs": [
-     [
-      "Publikum",
-      82,
-      81
-     ]
-    ]
-   },
    {
     "title": "Werwulf",
     "diffs": [
      [
       "Kritikere",
-      78,
-      77
-     ]
-    ]
-   },
-   {
-    "title": "Katten med hatten",
-    "diffs": [
-     [
-      "Kritikere",
-      51,
-      50
-     ]
-    ]
-   },
-   {
-    "title": "Rafadan Tayfa: Gordion",
-    "diffs": [
-     [
-      "IMDb",
-      5.5,
-      5.6
-     ]
-    ]
-   },
-   {
-    "title": "King - Hindi",
-    "diffs": [
-     [
-      "IMDb",
-      6.0,
-      5.2
-     ],
-     [
-      "Publikum",
-      62,
-      63
-     ]
-    ]
-   },
-   {
-    "title": "You Can See Everything",
-    "diffs": [
-     [
-      "IMDb",
-      8.6,
-      8.5
+      77,
+      78
      ]
     ]
    }
@@ -156,17 +33,6 @@
    "shows": [
     {
      "d": "2027-01-01",
-     "t": "16:00",
-     "room": "Sal 3",
-     "tags": [
-      "Norsk tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/ea2fbe39-2e4e-4a92-a30a-0bd8c61569d4",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-01",
      "t": "18:30",
      "room": "Sal 5",
      "tags": [
@@ -174,7 +40,7 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/f83c8f1f-719a-42f4-b584-08f11e35618e",
-     "avail": "many"
+     "avail": null
     },
     {
      "d": "2027-01-02",
@@ -305,209 +171,85 @@
    "rt": null
   },
   {
-   "id": "fatherland",
-   "title": "Fatherland",
-   "url": "https://www.nfkino.no/film/fatherland?city=drammen",
-   "len": 82,
-   "age": "6 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002897-1000034600.jpg?itok=0vnhJK8b",
+   "id": "dar-e-nijaat-movie-final-conclusion",
+   "title": "DAR-E-NIJAAT - The Movie (Final Conclusion)",
+   "url": "https://www.nfkino.no/film/dar-e-nijaat-movie-final-conclusion?city=drammen",
+   "len": 141,
+   "age": "9 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100003645-1000037702.jpg?itok=4l8ncUWQ",
    "shows": [
     {
      "d": "2027-01-01",
-     "t": "16:25",
-     "room": "Sal 5",
-     "tags": [
-      "Org. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/d59da4d2-c4f0-465e-9117-a94b9a222dc1",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "14:15",
+     "t": "20:00",
      "room": "Sal 2",
      "tags": [
-      "Org. tale",
-      "Norsk tekst"
+      "UR",
+      "Eng. tekst"
      ],
-     "url": "https://www.nfkino.no/screening/2605/e57ff993-45be-409d-8cdd-9b4a9bb53c52",
-     "avail": "many"
+     "url": "https://www.nfkino.no/screening/2605/66bd9b0e-ad0e-4d24-82c5-988be76a8682",
+     "avail": null
     },
-    {
-     "d": "2027-01-04",
-     "t": "11:30",
-     "room": "Sal 3",
-     "tags": [
-      "Org. tale",
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/6ca216bc-7662-4723-8f37-a9398775e643",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-05",
-     "t": "17:30",
-     "room": "Sal 2",
-     "tags": [
-      "Org. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/e20fe877-0aa0-46af-9fdf-c0a21ead214c",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-06",
-     "t": "14:00",
-     "room": "Sal 4",
-     "tags": [
-      "Org. tale",
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/7693c2ef-2cb2-43ac-af2d-60ffaf0fb634",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-07",
-     "t": "11:30",
-     "room": "Sal 3",
-     "tags": [
-      "Org. tale",
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/6b968584-b267-4c38-8dfa-eb2a1094cf68",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2027-01-07",
-   "endsSoon": null,
-   "genre": [
-    "Drama",
-    "Biografi"
-   ],
-   "orig": "Fatherland",
-   "director": "Paweł Pawlikowski",
-   "actors": [
-    "August Diehl",
-    "Sandra Hüller",
-    "Hanns Zischler"
-   ],
-   "lang": "DE",
-   "about": null,
-   "plot": "Vakkert etterkrigsdrama. Sommeren 1949 setter forfatter og nobelprisvinner Thomas Mann seg inn i en svart Buick sammen med datteren Erika. Etter 16 år i eksil kan han endelig komme hjem til Tyskland igjen, men landet ligger i ruiner. Hjemlandet er nå delt i to, og Mann innser at splittelsen også går gjennom hans egen familie. Sandra Hüller gjør en strålende prestasjon i rollen som Erika og regissør Pawel Pawlikovski (IDA, COLD WAR) vant Beste regi på filmfestivalen i Cannes.",
-   "premiere": "25 desember",
-   "imdb": {
-    "id": "tt37304295",
-    "rating": 7.2,
-    "votes": 10105
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/fatherland_2026",
-    "critics": 93,
-    "criticsCount": 166,
-    "audience": 78,
-    "audienceCount": "100+ Ratings"
-   }
-  },
-  {
-   "id": "hunger-games-sunrise-reaping",
-   "title": "The Hunger Games: Sunrise on the Reaping",
-   "url": "https://www.nfkino.no/film/hunger-games-sunrise-reaping?city=drammen",
-   "len": 158,
-   "age": "12 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001535-1000036416.jpg?itok=_YPJs-6E",
-   "shows": [
     {
      "d": "2027-01-01",
-     "t": "16:40",
-     "room": "Sal 2",
+     "t": "20:30",
+     "room": "Sal 5",
      "tags": [
-      "Eng. tale",
-      "Norsk tekst"
+      "UR",
+      "Eng. tekst"
      ],
-     "url": "https://www.nfkino.no/screening/2605/1da7e1ec-6514-41bb-a1df-2b2a0a9ed60f",
-     "avail": "many"
+     "url": "https://www.nfkino.no/screening/2605/27a3288a-f7af-420b-91b0-7c58acb83f86",
+     "avail": null
     },
     {
      "d": "2027-01-02",
-     "t": "11:45",
-     "room": "Sal 5",
+     "t": "20:30",
+     "room": "Sal 2",
      "tags": [
-      "Eng. tale",
-      "Norsk tekst"
+      "UR",
+      "Eng. tekst"
      ],
-     "url": "https://www.nfkino.no/screening/2605/bc977791-c109-4d48-a1b3-36f811be87b3",
+     "url": "https://www.nfkino.no/screening/2605/478d2289-518c-4103-a411-8778e12e677d",
      "avail": "many"
     },
     {
      "d": "2027-01-03",
-     "t": "14:15",
-     "room": "Sal 5",
+     "t": "20:30",
+     "room": "Sal 2",
      "tags": [
-      "Eng. tale",
-      "Norsk tekst"
+      "UR",
+      "Eng. tekst"
      ],
-     "url": "https://www.nfkino.no/screening/2605/4c1bac2b-4bac-4e52-bd32-24eec6c2a62c",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-05",
-     "t": "12:00",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Babykino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/3198700c-0e3e-4516-896b-4216506e3fa6",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-05",
-     "t": "16:45",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/124814da-6a9c-4bdb-89d5-2a02ee4351fc",
+     "url": "https://www.nfkino.no/screening/2605/d1c61590-4f8b-4231-8c5d-7fe8d9308ded",
      "avail": "many"
     }
    ],
-   "lastAny": "2027-01-05",
-   "endsSoon": null,
+   "lastAny": "2027-01-03",
+   "endsSoon": "2027-01-03",
    "genre": [
-    "Action",
-    "Adventure"
+    "Romantikk",
+    "Drama"
    ],
-   "orig": "The Hunger Games: Sunrise on the Reaping",
-   "director": "Francis Lawrence",
+   "orig": "Dar-E-Nijaat - The Movie",
+   "director": "Saqib Khan",
    "actors": [
-    "Kieran Culkin",
-    "Ralph Fiennes",
-    "Elle Fanning",
-    "Glenn Close",
-    "Ben Wang",
-    "Mckenna Grace"
+    "Sheheryar Munawar",
+    "Romaisa Khan",
+    "Mehmood Aslam",
+    "Sania Saeed",
+    "Faran Tahir",
+    "Saba Hameed"
    ],
-   "lang": "EN",
-   "about": "HUNGER GAMES er tilbake på arenaen, der den unge Haymitch er valgt ut som Distrikt 12s deltaker til den andre Quarter Quell.",
-   "plot": "SUNRISE ON THE REAPING er den nyeste forhistorien i Hunger Games-sagaen, og utspiller seg 24 år før hendelsene i Katniss Everdeens originale trilogi, noe som plasserer den omtrent fire tiår etter den siste fortellingen The Hunger Games: The Ballad of Songbirds & Snakes. Historien dreier seg om det skjebnesvangre året da Haymitch Abernathy, Katniss' og Peetas fremtidige mentor, blir valgt ut til å delta i den andre Quarter Quell, en begivenhet som drastisk endrer spillereglene for dødslekene. I motsetning til de vanlige to tributtene per distrikt skal hvert distrikt i stedet sende fire, noe som resulterer i 48 deltakere i arenaen – det største antallet i Panems historie, dobbelt så mange ofre og en enda lavere sjanse for overlevelse.",
-   "premiere": "18 november",
-   "imdb": {
-    "id": "tt32558705",
-    "rating": 7.3,
-    "votes": 84474
-   },
+   "lang": "UR",
+   "about": "Over 5 millarder Views, nå kommer: DAR-E-NIJAAT The Movie, men siste episode på Storskjerm. Finnes ikke på Youtube og andre steder. Kun på kino 2 timer 20 min lang.",
+   "plot": "Over 5 millarder Views, nå kommer: DAR-E-NIJAAT The Movie, men siste episode på Storskjerm. Finnes ikke på Youtube og andre steder. Kun på kino 2 timer 20 min lang.",
+   "premiere": "1 Januar",
+   "imdb": null,
    "rt": {
-    "url": "https://www.rottentomatoes.com/m/the_hunger_games_sunrise_on_the_reaping",
-    "critics": 66,
-    "criticsCount": 248,
-    "audience": 93,
-    "audienceCount": "5,000+ Verified Ratings"
+    "url": "https://www.rottentomatoes.com/m/dar_e_nijaat_the_movie",
+    "critics": null,
+    "criticsCount": 0,
+    "audience": null,
+    "audienceCount": "0 Ratings"
    }
   },
   {
@@ -518,17 +260,6 @@
    "age": "12 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-410318-1000036870.jpg?itok=ia9Eqvn5",
    "shows": [
-    {
-     "d": "2027-01-01",
-     "t": "17:15",
-     "room": "Sal 1",
-     "tags": [
-      "Norsk tekst",
-      "Infinity Vision"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/2ebdbf07-0727-47e9-ac6f-137fcb1033fb",
-     "avail": "many"
-    },
     {
      "d": "2027-01-01",
      "t": "20:15",
@@ -659,117 +390,6 @@
    }
   },
   {
-   "id": "jumanji-open-world",
-   "title": "Jumanji: Open World",
-   "url": "https://www.nfkino.no/film/jumanji-open-world?city=drammen",
-   "len": 120,
-   "age": "9 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100000577-1000038126.jpg?itok=Auo6Ck9N",
-   "shows": [
-    {
-     "d": "2027-01-01",
-     "t": "17:30",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/0b6a44dd-0a55-4c6e-8dce-ddfa4de14466",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "11:45",
-     "room": "Sal 6",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/efe31389-6995-4bd2-884b-e7374141f733",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "15:10",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/8ecbf00d-6134-47db-8eb1-5b85e3d73dfd",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "17:30",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/8be5e7ed-b8c6-454c-b798-4390d82a023f",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-03",
-     "t": "11:30",
-     "room": "Sal 5",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/8edd473d-036b-42f6-b512-cdc2757bd019",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-03",
-     "t": "17:35",
-     "room": "Sal 4",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/e434331c-f35f-40b1-b2a1-1ad18163e34e",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-03",
-     "t": "21:00",
-     "room": "Sal 6",
-     "tags": [
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/7ff2d175-79b5-4fca-9a2d-e6771cca6c4d",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2027-01-03",
-   "endsSoon": "2027-01-03",
-   "genre": [
-    "Action",
-    "Adventure",
-    "Komedie"
-   ],
-   "orig": "Jumanji: Open World",
-   "director": "Jake Kasdan",
-   "actors": [
-    "Jack Black",
-    "Karen Gillan",
-    "Dwayne Johnson",
-    "Kevin Hart"
-   ],
-   "lang": null,
-   "about": "OUR WORLD. NEW RULES. ONE FINAL GAME.",
-   "plot": "Denne julen gjenforenes Dwayne Johnson, Kevin Hart, Jack Black og Karen Gillan i Jumanji: Open World – den hysterisk morsomme siste filmen i den populære actioneventyrtrilogien som har begeistret kinopublikum verden over. Heltene våre har tidligere klart å unnslippe de livsfarlige junglene i Jumanji. Men denne gangen bryter Jumanji seg ut av spillkonsollen og slipper løs kaoset i vår egen verden.",
-   "premiere": "25 desember",
-   "imdb": {
-    "id": "tt26735127",
-    "rating": 6.2,
-    "votes": 10329
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/jumanji_open_world",
-    "critics": 41,
-    "criticsCount": 92,
-    "audience": 77,
-    "audienceCount": "1,000+ Verified Ratings"
-   }
-  },
-  {
    "id": "dune-part-three",
    "title": "Dune: Part Three",
    "url": "https://www.nfkino.no/film/dune-part-three?city=drammen",
@@ -777,17 +397,6 @@
    "age": "12 år",
    "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001531-1000035135.jpg?itok=BxIsbqfJ",
    "shows": [
-    {
-     "d": "2027-01-01",
-     "t": "17:50",
-     "room": "Sal 6",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/4929b874-e225-4500-b3a9-342dead11c56",
-     "avail": null
-    },
     {
      "d": "2027-01-01",
      "t": "20:30",
@@ -819,7 +428,7 @@
       "Norsk tekst"
      ],
      "url": "https://www.nfkino.no/screening/2605/24feead9-8d3b-41fa-a8dd-69435e5253a3",
-     "avail": "many"
+     "avail": "few"
     },
     {
      "d": "2027-01-02",
@@ -942,163 +551,6 @@
     "criticsCount": 372,
     "audience": 87,
     "audienceCount": "5,000+ Verified Ratings"
-   }
-  },
-  {
-   "id": "behemoth-0",
-   "title": "Behemoth!",
-   "url": "https://www.nfkino.no/film/behemoth-0?city=drammen",
-   "len": 124,
-   "age": "TBC",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100003111-1000037914.jpg?itok=HdY3UihV",
-   "shows": [
-    {
-     "d": "2027-01-01",
-     "t": "18:00",
-     "room": "Sal 3",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Førpremiere"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/75d0aa65-cf82-47c0-b2e6-bd9417664e4c",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-08",
-     "t": "11:30",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst",
-      "Seniorkino"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/0bc72a2f-fca0-443f-af24-39865b562528",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-08",
-     "t": "18:00",
-     "room": "Sal 5",
-     "tags": [
-      "Eng. tale",
-      "Norsk tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/4b4017f5-9fe2-4009-9aeb-a2a1c20aa247",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2027-01-08",
-   "endsSoon": null,
-   "genre": [
-    "Drama"
-   ],
-   "orig": "Behemoth!",
-   "director": "Tony Gilroy",
-   "actors": [
-    "Pedro Pascal",
-    "Olivia Wilde",
-    "Matthew Lillard",
-    "Eva Victor",
-    "Will Arnett"
-   ],
-   "lang": null,
-   "about": "Behemoth! er en film av den kritikerroste og prisvinnende regissøren, manusforfatteren og produsenten Tony Gilroy (The Bourne Legacy, Michael Clayton, Andor, Rogue One: A Star Wars Story)",
-   "plot": "En talentfull cellist (Pedro Pascal) returnerer til Los Angeles etter 20 år på reise. Musikken har alltid vært som en altoppslukende elv i livet hans, og styrer ham nå i en retning som vil forandre ham for alltid.",
-   "premiere": "8 Januar",
-   "imdb": {
-    "id": "tt36415529",
-    "rating": 7.2,
-    "votes": 6801
-   },
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/behemoth_2026",
-    "critics": 79,
-    "criticsCount": 243,
-    "audience": 86,
-    "audienceCount": "250+ Verified Ratings"
-   }
-  },
-  {
-   "id": "dar-e-nijaat-movie-final-conclusion",
-   "title": "DAR-E-NIJAAT - The Movie (Final Conclusion)",
-   "url": "https://www.nfkino.no/film/dar-e-nijaat-movie-final-conclusion?city=drammen",
-   "len": 141,
-   "age": "9 år",
-   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100003645-1000037702.jpg?itok=4l8ncUWQ",
-   "shows": [
-    {
-     "d": "2027-01-01",
-     "t": "20:00",
-     "room": "Sal 2",
-     "tags": [
-      "UR",
-      "Eng. tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/66bd9b0e-ad0e-4d24-82c5-988be76a8682",
-     "avail": "few"
-    },
-    {
-     "d": "2027-01-01",
-     "t": "20:30",
-     "room": "Sal 5",
-     "tags": [
-      "UR",
-      "Eng. tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/27a3288a-f7af-420b-91b0-7c58acb83f86",
-     "avail": "few"
-    },
-    {
-     "d": "2027-01-02",
-     "t": "20:30",
-     "room": "Sal 2",
-     "tags": [
-      "UR",
-      "Eng. tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/478d2289-518c-4103-a411-8778e12e677d",
-     "avail": "many"
-    },
-    {
-     "d": "2027-01-03",
-     "t": "20:30",
-     "room": "Sal 2",
-     "tags": [
-      "UR",
-      "Eng. tekst"
-     ],
-     "url": "https://www.nfkino.no/screening/2605/d1c61590-4f8b-4231-8c5d-7fe8d9308ded",
-     "avail": "many"
-    }
-   ],
-   "lastAny": "2027-01-03",
-   "endsSoon": "2027-01-03",
-   "genre": [
-    "Romantikk",
-    "Drama"
-   ],
-   "orig": "Dar-E-Nijaat - The Movie",
-   "director": "Saqib Khan",
-   "actors": [
-    "Sheheryar Munawar",
-    "Romaisa Khan",
-    "Mehmood Aslam",
-    "Sania Saeed",
-    "Faran Tahir",
-    "Saba Hameed"
-   ],
-   "lang": "UR",
-   "about": "Over 5 millarder Views, nå kommer: DAR-E-NIJAAT The Movie, men siste episode på Storskjerm. Finnes ikke på Youtube og andre steder. Kun på kino 2 timer 20 min lang.",
-   "plot": "Over 5 millarder Views, nå kommer: DAR-E-NIJAAT The Movie, men siste episode på Storskjerm. Finnes ikke på Youtube og andre steder. Kun på kino 2 timer 20 min lang.",
-   "premiere": "1 Januar",
-   "imdb": null,
-   "rt": {
-    "url": "https://www.rottentomatoes.com/m/dar_e_nijaat_the_movie",
-    "critics": null,
-    "criticsCount": 0,
-    "audience": null,
-    "audienceCount": null
    }
   },
   {
@@ -1499,6 +951,194 @@
    }
   },
   {
+   "id": "jumanji-open-world",
+   "title": "Jumanji: Open World",
+   "url": "https://www.nfkino.no/film/jumanji-open-world?city=drammen",
+   "len": 120,
+   "age": "9 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100000577-1000038126.jpg?itok=Auo6Ck9N",
+   "shows": [
+    {
+     "d": "2027-01-02",
+     "t": "11:45",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/efe31389-6995-4bd2-884b-e7374141f733",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-02",
+     "t": "15:10",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8ecbf00d-6134-47db-8eb1-5b85e3d73dfd",
+     "avail": null
+    },
+    {
+     "d": "2027-01-02",
+     "t": "17:30",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8be5e7ed-b8c6-454c-b798-4390d82a023f",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-03",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/8edd473d-036b-42f6-b512-cdc2757bd019",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-03",
+     "t": "17:35",
+     "room": "Sal 4",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/e434331c-f35f-40b1-b2a1-1ad18163e34e",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-03",
+     "t": "21:00",
+     "room": "Sal 6",
+     "tags": [
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/7ff2d175-79b5-4fca-9a2d-e6771cca6c4d",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2027-01-03",
+   "endsSoon": "2027-01-03",
+   "genre": [
+    "Action",
+    "Adventure",
+    "Komedie"
+   ],
+   "orig": "Jumanji: Open World",
+   "director": "Jake Kasdan",
+   "actors": [
+    "Jack Black",
+    "Karen Gillan",
+    "Dwayne Johnson",
+    "Kevin Hart"
+   ],
+   "lang": null,
+   "about": "OUR WORLD. NEW RULES. ONE FINAL GAME.",
+   "plot": "Denne julen gjenforenes Dwayne Johnson, Kevin Hart, Jack Black og Karen Gillan i Jumanji: Open World – den hysterisk morsomme siste filmen i den populære actioneventyrtrilogien som har begeistret kinopublikum verden over. Heltene våre har tidligere klart å unnslippe de livsfarlige junglene i Jumanji. Men denne gangen bryter Jumanji seg ut av spillkonsollen og slipper løs kaoset i vår egen verden.",
+   "premiere": "25 desember",
+   "imdb": {
+    "id": "tt26735127",
+    "rating": 6.2,
+    "votes": 10329
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/jumanji_open_world",
+    "critics": 41,
+    "criticsCount": 92,
+    "audience": 77,
+    "audienceCount": "1,000+ Verified Ratings"
+   }
+  },
+  {
+   "id": "hunger-games-sunrise-reaping",
+   "title": "The Hunger Games: Sunrise on the Reaping",
+   "url": "https://www.nfkino.no/film/hunger-games-sunrise-reaping?city=drammen",
+   "len": 158,
+   "age": "12 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100001535-1000036416.jpg?itok=_YPJs-6E",
+   "shows": [
+    {
+     "d": "2027-01-02",
+     "t": "11:45",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/bc977791-c109-4d48-a1b3-36f811be87b3",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-03",
+     "t": "14:15",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/4c1bac2b-4bac-4e52-bd32-24eec6c2a62c",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-05",
+     "t": "12:00",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Babykino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/3198700c-0e3e-4516-896b-4216506e3fa6",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-05",
+     "t": "16:45",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/124814da-6a9c-4bdb-89d5-2a02ee4351fc",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2027-01-05",
+   "endsSoon": null,
+   "genre": [
+    "Action",
+    "Adventure"
+   ],
+   "orig": "The Hunger Games: Sunrise on the Reaping",
+   "director": "Francis Lawrence",
+   "actors": [
+    "Kieran Culkin",
+    "Ralph Fiennes",
+    "Elle Fanning",
+    "Glenn Close",
+    "Ben Wang",
+    "Mckenna Grace"
+   ],
+   "lang": "EN",
+   "about": "HUNGER GAMES er tilbake på arenaen, der den unge Haymitch er valgt ut som Distrikt 12s deltaker til den andre Quarter Quell.",
+   "plot": "SUNRISE ON THE REAPING er den nyeste forhistorien i Hunger Games-sagaen, og utspiller seg 24 år før hendelsene i Katniss Everdeens originale trilogi, noe som plasserer den omtrent fire tiår etter den siste fortellingen The Hunger Games: The Ballad of Songbirds & Snakes. Historien dreier seg om det skjebnesvangre året da Haymitch Abernathy, Katniss' og Peetas fremtidige mentor, blir valgt ut til å delta i den andre Quarter Quell, en begivenhet som drastisk endrer spillereglene for dødslekene. I motsetning til de vanlige to tributtene per distrikt skal hvert distrikt i stedet sende fire, noe som resulterer i 48 deltakere i arenaen – det største antallet i Panems historie, dobbelt så mange ofre og en enda lavere sjanse for overlevelse.",
+   "premiere": "18 november",
+   "imdb": {
+    "id": "tt32558705",
+    "rating": 7.3,
+    "votes": 84474
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/the_hunger_games_sunrise_on_the_reaping",
+    "critics": 66,
+    "criticsCount": 248,
+    "audience": 93,
+    "audienceCount": "5,000+ Verified Ratings"
+   }
+  },
+  {
    "id": "viqueens",
    "title": "ViQueens",
    "url": "https://www.nfkino.no/film/viqueens?city=drammen",
@@ -1569,6 +1209,103 @@
    }
   },
   {
+   "id": "fatherland",
+   "title": "Fatherland",
+   "url": "https://www.nfkino.no/film/fatherland?city=drammen",
+   "len": 82,
+   "age": "6 år",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100002897-1000034600.jpg?itok=0vnhJK8b",
+   "shows": [
+    {
+     "d": "2027-01-02",
+     "t": "14:15",
+     "room": "Sal 2",
+     "tags": [
+      "Org. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/e57ff993-45be-409d-8cdd-9b4a9bb53c52",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-04",
+     "t": "11:30",
+     "room": "Sal 3",
+     "tags": [
+      "Org. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6ca216bc-7662-4723-8f37-a9398775e643",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-05",
+     "t": "17:30",
+     "room": "Sal 2",
+     "tags": [
+      "Org. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/e20fe877-0aa0-46af-9fdf-c0a21ead214c",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-06",
+     "t": "14:00",
+     "room": "Sal 4",
+     "tags": [
+      "Org. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/7693c2ef-2cb2-43ac-af2d-60ffaf0fb634",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-07",
+     "t": "11:30",
+     "room": "Sal 3",
+     "tags": [
+      "Org. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/6b968584-b267-4c38-8dfa-eb2a1094cf68",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2027-01-07",
+   "endsSoon": null,
+   "genre": [
+    "Drama",
+    "Biografi"
+   ],
+   "orig": "Fatherland",
+   "director": "Paweł Pawlikowski",
+   "actors": [
+    "August Diehl",
+    "Sandra Hüller",
+    "Hanns Zischler"
+   ],
+   "lang": "DE",
+   "about": null,
+   "plot": "Vakkert etterkrigsdrama. Sommeren 1949 setter forfatter og nobelprisvinner Thomas Mann seg inn i en svart Buick sammen med datteren Erika. Etter 16 år i eksil kan han endelig komme hjem til Tyskland igjen, men landet ligger i ruiner. Hjemlandet er nå delt i to, og Mann innser at splittelsen også går gjennom hans egen familie. Sandra Hüller gjør en strålende prestasjon i rollen som Erika og regissør Pawel Pawlikovski (IDA, COLD WAR) vant Beste regi på filmfestivalen i Cannes.",
+   "premiere": "25 desember",
+   "imdb": {
+    "id": "tt37304295",
+    "rating": 7.2,
+    "votes": 10105
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/fatherland_2026",
+    "critics": 93,
+    "criticsCount": 166,
+    "audience": 78,
+    "audienceCount": "100+ Ratings"
+   }
+  },
+  {
    "id": "werwulf",
    "title": "Werwulf",
    "url": "https://www.nfkino.no/film/werwulf?city=drammen",
@@ -1625,8 +1362,8 @@
    },
    "rt": {
     "url": "https://www.rottentomatoes.com/m/werwulf",
-    "critics": 77,
-    "criticsCount": 191,
+    "critics": 78,
+    "criticsCount": 192,
     "audience": 75,
     "audienceCount": "2,500+ Verified Ratings"
    }
@@ -1856,9 +1593,9 @@
      "t": "18:30",
      "room": "Sal 6",
      "tags": [
-      "BAR åpen",
       "Opera",
-      "18år"
+      "18år",
+      "BAR åpen"
      ],
      "url": "https://www.nfkino.no/screening/2605/a2f4d4f1-268d-4b74-a0d1-96350a25017b",
      "avail": "many"
@@ -2313,6 +2050,69 @@
    "premiere": "18 september",
    "imdb": null,
    "rt": null
+  },
+  {
+   "id": "behemoth-0",
+   "title": "Behemoth!",
+   "url": "https://www.nfkino.no/film/behemoth-0?city=drammen",
+   "len": 124,
+   "age": "TBC",
+   "poster": "https://www.nfkino.no/sites/nfkino.no/files/styles/movie_poster_teaser/public/movie-posters/poster-100003111-1000037914.jpg?itok=HdY3UihV",
+   "shows": [
+    {
+     "d": "2027-01-08",
+     "t": "11:30",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst",
+      "Seniorkino"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/0bc72a2f-fca0-443f-af24-39865b562528",
+     "avail": "many"
+    },
+    {
+     "d": "2027-01-08",
+     "t": "18:00",
+     "room": "Sal 5",
+     "tags": [
+      "Eng. tale",
+      "Norsk tekst"
+     ],
+     "url": "https://www.nfkino.no/screening/2605/4b4017f5-9fe2-4009-9aeb-a2a1c20aa247",
+     "avail": "many"
+    }
+   ],
+   "lastAny": "2027-01-08",
+   "endsSoon": null,
+   "genre": [
+    "Drama"
+   ],
+   "orig": "Behemoth!",
+   "director": "Tony Gilroy",
+   "actors": [
+    "Pedro Pascal",
+    "Olivia Wilde",
+    "Matthew Lillard",
+    "Eva Victor",
+    "Will Arnett"
+   ],
+   "lang": null,
+   "about": "Behemoth! er en film av den kritikerroste og prisvinnende regissøren, manusforfatteren og produsenten Tony Gilroy (The Bourne Legacy, Michael Clayton, Andor, Rogue One: A Star Wars Story)",
+   "plot": "En talentfull cellist (Pedro Pascal) returnerer til Los Angeles etter 20 år på reise. Musikken har alltid vært som en altoppslukende elv i livet hans, og styrer ham nå i en retning som vil forandre ham for alltid.",
+   "premiere": "8 Januar",
+   "imdb": {
+    "id": "tt36415529",
+    "rating": 7.2,
+    "votes": 6801
+   },
+   "rt": {
+    "url": "https://www.rottentomatoes.com/m/behemoth_2026",
+    "critics": 79,
+    "criticsCount": 243,
+    "audience": 86,
+    "audienceCount": "250+ Verified Ratings"
+   }
   },
   {
    "id": "vanne-blomster-om-kvelden",
