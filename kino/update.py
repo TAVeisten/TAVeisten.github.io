@@ -2,7 +2,7 @@
 """Kinoprogram Drammen – henter programmet fra NF Kino og score fra IMDb og Rotten Tomatoes.
 
 Skriver kino/data.json, som kino/index.html viser. Kjøres av .github/workflows/kino.yml
-(morgen og midt på dagen, og når ↻-knappen trykkes på siden).
+(hver morgen kl. 06:49 norsk tid, og når ↻-knappen trykkes på siden).
 
 Feil treff på IMDb eller RT rettes i kino/overrides.json:
   {"Filmtittel slik NF Kino skriver den": {"imdb": "tt1234567", "rt": "/m/slug"}}
