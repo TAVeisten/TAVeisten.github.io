@@ -144,8 +144,8 @@ html:not(.top) body{padding-top:0}
 })();
 </script>
 
-  <section class="sec open">
-  <h2 class="sh" role="button" tabindex="0" aria-expanded="true">Dokumentasjon</h2>
+  <section class="sec">
+  <h2 class="sh" role="button" tabindex="0" aria-expanded="false">Dokumentasjon</h2>
   <div class="list quiet">
     <a class="item" href="https://claude.ai/artifact/Jkqp6nrLJs7H2xEFYj5zY6">
       <span class="icon">⚖️</span><span class="txt"><span class="name">Sidene mine – oversikt og best practice</span></span><span class="arrow">›</span></a>
@@ -165,7 +165,7 @@ html:not(.top) body{padding-top:0}
   <p class="note">Ber Claude om innlogging? Logg inn på claude.ai én gang i denne nettleseren, så husker den det. Hver nettleser (og Mine sider i Docken eller på hjemskjermen) har sin egen innlogging.</p>
 </div>
 <script>
-// Privat og Dokumentasjon kan legges sammen hver for seg; begge er åpne når siden åpnes
+// Privat og Dokumentasjon kan legges sammen hver for seg; når siden åpnes er Privat åpen og Dokumentasjon lukket
 document.querySelectorAll(".sec .sh").forEach(function(h){
   function toggle(){ h.setAttribute("aria-expanded", String(h.parentElement.classList.toggle("open"))); }
   h.addEventListener("click", toggle);
