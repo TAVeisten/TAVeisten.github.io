@@ -295,10 +295,7 @@ function delerEtterFilter(){ const på = !!(F.q.trim() || F.del || F.type); DELE
 let data = null, loadedAt = new Date(), shut = new Set(LUKKET0), valgt = "";
 let edit = false, toastT = null;
 const REPO = "TAVeisten/TAVeisten.github.io", FILE = "land/data.json";
-/* én GitHub-nøkkel for alle sidene på taveisten.github.io (tav-ghtoken); nøkler under de gamle navnene flyttes hit */
-(function(){ try{ const ls = localStorage, old = ["kk-ghtoken","mfs-ghtoken","kino-ghtoken"];
-  if(!ls.getItem("tav-ghtoken")) for(const k of old){ const v = ls.getItem(k); if(v && JSON.parse(v)){ ls.setItem("tav-ghtoken", v); break; } }
-  old.forEach(k => ls.removeItem(k)); }catch(e){} })();
+/* én GitHub-nøkkel for alle sidene på taveisten.github.io (tav-ghtoken) */
 function token(){ return store.get("tav-ghtoken") || ""; }
 function gh(path, opt){ return fetch("https://api.github.com/repos/" + REPO + path, Object.assign({cache:"no-store"}, opt, {headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer " + token()}, (opt&&opt.headers)||{})})); }
 const b64 = s => { const b = new TextEncoder().encode(s); let x = ""; for(let i=0;i<b.length;i+=0x8000) x += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(x); };
