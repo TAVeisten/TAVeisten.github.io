@@ -475,7 +475,6 @@ function stats(rows){
   });
   return o;
 }
-function kort(iso){ return iso.slice(8,10) + "." + iso.slice(5,7) + "." + iso.slice(2,4); }
 function norm(s){ return String(s).toLowerCase().replace(/[-–.,]/g, " ").replace(/\s+/g, " ").trim(); }
 function rowsOf(y){ return y === "alle" ? ROWS : (DATA.years[y] || []); }
 
@@ -484,51 +483,20 @@ var valueLabels = {
   id:"valueLabels",
   afterDatasetsDraw: function(ch, a, opts){
     if (!opts || !opts.mode) return;
-    if (opts.mode === "combo") return comboLabels(ch, opts);
     var ctx = ch.ctx, meta0 = ch.getDatasetMeta(0), n = ch.data.labels.length;
     var room = ch.chartArea.width / Math.max(n,1);
     if (opts.mode === "lines") return lineLabels(ch, opts);
     if (room < (opts.minRoom || 26)) return;
     ctx.save(); ctx.fillStyle = css("--ink"); ctx.font = "600 " + (room < 30 ? 10 : 11) + "px " + css("--body"); ctx.textAlign = "center"; ctx.textBaseline = "bottom";
     for (var i = 0; i < n; i++) {
-      var x, y, txt;
-      if (opts.mode === "stackTotal") {
-        var tot = 0, top = Infinity;
-        ch.data.datasets.forEach(function(ds, di){ var m = ch.getDatasetMeta(di); if (m.hidden) return; tot += ds.data[i] || 0; var el = m.data[i]; if (el && ds.data[i]) top = Math.min(top, el.y); });
-        if (!tot) continue;
-        x = meta0.data[i].x; y = top - 3; txt = opts.fmt(tot);
-      } else {
-        var v = ch.data.datasets[0].data[i]; if (v == null) continue;
-        var el2 = meta0.data[i]; x = el2.x; y = el2.y - 7; txt = opts.fmt(v);
-      }
-      ctx.fillText(txt, x, y);
+      var tot = 0, top = Infinity;
+      ch.data.datasets.forEach(function(ds, di){ var m = ch.getDatasetMeta(di); if (m.hidden) return; tot += ds.data[i] || 0; var el = m.data[i]; if (el && ds.data[i]) top = Math.min(top, el.y); });
+      if (tot) ctx.fillText(opts.fmt(tot), meta0.data[i].x, top - 3);
     }
     ctx.restore();
   }
 };
 Chart.register(valueLabels);
-// Søyler + linje med egen akse til høyre: sum over hver søyle, og verdi (og redskap når det er plass) over hvert linjepunkt
-function comboLabels(ch, opts){
-  var ctx = ch.ctx, n = ch.data.labels.length, room = ch.chartArea.width / Math.max(n,1);
-  if (room < 15) return;
-  var fs = room < 30 ? 10 : 11, li = ch.data.datasets.length - 1;
-  ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-  // Lys kant rundt tallene, så de kan leses også der de krysser linjen
-  ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = css("--card");
-  var put = function(s, x, y){ ctx.strokeText(s, x, y); ctx.fillText(s, x, y); };
-  for (var i = 0; i < n; i++) {
-    var tot = 0, top = Infinity, x = null;
-    for (var di = 0; di < li; di++) { var m = ch.getDatasetMeta(di), v = ch.data.datasets[di].data[i] || 0; tot += v; if (m.data[i]) { x = m.data[i].x; if (v) top = Math.min(top, m.data[i].y); } }
-    if (tot && x != null) { ctx.fillStyle = css("--ink"); ctx.font = "600 " + fs + "px " + css("--body"); put(opts.fmt(tot), x, top - 3); }
-    var lv = ch.data.datasets[li].data[i], pt = ch.getDatasetMeta(li).data[i];
-    if (lv == null || !pt) continue;
-    ctx.fillStyle = css("--line1"); ctx.font = "700 " + fs + "px " + css("--body");
-    var below = room < 34 && i % 2 === 1;   // smal skjerm: annenhver verdi under punktet, så nabotallene ikke overlapper
-    put(opts.lineFmt(lv), pt.x, below ? pt.y + fs + 8 : pt.y - 7);
-    if (opts.sub && room >= 44 && opts.sub[i]) { ctx.fillStyle = css("--muted"); ctx.font = "500 " + (fs - 1) + "px " + css("--body"); put(opts.sub[i], pt.x, pt.y - 8 - fs - 1); }
-  }
-  ctx.restore();
-}
 // To linjer (laks og sjøørret): tall over laks-punktene og under sjøørret-punktene, så de aldri krasjer
 function lineLabels(ch, opts){
   var ctx = ch.ctx, n = ch.data.labels.length, room = ch.chartArea.width / Math.max(n,1), fs = room < 30 ? 10 : 11;
@@ -573,30 +541,6 @@ function twoLines(id, labels, sets, title){
       pointRadius:5, pointHoverRadius:7, pointBackgroundColor:s.pointColors || c, pointBorderColor:c, pointBorderWidth:s.pointColors ? 2 : 0,
       pos:s.pos, sub:s.sub}; })}, options:o});
 }
-function comboChart(id, labels, getter, fmt, unit, title, line){
-  var o = baseOpts();
-  o.scales.x.stacked = true; o.scales.y.stacked = true;
-  var tots = labels.map(function(l,i){ var s = 0; GEARS.forEach(function(g){ s += getter(i,g) || 0; }); return s; });
-  var bmax = Math.max.apply(null, tots.concat([1]));
-  o.scales.y.max = Math.ceil(bmax * 1.85);          // søylene i nedre del …
-  o.scales.y.ticks.callback = function(v){ return v <= bmax * 1.05 ? nf0.format(v) : ""; };
-  var vals = line.data.filter(function(v){ return v != null; }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), span = Math.max(hi - lo, hi * 0.15, 0.5);
-  o.scales.y2 = {position:"right", grid:{display:false}, border:{display:false},
-    min: lo - span * 0.62 / 0.3, max: hi + span * 0.1 / 0.3,   // … linjen i øvre del, så tallene ikke kolliderer
-    ticks:{color:css("--muted"), maxTicksLimit:6, callback:function(v){ return v >= lo - span * 0.15 && v <= hi + span * 0.15 ? nf1.format(v) : ""; }}};
-  o.plugins.valueLabels = {mode:"combo", fmt:fmt, lineFmt:line.fmt, sub:line.sub};
-  o.plugins.tooltip.callbacks = {
-    title:function(items){ return title && items.length ? title(items[0].dataIndex) : (items[0] ? items[0].label : ""); },
-    label:function(c){ return c.dataset.type === "line" ? " " + c.dataset.label + ": " + line.tip(c.dataIndex) : " " + c.dataset.label + ": " + fmt(c.raw) + unit; },
-    footer:function(items){ var s = 0; items.forEach(function(i){ if (i.dataset.type !== "line") s += i.raw; }); return "Sum: " + fmt(s) + unit; }
-  };
-  o.plugins.tooltip.filter = function(c){ return c.raw > 0; };
-  var sets = gearSets(labels, getter); sets.forEach(function(s){ s.order = 2; });
-  var lc = css("--line1");
-  sets.push({type:"line", label:line.label, data:line.data, yAxisID:"y2", stack:"linje", order:0, borderColor:lc, borderWidth:2, tension:0,
-    pointRadius:5, pointHoverRadius:7, pointBackgroundColor:line.colors || lc, pointBorderColor:css("--card"), pointBorderWidth:2, spanGaps:true});
-  draw(id, {type:"bar", data:{labels:labels, datasets:sets}, options:o});
-}
 
 function baseOpts(){
   var ink = css("--muted"), grid = css("--grid");
@@ -636,16 +580,6 @@ function stackChart(id, labels, getter, fmt, unit, title, minRoom){
   };
   o.plugins.tooltip.filter = function(c){ return c.raw > 0; };
   draw(id, {type:"bar", data:{labels:labels, datasets:gearSets(labels, getter)}, options:o});
-}
-function lineChart(id, labels, data, fmt, tipExtra){
-  var o = baseOpts();
-  o.plugins.valueLabels = {mode:"points", fmt:fmt, minRoom:30};
-  o.layout.padding = {top:20, left:6, right:6};
-  o.plugins.tooltip.callbacks = {label:function(c){ return " " + fmt(c.raw) + " kg" + (tipExtra ? tipExtra(c.dataIndex) : ""); }};
-  o.scales.y.ticks.callback = function(v){ return nf1.format(v); };
-  o.scales.y.ticks.maxTicksLimit = 4;
-  var c = css("--line1");
-  draw(id, {type:"line", data:{labels:labels, datasets:[{data:data, borderColor:c, backgroundColor:c, borderWidth:2, pointRadius:4, pointHoverRadius:6, pointBorderColor:css("--card"), pointBorderWidth:2, tension:0, spanGaps:false}]}, options:o});
 }
 
 // ---------- Byggeklosser ----------

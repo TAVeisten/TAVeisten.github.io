@@ -132,7 +132,7 @@ html:not(.top) body{padding-top:0}
       <span class="icon">💬</span><span class="txt"><span class="name">Ny chat</span></span><span class="arrow">›</span></a>
   </div>
 
-  <section class="sec open" data-sec="privat" id="privat" hidden></section>
+  <section class="sec open" id="privat" hidden></section>
 <script>
 // Privat vises bare i nettlesere der GitHub-nøkkelen er lagret; navnene står ikke som lesbar tekst i kildekoden
 (function(){
@@ -144,7 +144,7 @@ html:not(.top) body{padding-top:0}
 })();
 </script>
 
-  <section class="sec open" data-sec="dok">
+  <section class="sec open">
   <h2 class="sh" role="button" tabindex="0" aria-expanded="true">Dokumentasjon</h2>
   <div class="list quiet">
     <a class="item" href="https://claude.ai/artifact/Jkqp6nrLJs7H2xEFYj5zY6">
@@ -165,23 +165,12 @@ html:not(.top) body{padding-top:0}
   <p class="note">Ber Claude om innlogging? Logg inn på claude.ai én gang i denne nettleseren, så husker den det. Hver nettleser (og Mine sider i Docken eller på hjemskjermen) har sin egen innlogging.</p>
 </div>
 <script>
-// Privat og Dokumentasjon kan legges sammen hver for seg; nettleseren husker hva som er lukket
-(function(){
-  var KEY = "ms-lukket", secs = [].slice.call(document.querySelectorAll(".sec"));
-  var shut = []; try { shut = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch(e) {}
-  function set(s, open){ s.classList.toggle("open", open); s.querySelector(".sh").setAttribute("aria-expanded", String(open)); }
-  function sync(){
-    shut = secs.filter(function(s){ return !s.classList.contains("open"); }).map(function(s){ return s.dataset.sec; });
-    try { localStorage.setItem(KEY, JSON.stringify(shut)); } catch(e) {}
-  }
-  secs.forEach(function(s){
-    set(s, shut.indexOf(s.dataset.sec) < 0);
-    var h = s.querySelector(".sh");
-    h.addEventListener("click", function(){ set(s, !s.classList.contains("open")); sync(); });
-    h.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); set(s, !s.classList.contains("open")); sync(); } });
-  });
-  sync();
-})();
+// Privat og Dokumentasjon kan legges sammen hver for seg; begge er åpne når siden åpnes
+document.querySelectorAll(".sec .sh").forEach(function(h){
+  function toggle(){ h.setAttribute("aria-expanded", String(h.parentElement.classList.toggle("open"))); }
+  h.addEventListener("click", toggle);
+  h.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(); } });
+});
 </script>
 <script>
 // På Mac: åpne Claude-lenker i Claude-appen (claude://) i stedet for i nettleseren.

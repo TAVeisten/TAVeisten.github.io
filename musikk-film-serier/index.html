@@ -126,12 +126,12 @@ h2 small,h3 small{color:var(--muted);font-weight:500;font-size:.8em}
 .sec.sub{margin-left:4px;padding-left:12px;border-left:3px solid var(--line)}
 .sec.sub>.sh{font-weight:500;font-size:16px;line-height:1.15;margin:10px 0 6px;color:var(--ink)}
 /* Inni en undergruppe er ingenting større eller fetere enn overskriften over */
-.sec.sub>.sb :is(b,strong,th,tfoot td,h3,h4,h5,.t,.v,.bv,.bt,.tag,.tt,a.tvl,.ln):not(mark){font-weight:500}
+.sec.sub>.sb :is(b,strong,th,tfoot td,h3,h4,h5,.t,.v,.bv,.bt,.tag,.tt,a.tvl):not(mark){font-weight:500}
 /* Teksten blir mindre for hvert nivå og er alltid mindre enn overskriften over; løs tekst står litt innenfor overskriften (likt på alle sidene) */
 .sec:not(.nybox)>.sb{font-size:14px}
 .sec.sub>.sb{font-size:13.5px}
-.sec:not(.nybox)>.sb :is(h3:not(.sh),h4,h5,.lead,.tip,.tt,.letter,.empty){font-size:inherit}
-.sec:not(.nybox)>.sb>:is(p,.notes,.vedl,.empty){padding-left:10px}
+.sec:not(.nybox)>.sb :is(h3:not(.sh),h4,h5,.tt,.letter,.empty){font-size:inherit}
+.sec:not(.nybox)>.sb>:is(p,.empty){padding-left:10px}
 /* Pilen er mindre på undergruppene */
 .sec.sub>.sh::after{width:7px;height:7px;border-right-width:2px;border-bottom-width:2px;margin-right:5px}
 /* Tallet i parentes følger rett etter siste ord i overskriften og deles aldri */
@@ -344,7 +344,7 @@ mark{background:#8DBEF5;color:#0B1F3A;font-weight:700;border-radius:2px}
     <button class="tab musikk" role="tab" data-v="ballader">Topp 50 power ballads</button>
   </nav>
 
-  <div class="controls" id="gsok"><span class="sw"><input class="ctl" id="gq" type="search" aria-label="Søk i alle fanene" autocomplete="off" enterkeyhint="search"><button type="button" class="sx" id="gqX" aria-label="Tøm søket" hidden>×</button></span></div>
+  <div class="controls"><span class="sw"><input class="ctl" id="gq" type="search" aria-label="Søk i alle fanene" autocomplete="off" enterkeyhint="search"><button type="button" class="sx" id="gqX" aria-label="Tøm søket" hidden>×</button></span></div>
 
   <div class="allrow" id="allRow" hidden><button class="btn" type="button" id="alleBtn">Åpne alle</button></div>
 
@@ -904,7 +904,7 @@ function vSerier(){
 
 const STGO = {"Ser nå":"serier:now", "Venter, bekreftet":"serier:wait,w-date,w-conf", "Venter, ikke bekreftet":"serier:wait,w-unconf", "Serier sett":"ferdig:fe-liste", "Topp serier sett":"toppserier:tp-liste"};
 function vOversikt(){
-  const S = data.serier, nå = S.filter(s => s.nå), vent = S.filter(s => !s.nå), inf = vent.map(info);
+  const S = data.serier, nå = S.filter(s => s.nå), vent = S.filter(s => !s.nå);
   const nS = f => { const m = [...String(f.s).matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)]; return m.reduce((t,x) => t + (x[2] ? x[2]-x[1]+1 : 1), 0) || 1; };
   const total = S.length + data.ferdig.length + data.toppserier.length;
   const tall = n => n.toLocaleString("nb-NO"), T = data.toppserier;

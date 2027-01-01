@@ -18,7 +18,7 @@
   --bg:#F4F4F8; --knapp:#E9EBF2; --knapp-line:#A9AFC0; --card:#FFFFFF; --ink:#1B1D2A; --muted:#5B6072; --faint:#8C91A1; --line:#DDDFE8;
   --band:#2E2A52; --band-ink:#FFFFFF; --band-sub:#C9C5E6;
   --hl:#E3EEFB; --hl-ink:#1F4E8C; --hl-line:#C5DAF4;
-  --warn:#FFF3C9; --warn-ink:#6B5300; --err:#FCE4E4; --err-ink:#A31F1F;
+  --err:#FCE4E4; --err-ink:#A31F1F;
   --bar:#7B74C9; --bar-bg:#ECEBF6;
   --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -26,7 +26,7 @@
   --bg:#0F1016; --knapp:#2B2F42; --knapp-line:#636A85; --card:#171925; --ink:#E9EAF2; --muted:#A0A4B6; --faint:#6E7386; --line:#2A2D3C;
   --band:#2B2750; --band-ink:#F4F3FB; --band-sub:#B9B4E0;
   --hl:#1C2B44; --hl-ink:#A9C8F5; --hl-line:#2D4166;
-  --warn:#3A3216; --warn-ink:#EBD58A; --err:#3D1C1C; --err-ink:#FF9C9C;
+  --err:#3D1C1C; --err-ink:#FF9C9C;
   --bar:#958FE0; --bar-bg:#24263A; color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -201,12 +201,12 @@ html:has(.overlay){overflow:hidden}
 .sec.sub{margin-left:4px;padding-left:12px;border-left:3px solid var(--line)}
 .sec.sub>.sh{font-weight:500;font-size:16px;line-height:1.15;margin:10px 0 6px}
 /* Inni en undergruppe er ingenting større eller fetere enn overskriften over */
-.sec.sub>.sb :is(b,strong,th,tfoot td,h3,h4,h5,.t,.v,.bv,.bt,.tag,.tt,a.tvl,.ln):not(mark){font-weight:500}
+.sec.sub>.sb :is(b,strong,th,tfoot td,h3,h4,h5,.t,.v,.bv,.bt,.tag,.ln):not(mark){font-weight:500}
 /* Teksten blir mindre for hvert nivå og er alltid mindre enn overskriften over; løs tekst står litt innenfor overskriften (likt på alle sidene) */
 .sec>.sb{font-size:14px}
 .sec.sub>.sb{font-size:13.5px}
-.sec>.sb :is(h3:not(.sh),h4,h5,.lead,.tip,.tt,.letter,.empty){font-size:inherit}
-.sec>.sb>:is(p,.notes,.vedl,.empty){padding-left:10px}
+.sec>.sb :is(h3:not(.sh),h4,h5,.empty){font-size:inherit}
+.sec>.sb>:is(p,.empty){padding-left:10px}
 /* Pilen er mindre på undergruppene */
 .sec.sub>.sh::after{width:7px;height:7px;border-right-width:2px;border-bottom-width:2px;margin-right:5px}
 /* Tallet i parentes følger rett etter siste ord i overskriften og deles aldri */
@@ -337,12 +337,7 @@ async function save(msg, change){
 }
 const F = { q:"", del:"", type:"" };
 
-const osloDate = d => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 const hms = d => d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Oslo"});
-function stamp(d){
-  const same = osloDate(d) === osloDate(new Date());
-  return (same ? "<b>i dag</b>" : "<b>" + d.toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Oslo"}) + "</b>") + " kl. <b>" + hms(d) + "</b>";
-}
 function showStatus(){ if(data) $("status").innerHTML = "Oppdatert <b>" + new Date(data.updated + "T12:00:00").toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b><br>Siden lastet <b>" + loadedAt.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Oslo"}) + "</b> kl. <b>" + hms(loadedAt) + "</b>"; }
 
 async function load(){
