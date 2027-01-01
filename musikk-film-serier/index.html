@@ -212,6 +212,7 @@ details.seq ul{margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:.84
 .fs .it .btn{padding:1px 8px;font-size:.76rem;margin-left:6px;vertical-align:1px}
 .form .seqrow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em auto;gap:6px;align-items:end}
 .form .wide{grid-column:1/-1}
+.form .valg{display:flex;flex-direction:column;gap:8px;padding:4px 0}
 
 /* Grafer */
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:6px 0 14px}
@@ -1135,10 +1136,15 @@ function doStart(i){
       return save(`${s.t}: ser nå`, d => { const z = d.serier.find(z => z.t === s.t && z.s === s.s); if(!z) return false; Object.assign(z, {nå:true, dag, ep, q:true}); if(ute) Object.assign(z, {ute:true, ne:null, ned:null}); else delete z.ute; }); });
 }
 function doEndre(i){
+  /* Valget øverst: «Ser nå», «Har sett» (venter på neste) eller «Første». Ny serie har ingenting valgt, så valget må tas */
   const neu = i == null, s = neu ? {t:"",s:"S1",sn:[1],ep:null,q:true,nå:false,dag:null,slutt:false,mini:false,tj:"",tv:null} : data.serier[i];
+  const før = Math.min(...s.sn) - 1, valgt = neu ? "" : s.nå ? "naa" : før ? "sett" : "forste";
+  const valg = (k, txt) => `<label class="ck"><input type="radio" name="fH" value="${k}"${valgt === k ? " checked" : ""}> ${txt}</label>`;
   const o = dialog(`<h3>${neu ? "Legg til serie" : "Endre " + esc(s.t)}</h3>
-    <div class="form"><label>Tittel<input class="ctl" id="fT" value="${esc(s.t)}"></label>
-    <label>Sesong<input class="ctl" id="fS" value="${esc(s.s)}"><small class="hint">Skrives S1, S2 …</small></label>
+    <div class="form"><label class="wide">Tittel<input class="ctl" id="fT" value="${esc(s.t)}"></label>
+    <div class="wide valg">${valg("naa", "Ser nå")}${valg("sett", "Har sett en sesong, venter på neste")}${valg("forste", "Venter på første sesong")}</div>
+    <label id="lX">Siste sesong du har sett<input class="ctl" id="fX" type="number" min="1" inputmode="numeric" value="${valgt === "sett" ? før : ""}"></label>
+    <label id="lS"><span id="fSt"></span><input class="ctl" id="fS" value="${esc(s.s)}"><small class="hint">Skrives S1, S2 …</small></label>
     <label>Episoder<input class="ctl" id="fE" type="number" min="1" inputmode="numeric" value="${s.ep || ""}"></label>
     <label>Tjenester<input class="ctl" id="fJ" value="${esc(s.tj)}"></label>
     <label>Nye episoder på<select class="ctl" id="fD"><option value="">–</option><option value="ute"${s.ute ? " selected" : ""}>Alle episodene er ute</option>${DAGER.map(d => `<option${d === s.dag ? " selected" : ""}>${d}</option>`).join("")}</select></label>
@@ -1148,8 +1154,6 @@ function doEndre(i){
     <label>Neste episode i Norge<input class="ctl" id="fNd" type="date" value="${esc(s.ned || "")}"><button class="btn clr" type="button" data-clr="fNd"${s.ned ? "" : " hidden"}>Fjern dato</button></label>
     <label>TVmaze-ID<input class="ctl" id="fV" type="number" inputmode="numeric" value="${s.tv || ""}"></label>
     <label>Sesong hos TVmaze<input class="ctl" id="fO" type="number" min="1" inputmode="numeric" value="${s.tvo ? Math.max(...s.sn) + s.tvo : ""}"><small class="hint">Bare når TVmaze nummererer sesongen annerledes</small></label>
-    <label class="ck"><input type="checkbox" id="fN"${s.nå ? " checked" : ""}> Ser nå</label>
-
     <label class="ck"><input type="checkbox" id="fA"${s.slutt ? " checked" : ""}> Siste sesong (avsluttet)</label>
     <label class="ck"><input type="checkbox" id="fM"${s.mini ? " checked" : ""}> Miniserie</label></div>
     <div class="acts" style="margin-top:8px"><button class="btn" type="button" id="fFind">Finn i TVmaze</button></div><div class="cand" id="fCand"></div>
@@ -1157,13 +1161,15 @@ function doEndre(i){
     async (o, what) => {
       if(what === "fjern"){ if(!o.dataset.sure){ o.dataset.sure = 1; o.querySelector('[data-ok="fjern"]').textContent = "Trykk igjen for å fjerne helt"; return false; }
         return save(`${s.t}: fjernet`, d => { const j = d.serier.findIndex(z => z.t === s.t && z.s === s.s); if(j < 0) return false; d.serier.splice(j,1); }); }
-      const v = id => o.querySelector(id), t = v("#fT").value.trim(), st = v("#fS").value.trim().toUpperCase();
+      const v = id => o.querySelector(id), t = v("#fT").value.trim(), st = v("#fS").value.trim().toUpperCase(), hv = (o.querySelector('input[name="fH"]:checked') || {}).value;
+      if(!hv){ toast("Velg om du ser serien nå eller venter på den.", true); return false; }
+      if(hv === "sett" && !(+v("#fX").value >= 1)){ toast("Skriv siste sesong du har sett, f.eks. 1.", true); return false; }
       if(!t || !/^S\d/.test(st)){ toast("Tittel og sesong (f.eks. S2) må fylles ut.", true); return false; }
       const ute = v("#fD").value === "ute";
       if(!ute && v("#fNd").value && !v("#fNe").value){ toast("Fyll inn hvilken episode datoen gjelder.", true); return false; }
       /* «Ny sesong» gjelder i Venter på sesongen du venter på, i Ser nå neste sesong. Premiere i Norge bekrefter derfor bare i Venter på,
          og «Bekreftet» følger ikke med når serien flyttes til Ser nå */
-      const nåNå = v("#fN").checked, nyQ = nåNå ? v("#fQ").value === "nei" || (!neu && !s.nå && !s.q) : v("#fQ").value === "nei" && !v("#fP").value;
+      const nåNå = hv === "naa", nyQ = nåNå ? v("#fQ").value === "nei" || (!neu && !s.nå && !s.q) : v("#fQ").value === "nei" && !v("#fP").value;
       const z = {t, s:st, sn:seasonsOf(st), ep:+v("#fE").value || null, q:nyQ, pd:v("#fP").value || null, nå:nåNå, dag:ute ? null : v("#fD").value || null,
         slutt:v("#fA").checked, mini:v("#fM").checked, tj:v("#fJ").value.trim(), tv:+v("#fV").value || null,
         ne:ute ? null : +v("#fNe").value || null, ned:ute ? null : v("#fNd").value || null};
@@ -1178,6 +1184,17 @@ function doEndre(i){
         if(neu){ d.serier.push(z); return; }
         if(j < 0) return false; d.serier[j] = z; }).then(ok => { if(ok) nyttAck(t); return ok; });
     });
+  /* Valget styrer sesongen. Antall episoder gjelder sesongen i feltet og tømmes når valget gir en annen sesong */
+  const q = id => o.querySelector(id), hvor = () => (q('input[name="fH"]:checked') || {}).value;
+  const vis = () => { const k = hvor(); q("#lX").hidden = k !== "sett"; q("#lS").hidden = !k || k === "forste"; q("#fSt").textContent = k === "sett" ? "Sesong du venter på" : "Sesong du ser"; };
+  const settS = n => { const ny = "S" + n; if(q("#fS").value !== ny){ q("#fS").value = ny; q("#fE").value = ""; } };
+  const fraSett = () => { const n = Math.floor(+q("#fX").value); if(n >= 1) settS(n + 1); };
+  o.addEventListener("change", e => { if(e.target.name !== "fH") return;
+    const k = hvor(); if(k === "forste") settS(1);
+    if(k === "sett"){ if(!q("#fX").value && !neu) q("#fX").value = Math.max(...seasonsOf(q("#fS").value), 1); fraSett(); }
+    vis(); });
+  q("#fX").addEventListener("input", fraSett);
+  vis();
   tvFind(o, () => o.querySelector("#fT").value.trim());
   /* «Fjern dato»: iPhone-velgeren kan ikke tømme et datofelt */
   o.addEventListener("click", e => { const b = e.target.closest("[data-clr]"); if(!b) return; e.preventDefault(); o.querySelector("#" + b.dataset.clr).value = ""; b.hidden = true; });
